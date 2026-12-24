@@ -7,17 +7,23 @@ new RFC (§20.3).
 
 ## Unreleased
 
-- **Public launch, English docs, first-visitor fixes, npm package rename** —
-  `riftqa/rift` is public as a squashed single-commit export with noreply
-  identity; prose documentation translated to English (fixture labels and
-  recorded replies preserved); README demo GIF added; first-visitor friction
-  fixes to README/quickstart/install ordering and demo rerun hints; CLI npm
-  package renamed `@rift/cli` → `@riftqa/cli` (local tarball
+- **Public launch, English docs, first-visitor fixes, npm package rename and
+  publish** — `riftqa/rift` is public as a squashed single-commit export with
+  noreply identity; prose documentation translated to English (fixture labels
+  and recorded replies preserved); README demo GIF added; first-visitor
+  friction fixes to README/quickstart/install ordering and demo rerun hints;
+  CLI npm package renamed `@rift/cli` → `@riftqa/cli` (local tarball
   `apps/cli/dist/riftqa-cli-0.1.0.tgz`) to align with the GitHub org while
-  private workspace packages `@rift/*` stay bundled in `dist/rift.mjs`; local
-  tarball audit and fresh-prefix install/demo refreshed; draft `v0.1.0`
-  GitHub Release prepared (not published). npm publish remains held pending
-  maintainer npm org/credentials.
+  private workspace packages `@rift/*` stay bundled in `dist/rift.mjs`;
+  package README rewritten as an npm landing page; local tarball audit and
+  fresh-prefix install/demo refreshed. `@riftqa/cli@0.1.0` was published on
+  npm on 2026-12-24 under neutral account `riftqa-maint` / org `riftqa`
+  (71 files, 268,636-byte tarball, SHA-256 `ad08d051…`, registry
+  `dist.shasum` `6aa5eced…`), and anonymously verified with `npm view` +
+  `npx --yes @riftqa/cli@0.1.0 --version` / `demo` / `validate` (3/3 zero-LLM
+  regressions, fake-tested); root README/quickstart/status synced to published
+  npm/npx commands. `v0.1.0` GitHub Release remains a draft; article/Show HN
+  remain held.
 
 - **npm release prep** — added `docs/release.md` (readiness audit
   and maintainer-owned publish checklist) and expanded `CONTRIBUTING.md`; README links
@@ -56,8 +62,9 @@ new RFC (§20.3).
   fixture, zero runtime dependencies, installed via `pnpm pack:cli` tarball
   (`@rift/cli@0.1.0`, ~268 KB) and smoke-tested from an unrelated directory
   with `doctor` + full `demo` + evidence checks + `validate`
-  ([record](docs/acceptance/onboarding-smoke.md), **PENDING REVIEW**; npm
-  registry publish pending npm credentials). Root README rewritten as a
+  ([record](docs/acceptance/onboarding-smoke.md), **PENDING REVIEW**; at that
+  pre-launch point npm registry publish was pending npm credentials —
+  subsequently published as `@riftqa/cli@0.1.0`, see entry above). Root README rewritten as a
   landing page; full verification matrix moved to `docs/status.md`; new
   `docs/guides/quickstart.md`; CI adds a packaged-tarball smoke step running
   the full demo and checking `evidence/demo-regression-1.json` +

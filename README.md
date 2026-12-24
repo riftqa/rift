@@ -31,8 +31,21 @@ agent-browser, offline; npm preamble trimmed and idle waits shortened.*
 
 ## Try it in under 5 minutes
 
-Requires Node.js >= 20 and pnpm 10. The built-in demo is **offline and
-fake-tested**: it needs no API key, no Chrome and no network.
+Requires Node.js >= 20. The built-in demo is **offline and fake-tested**: it
+needs no API key, no Chrome and no network.
+
+```bash
+npx --yes @riftqa/cli@0.1.0 demo /tmp/rift-demo
+```
+
+Or install the CLI globally (Node.js >= 20; pnpm is not needed):
+
+```bash
+npm install --global @riftqa/cli
+rift demo /tmp/rift-demo
+```
+
+From a source checkout (contributors; requires pnpm 10):
 
 ```bash
 git clone https://github.com/riftqa/rift.git
@@ -112,33 +125,33 @@ fixture's own labels, kept verbatim so locators and business-state assertions
 match them. The demo target must be a fresh, empty directory; pass a new path
 to rerun it.
 
-Check your environment and start your own project (all from the repository
-root via `node apps/cli/dist/main.js`; the packaged CLI exposes the shorter
-`rift ...` form after `npm install -g`):
+Check your environment and start your own project:
 
 ```bash
-node apps/cli/dist/main.js doctor --project /tmp/rift-demo
-node apps/cli/dist/main.js init /tmp/my-tests --name my-project
-node apps/cli/dist/main.js validate /tmp/my-tests
+npx --yes @riftqa/cli@0.1.0 doctor --project /tmp/rift-demo
+npx --yes @riftqa/cli@0.1.0 init /tmp/my-tests --name my-project
+npx --yes @riftqa/cli@0.1.0 validate /tmp/my-tests
 ```
 
-### Packaged CLI
+With a global install, replace `npx --yes @riftqa/cli@0.1.0` with `rift`; from
+a source checkout, use `node apps/cli/dist/main.js ...` from the repository
+root.
 
-`pnpm pack:cli` builds a self-contained installable tarball
-(`apps/cli/dist/riftqa-cli-0.1.0.tgz`, ~268 KB, zero runtime dependencies) with
-the project template, demo-shop assets, Step 5 overlay and the offline fake
-agent-browser fixture bundled:
+### Published npm package
+
+`@riftqa/cli@0.1.0` is published on
+[npm](https://www.npmjs.com/package/@riftqa/cli) with zero runtime
+dependencies and the project template, demo-shop assets, Step 5 overlay and
+offline fake agent-browser fixture bundled:
 
 ```bash
-pnpm pack:cli
-npm install --global apps/cli/dist/riftqa-cli-0.1.0.tgz
+npm install --global @riftqa/cli
 cd /tmp && rift demo
 ```
 
-The npm package layout for `@riftqa/cli` is built and smoke-tested, but it is
-**not yet published on npm** (registry commands currently 404); publishing is
-pending npm credentials and npm org setup. Once published, the same entry
-point is `npx @riftqa/cli demo`.
+Or run without installing: `npx --yes @riftqa/cli@0.1.0 demo /tmp/rift-demo`.
+To build the same tarball locally from a source checkout (audit/offline use):
+`pnpm pack:cli` → `apps/cli/dist/riftqa-cli-0.1.0.tgz`.
 
 ## What just happened
 
@@ -186,19 +199,22 @@ RIFT keeps its evidence boundaries explicit. Full details and links live in
 
 ## Explore your own app
 
-From the repository root (source checkout style; with the packaged CLI use
-`rift ...` instead of `node apps/cli/dist/main.js ...`):
+From any directory with the published package:
 
 ```bash
-node apps/cli/dist/main.js init my-tests --name my-app
-node apps/cli/dist/main.js configure --project my-tests --enable \
+npx --yes @riftqa/cli@0.1.0 init my-tests --name my-app
+npx --yes @riftqa/cli@0.1.0 configure --project my-tests --enable \
   --provider openai-compatible \
   --model <model-id> \
   --base-url <https-url> \
   --api-key-secret provider-key
 export RIFT_SECRET_PROVIDER_KEY=<your-key>   # value stays in the environment
-node apps/cli/dist/main.js configure --project my-tests --check
+npx --yes @riftqa/cli@0.1.0 configure --project my-tests --check
 ```
+
+With a global install, replace `npx --yes @riftqa/cli@0.1.0` with `rift`; from
+a source checkout, use `node apps/cli/dist/main.js ...` from the repository
+root.
 
 Then declare your environment's `exploration.allowed` and business policy
 vocabulary in `rift.yaml` (see the [configure guide](docs/guides/configure.md),
@@ -240,10 +256,10 @@ stores the API key or plaintext secrets in the project.
 
 ## Status
 
-**v0.1.0 — research-grade core, productized onboarding.** All RFC-0001 phases
-are implemented and the CLI, template and demo are packaged for a fresh user.
-Publishing to npm and broader external validation remain open. See
-[CHANGELOG.md](CHANGELOG.md) and the
+**v0.1.0 — research-grade core, productized onboarding, published CLI.** All
+RFC-0001 phases are implemented, the CLI, template and demo are packaged, and
+`@riftqa/cli@0.1.0` is published on npm. Broader external validation remains
+open. See [CHANGELOG.md](CHANGELOG.md) and the
 [verification status](docs/status.md) for what is implemented, fake-tested and
 real-environment-verified.
 

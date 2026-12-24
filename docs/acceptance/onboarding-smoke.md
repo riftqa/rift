@@ -125,11 +125,11 @@ exit 0, 361.34 s (2026-12-24).
 
 ## Limits / findings
 
-- `npm whoami` reported `ENEEDAUTH`; no npm registry publish was attempted.
-  At the time of this record the package was `@rift/cli` (renamed to
-  `@riftqa/cli` afterward); it was packed and smoke-tested locally, and
-  `npx @riftqa/cli demo` is not live until the maintainer publishes with npm
-  credentials and npm org setup.
+- `npm whoami` reported `ENEEDAUTH`; no npm registry publish was attempted
+  during this smoke. At the time of this record the package was `@rift/cli`
+  (renamed to `@riftqa/cli` afterward); it was packed and smoke-tested
+  locally. `@riftqa/cli@0.1.0` was subsequently published on npm on
+  2026-12-24 and anonymously verified (see `docs/release.md`).
 - Demo is explicitly fake-tested/offline: scripted provider and fake
   agent-browser fixture, not evidence of real LLM or real browser behavior.
   Real-environment claims remain in `docs/status.md`.

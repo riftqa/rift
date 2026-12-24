@@ -1,12 +1,52 @@
 # Release checklist — `@riftqa/cli`
 
-Status: **preparation only — NOT published on npm.** The GitHub repository
-`riftqa/rift` is public; the npm org/scope `riftqa` has not been created yet
-and publishing requires the maintainer's npm account, 2FA and explicit
-approval. Do not run npm login/publish from this checklist without the
-maintainer executing those account steps.
+Status: **PUBLISHED** — `@riftqa/cli@0.1.0` is live on the public npm registry
+(published 2026-12-24T13:39:52.850Z from `main` @
+`e8d090d1ee2b6426133627a1b0ffcb1b7826451f`) under the neutral maintainer
+account `riftqa-maint` / npm org `riftqa`.
 
-## Current readiness audit (2026-12-24, post-rename)
+The GitHub Release `v0.1.0` remains a **draft** (not published), and the
+promotion article / Show HN remain **held**. `0.1.0` is immutable on npm; do
+not republish it. The audit and checklist below are retained as release
+evidence and as a template for future versions/patch releases.
+
+## Published release evidence (2026-12-24)
+
+- Registry: `@riftqa/cli@0.1.0`, `dist-tags.latest: 0.1.0`; npm page
+  <https://www.npmjs.com/package/@riftqa/cli>; source commit `main` @
+  `e8d090d1ee2b6426133627a1b0ffcb1b7826451f`.
+- Publisher identity: neutral npm account `riftqa-maint`, npm org `riftqa`;
+  registry `_npmUser` and `maintainers` show `riftqa-maint`.
+- Live tarball: 71 files, **268,636 bytes**; registry tarball SHA-256 matches
+  the audited local artifact
+  `ad08d051df330d841fdba946e5f29b925ae927d9be323c4114c3be55f871fdf9`;
+  registry `dist.shasum` `6aa5ecede29e6ba46bea5209de5084a56d64c251`;
+  `dist.integrity`
+  `sha512-b8GwXMUwWR2+0fDe13Ku7GmjCeQnNfBp+WPvWFZAfOcyHZLNXpVp9PrDFEWkAw6F3//lNFHFMafUFL7ASq38dQ==`.
+- Anonymous verification (`npm_config_userconfig=/dev/null`, official
+  registry, no auth):
+  - `npm view @riftqa/cli@0.1.0 name version dist-tags dist.shasum dist.integrity maintainers` → PASS (`riftqa-maint`).
+  - `curl -fsS https://registry.npmjs.org/@riftqa/cli/-/cli-0.1.0.tgz` SHA-256
+    matches `ad08d051…`; live tarball `package/package.json` has
+    `name: @riftqa/cli`, `publishConfig.access: public`,
+    `bin.rift: dist/rift.mjs`; live `package/README.md` has no pre-publish
+    404/not-yet wording.
+  - `npx --yes @riftqa/cli@0.1.0 --version` → `0.1.0`.
+  - `npx --yes @riftqa/cli@0.1.0 doctor --json` → exit 0, `ok: true`.
+  - `npx --yes @riftqa/cli@0.1.0 demo /tmp/rift-demo` → exit 0, 3/3 zero-LLM
+    regressions (offline fake-tested labels; 25,456 ms in the verifier run).
+  - `npx --yes @riftqa/cli@0.1.0 validate /tmp/rift-demo --quiet` → PASSED.
+  - `npx --yes @riftqa/cli@0.1.0 init /tmp/my-tests --name my-project` then
+    `validate` → PASSED.
+- Live npx demo evidence SHA-256: run1
+  `0ab621792aabb318ab54ab7710ffaf32a1f6c211d103ea73ea09470991e04dfb`,
+  run2 `329c813257b20de0226f4f0274fa787a8d1aef271f281b32755d6e8cbafb66f5`,
+  run3 `43f42b0714243bc9ed08b20c9d8a2107a5cad02b7042cc545404ede644a6dea8`,
+  summary `2172360aa97b7f761f2549ba033a0c3a77d07080898f221f64e391acd65b0f59`.
+- GitHub Release `v0.1.0` remains draft (`isDraft: true`,
+  `publishedAt: null`); no `v0.1.0` git tag exists yet. Article/Show HN held.
+
+## Pre-publish readiness audit (2026-12-24, post-rename; historical)
 
 ### Package identity and versions
 
@@ -38,18 +78,17 @@ maintainer executing those account steps.
   not current install instructions.
 - **Publisher identity:** npm records the publishing account's username and
   email permanently in public registry metadata (`_npmUser` and maintainers)
-  for `0.1.0`. Publish from a **dedicated neutral npm account** (not a
-  personal account) with a non-identifying email, owning the `riftqa` org/scope;
-  creating that neutral account and org is a maintainer-owned account step and
-  has **not** been done yet.
+  for `0.1.0`. Published from the dedicated neutral npm account `riftqa-maint`
+  (not a personal account), owning the `riftqa` org/scope; see Published
+  release evidence above.
 
-### Package-name and scope availability check (read-only; no login/publish)
+### Pre-publish package-name and scope availability check (historical; before publication)
 
-Checked against `https://registry.npmjs.org` on 2026-12-24 (machine has no
-npm login: `npm whoami --registry=https://registry.npmjs.org` → `ENEEDAUTH`;
-local npm config registry is `https://registry.npmmirror.com/`, so explicit
-`--registry=https://registry.npmjs.org/` is required for every registry
-command):
+Checked against `https://registry.npmjs.org` on 2026-12-24 before publication
+(machine had no npm login: `npm whoami --registry=https://registry.npmjs.org`
+→ `ENEEDAUTH`; local npm config registry is `https://registry.npmmirror.com/`,
+so explicit `--registry=https://registry.npmjs.org/` was required for every
+registry command):
 
 | Check | Result |
 |---|---|
@@ -60,17 +99,19 @@ command):
 | `GET /-/v1/search?text=scope%3Arift` | `total: 0` (no public packages under `@rift/`) |
 | `GET /rift` | HTTP **200**, unscoped `rift@0.1.2` (unrelated package, maintainer `ehesp`; unavailable) |
 
-Interpretation:
+Interpretation (pre-publish snapshot):
 
-- `@riftqa/cli` is **not published** and the `@riftqa` scope is **not yet
-  registered**; it is the chosen target name, subject to the maintainer
-  creating/claiming the npm org `riftqa` with 2FA before publishing.
+- At the time of this check, `@riftqa/cli` was **not published** and the
+  `@riftqa` scope was **not yet registered**. Afterward the maintainer created
+  the neutral account `riftqa-maint` and org `riftqa` and published
+  `@riftqa/cli@0.1.0` (see Published release evidence).
 - The `@rift` scope name is already registered on npm (org endpoint behaves
   like existing orgs, unlike nonexistent names returning `Scope not found`);
   it cannot be used without ownership. Unscoped `rift` is taken by an
   unrelated package.
-- No authenticated npm state exists on this machine; no publish, login, token
-  creation, org creation, or registry write was performed during this audit.
+- No authenticated npm state existed on this audit machine; this audit
+  performed no login, token creation, org creation, or registry write.
+  Publication was executed later by the maintainer from the neutral account.
 
 ### `files` field and tarball audit
 
@@ -112,8 +153,7 @@ Generated manifest (`apps/cli/dist/package/package.json`, abbreviated):
   README is an npm landing page with published install/demo commands
   (`npm install --global @riftqa/cli` / `npx @riftqa/cli demo`), honest
   fake-tested/real-verified boundaries, and repository/benchmark links. Root
-  repository README/quickstart retain their pre-publish wording until the
-  post-publish docs update.
+  repository README/quickstart are synced to published npm/npx commands.
 - Publish keywords do not include `playwright`; runtime browser adapter is
   `agent-browser`.
 
@@ -154,9 +194,11 @@ Observed:
 - Post-demo `rift doctor --project ... --json`: `ok: true` with
   `project:ok`, `project-assets:ok`, `provider:warn` (demo fake provider config
   disabled after run; `k6` optional warning).
-- This confirms the packaged tarball installs and runs the full offline
-  fake-tested loop from an unrelated directory. It says nothing about npm
-  registry delivery (not published) or real-provider/real-browser behavior.
+- This pre-publish local check confirms the audited tarball installs and runs
+  the full offline fake-tested loop from an unrelated directory. Registry
+  delivery for `0.1.0` is verified separately in Published release evidence
+  above; this remains fake-tested offline evidence, not real-provider or
+  real-browser evidence.
 
 ### Repository security settings status (read-only check)
 
@@ -164,12 +206,18 @@ Observed:
 - Secret scanning: **enabled**; secret scanning push protection: **enabled**.
 - Dependabot security updates: disabled (optional); secret scanning validity
   checks / non-provider patterns: disabled (optional).
-- Branch protection on `main`: **not configured** (`404 Branch not protected`);
-  enable it before or with the npm release (require PR + `build` check +
-  conversation resolution + block force pushes/deletions).
+- Branch protection on `main`: **not configured** (`404 Branch not protected`,
+  re-checked after publication); recommended hardening before the next
+  release (require PR + `build` check + conversation resolution + block force
+  pushes/deletions).
 - Repository history is the public root commit plus PR history on `riftqa/rift`.
 
-## Release checklist (maintainer-owned; execute only after explicit approval)
+## Release checklist (template for future versions/patch releases; `0.1.0` already published — do not republish)
+
+For `0.1.0` the maintainer completed the account, build/audit, publish and
+anonymous-verification steps on 2026-12-24 (see Published release evidence
+above). For a future version, substitute the new version where `0.1.0` is
+shown and run the steps with the neutral `riftqa-maint` account.
 
 ### 0. Decisions / prerequisites
 
@@ -248,10 +296,10 @@ Observed:
 
 ## Open decisions / notes for maintainer
 
-- npm org `riftqa` does not exist yet; creating it (and enabling 2FA) is the
-  blocking account step before publish. This machine has no npm login.
-- Branch protection on `main` is still unset; recommended before/with release.
-- GitHub Release `v0.1.0` is prepared as a **draft** only; do not publish it
-  until wording reflects the actual npm status and the maintainer approves.
-- Article posting, Show HN, and npm publish remain held per observation-week
-  plan.
+- `@riftqa/cli@0.1.0` is published under neutral account `riftqa-maint` / org
+  `riftqa`; do not republish `0.1.0` (npm versions are immutable).
+- Branch protection on `main` is still unset (checked post-publish);
+  recommended hardening.
+- GitHub Release `v0.1.0` remains a **draft**; publish only after the
+  maintainer approves and the notes reflect live npm facts.
+- Article posting and Show HN remain held per launch plan.

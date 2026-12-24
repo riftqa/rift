@@ -79,6 +79,7 @@ const publishPackage = {
     "Evidence-first AI E2E testing framework — exploration produces reviewable candidates, human confirmation and gates verify, regression runs with zero LLM calls.",
   license: "MIT",
   type: "module",
+  publishConfig: { access: "public" },
   bin: { rift: "dist/rift.mjs" },
   files: ["dist", "templates", "assets", "README.md", "LICENSE"],
   engines: { node: ">=20" },

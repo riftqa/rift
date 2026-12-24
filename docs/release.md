@@ -22,7 +22,8 @@ maintainer executing those account steps.
 - Versions aligned at audit time: root `package.json` `0.1.0`,
   `apps/cli/package.json` `0.1.0`, `apps/cli/src/lib/version.ts` `0.1.0`.
 - Generated package manifest: `name: @riftqa/cli`, `license: MIT`,
-  `bin: { "rift": "dist/rift.mjs" }`, `engines: { "node": ">=20" }`, **no
+  `publishConfig: { "access": "public" }`, `bin: { "rift": "dist/rift.mjs" }`,
+  `engines: { "node": ">=20" }`, **no
   runtime dependencies** (all workspace packages + `yaml` are bundled into
   `dist/rift.mjs`), repository/homepage/bugs fields point at
   `https://github.com/riftqa/rift`.
@@ -75,6 +76,7 @@ Generated manifest (`apps/cli/dist/package/package.json`, abbreviated):
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
+  "publishConfig": { "access": "public" },
   "bin": { "rift": "dist/rift.mjs" },
   "files": ["dist", "templates", "assets", "README.md", "LICENSE"],
   "engines": { "node": ">=20" }
@@ -83,10 +85,10 @@ Generated manifest (`apps/cli/dist/package/package.json`, abbreviated):
 
 `pnpm pack:cli` artifact audit (2026-12-24, post-rename tree):
 
-- Tarball `riftqa-cli-0.1.0.tgz`: **268,044 bytes**, npm reports 268.0 kB /
+- Tarball `riftqa-cli-0.1.0.tgz`: **268,060 bytes**, npm reports 268.1 kB /
   71 files; SHA-256
-  `1d262734c65b6b9469d50fa2acfd2b6dff58500911c2e170a9deddb19a5c374c`
-  (npm shasum/SHA-1 `8f77ec91dca10c06d08b92f156f687193de56ac4`).
+  `5325e7a90398425c3120f15fa5e74e51c48bc7cf1ab21b8d103f21656fdd480a`
+  (npm shasum/SHA-1 `17a261b8bca09ce739801f8e6275b36235c5d6d3`).
 - Uncompressed `dist/rift.mjs`: 1,164,203 bytes, executable mode
   (`-rwxr-xr-x`), no runtime dependencies.
 - Tarball top-level contents: `package.json` (1), `README.md` (1), `LICENSE`
@@ -116,30 +118,30 @@ cd "$TMP"                        # unrelated cwd, outside the repository
 export PATH="$TMP/prefix/bin:$PATH"
 rift --version                   # 0.1.0
 rift doctor --json               # exit 0, ok=true (k6 optional warning, no project)
-rift demo "$TMP/demo"            # exit 0, wall 21.71 s
+rift demo "$TMP/demo"            # exit 0, wall 21.58 s
 rift validate "$TMP/demo" --quiet   # Validation PASSED
 rift doctor --project "$TMP/demo" --json  # exit 0, ok=true
 ```
 
 Observed:
 
-- `rift demo` completed in **21,324 ms** (wall 21.71 s), exit 0, labels
+- `rift demo` completed in **21,189 ms** (wall 21.58 s), exit 0, labels
   `FAKE scripted provider + FAKE agent-browser fixture — offline pipeline
   walkthrough, NOT real-provider/real-browser evidence`.
-- Candidate `order-request-refund-explore-exp-20261224091145`, canonical
+- Candidate `order-request-refund-explore-exp-20261224091854`, canonical
   SHA-256
-  `e83a876f449ddf63869d856c98c66019c7d231ecbca93dab29a801e8750fb5f3`,
+  `f55981df24e29dfc92e47cd89b6cab71d913bf5007902051836af2f6ccd7a8e4`,
   lifecycle `TESTED`; G4/G6/G1/G2 passed and promoted recipe
   `order.request_refund.web@1.0.0`; 3/3 zero-LLM regressions passed.
 - Evidence indexes:
   - `demo-regression-1.json` SHA-256
-    `10567cffa07f8ff707b497a3873bc69e03b37c3f00edc6bd6abd57373fe1d379`
+    `b029d489e2e2252fb51e87d871e6ef8a815e2a83fffd5cfb633c63dabbd2047d`
   - `demo-regression-2.json` SHA-256
-    `1d82552281ce943b8480e3027a3543d990f37c55328bc0dbb0ad10b0976860a0`
+    `bc99c670c8cd4f3445ffe945d03667351926f55b14fe0457e48e14452a296393`
   - `demo-regression-3.json` SHA-256
-    `f14634ad186ef0e3eff781289e6a686bab6116ca824207c1a107e25c44c974b1`
+    `1ebb601ba71d9d33c89a5099bd4748ad20d3369708f735476445f0ed3cc48cae`
   - `demo-summary.json` SHA-256
-    `3c9d9521974d49a0f0888e17f2e859a19dab0aa36cfcf25929c3b5c1d2ccc4df`
+    `d4443ddc00bac026f99f6de95f6eb1a34c96b4a47e41cdb71f88e0af7c673952`
 - Post-demo `rift doctor --project ... --json`: `ok: true` with
   `project:ok`, `project-assets:ok`, `provider:warn` (demo fake provider config
   disabled after run; `k6` optional warning).

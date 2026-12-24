@@ -43,7 +43,8 @@ pnpm demo /tmp/rift-demo
 ```
 
 `rift demo` copies the bundled `demo-shop` project, installs the refund
-exploration gap **only in that copy**, and walks the full loop in ~23 s:
+exploration gap **only in that copy**, and walks the full loop in typically
+well under 30 s on a developer machine (timing depends on the machine):
 
 1. scripted **fake** provider explores the missing `order.request_refund`
    capability → candidate pending review;
@@ -55,7 +56,7 @@ exploration gap **only in that copy**, and walks the full loop in ~23 s:
 5. evidence indexes, `demo-summary.json` and a rerunnable `demo-app/` are left
    in `/tmp/rift-demo` (fake provider config is disabled again).
 
-Actual output (trimmed, paths/ids elided; one local run ~23 s):
+Actual output (trimmed, paths/ids elided; one local run):
 
 ```console
 ▶ RIFT demo: /tmp/rift-demo
@@ -103,6 +104,14 @@ product flow deterministically and offline, not real-LLM or real-browser
 exploration. Real-environment evidence lives in
 [`docs/status.md`](docs/status.md).
 
+The built-in demo uses the **guided** Step 5 overlay (`mode: guided` in the
+full output: planned writes are shown to the scripted proposer); unguided
+exploration is covered in the [benchmark](docs/benchmark.md). Chinese UI and
+state strings in the output (e.g. `申请退款`, `退款处理中`) are the demo-shop
+fixture's own labels, kept verbatim so locators and business-state assertions
+match them. The demo target must be a fresh, empty directory; pass a new path
+to rerun it.
+
 Check your environment and start your own project (all from the repository
 root via `node apps/cli/dist/main.js`; the packaged CLI exposes the shorter
 `rift ...` form after `npm install -g`):
@@ -126,9 +135,10 @@ npm install --global apps/cli/dist/rift-cli-0.1.0.tgz
 cd /tmp && rift demo
 ```
 
-The npm package layout for `@rift/cli` is built and smoke-tested; publishing to
-the npm registry is still pending npm credentials. Once published, the same
-entry point is `npx @rift/cli demo`.
+The npm package layout for `@rift/cli` is built and smoke-tested, but it is
+**not yet published on npm** (registry commands currently 404); publishing is
+pending npm credentials and package-name confirmation. Once published, the
+same entry point is `npx @rift/cli demo`.
 
 ## What just happened
 

@@ -6,20 +6,21 @@ regression runs with zero LLM calls.
 
 ## Install
 
-From npm (once published):
+From a repository checkout / release tarball (works today):
+
+```bash
+pnpm pack:cli
+npm install --global apps/cli/dist/rift-cli-0.1.0.tgz
+```
+
+Not yet available on npm: the publishable `@rift/cli` package layout is built
+and smoke-tested, but publishing is pending npm credentials and package-name
+confirmation. The commands below currently return 404:
 
 ```bash
 npm install --global @rift/cli
 # or run without installing
 npx @rift/cli demo
-```
-
-From a repository checkout / release tarball (until the npm release is
-published):
-
-```bash
-pnpm pack:cli
-npm install --global apps/cli/dist/rift-cli-0.1.0.tgz
 ```
 
 The package is self-contained: one ESM bundle with no runtime dependencies,
@@ -37,7 +38,8 @@ rift validate /tmp/my-tests
 
 `rift demo` (alias `rift quickstart`) copies the bundled demo-shop project,
 installs the refund exploration overlay only in that copy, and runs the full
-offline **fake-tested** loop in ~20 s: scripted fake provider explores the
+offline **fake-tested** loop in typically under 30 s (timing depends on the
+machine): scripted fake provider explores the
 missing `order.request_refund` capability → candidate review-pending →
 demo-only simulated confirm (`rift-demo`) → verify gates G1/G2/G4/G6 with the
 bundled fake agent-browser fixture → promote `TESTED` → compile → 3× zero-LLM

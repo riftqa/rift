@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are applied to the latest released `@rift/cli` version
+Security fixes are applied to the latest released `@riftqa/cli` version
 (currently the `0.1.x` line). Older releases may not receive fixes.
 
 ## Reporting a vulnerability

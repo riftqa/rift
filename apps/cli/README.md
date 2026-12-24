@@ -1,4 +1,4 @@
-# @rift/cli
+# @riftqa/cli
 
 The `rift` CLI — evidence-first AI E2E testing. Exploration produces reviewable
 candidates, human confirmation and gates verify them, and deterministic
@@ -10,17 +10,17 @@ From a repository checkout / release tarball (works today):
 
 ```bash
 pnpm pack:cli
-npm install --global apps/cli/dist/rift-cli-0.1.0.tgz
+npm install --global apps/cli/dist/riftqa-cli-0.1.0.tgz
 ```
 
-Not yet available on npm: the publishable `@rift/cli` package layout is built
-and smoke-tested, but publishing is pending npm credentials and package-name
-confirmation. The commands below currently return 404:
+Not yet available on npm: the publishable `@riftqa/cli` package layout is built
+and smoke-tested, but publishing is pending npm credentials and npm org
+(`riftqa`) setup. The commands below currently return 404:
 
 ```bash
-npm install --global @rift/cli
+npm install --global @riftqa/cli
 # or run without installing
-npx @rift/cli demo
+npx @riftqa/cli demo
 ```
 
 The package is self-contained: one ESM bundle with no runtime dependencies,

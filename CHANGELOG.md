@@ -7,12 +7,25 @@ new RFC (§20.3).
 
 ## Unreleased
 
+- **Public launch, English docs, first-visitor fixes, npm package rename** —
+  `riftqa/rift` is public as a squashed single-commit export with noreply
+  identity; prose documentation translated to English (fixture labels and
+  recorded replies preserved); README demo GIF added; first-visitor friction
+  fixes to README/quickstart/install ordering and demo rerun hints; CLI npm
+  package renamed `@rift/cli` → `@riftqa/cli` (local tarball
+  `apps/cli/dist/riftqa-cli-0.1.0.tgz`) to align with the GitHub org while
+  private workspace packages `@rift/*` stay bundled in `dist/rift.mjs`; local
+  tarball audit and fresh-prefix install/demo refreshed; draft `v0.1.0`
+  GitHub Release prepared (not published). npm publish remains held pending
+  maintainer npm org/credentials.
+
 - **npm release prep** — added `docs/release.md` (readiness audit
   and maintainer-owned publish checklist) and expanded `CONTRIBUTING.md`; README links
   to both. Read-only package-name check recorded at UTC 2026-12-23T23:07Z:
   `@rift/cli` returned E404 on the public registry, but `npm whoami` is
-  `ENEEDAUTH` so scope ownership is unverified and no publish occurred; GitHub
-  repo remains PRIVATE. Audited generated publish manifest/tarball (71 files,
+  `ENEEDAUTH` so scope ownership is unverified and no publish occurred; the
+  GitHub repo was still private at that audit time (superseded by the public
+  launch entry above). Audited generated publish manifest/tarball (71 files,
   267,942 bytes, SHA-256 `e3e506a9…`, zero runtime dependencies, LICENSE present
   and byte-identical in tarball, no source/tests/secrets/runtime evidence),
   and locally installed the tarball into a fresh prefix from an unrelated cwd:

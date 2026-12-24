@@ -125,20 +125,20 @@ node apps/cli/dist/main.js validate /tmp/my-tests
 ### Packaged CLI
 
 `pnpm pack:cli` builds a self-contained installable tarball
-(`apps/cli/dist/rift-cli-0.1.0.tgz`, ~268 KB, zero runtime dependencies) with
+(`apps/cli/dist/riftqa-cli-0.1.0.tgz`, ~268 KB, zero runtime dependencies) with
 the project template, demo-shop assets, Step 5 overlay and the offline fake
 agent-browser fixture bundled:
 
 ```bash
 pnpm pack:cli
-npm install --global apps/cli/dist/rift-cli-0.1.0.tgz
+npm install --global apps/cli/dist/riftqa-cli-0.1.0.tgz
 cd /tmp && rift demo
 ```
 
-The npm package layout for `@rift/cli` is built and smoke-tested, but it is
+The npm package layout for `@riftqa/cli` is built and smoke-tested, but it is
 **not yet published on npm** (registry commands currently 404); publishing is
-pending npm credentials and package-name confirmation. Once published, the
-same entry point is `npx @rift/cli demo`.
+pending npm credentials and npm org setup. Once published, the same entry
+point is `npx @riftqa/cli demo`.
 
 ## What just happened
 

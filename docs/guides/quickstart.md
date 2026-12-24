@@ -143,16 +143,16 @@ real environments.
 
 ```bash
 pnpm pack:cli
-ls apps/cli/dist/rift-cli-*.tgz
-npm install --global apps/cli/dist/rift-cli-0.1.0.tgz
+ls apps/cli/dist/riftqa-cli-*.tgz
+npm install --global apps/cli/dist/riftqa-cli-0.1.0.tgz
 cd /tmp && rift demo
 ```
 
 The tarball bundles the CLI (zero runtime dependencies), `templates/default`,
 the demo-shop assets, the Step 5 refund overlay and the fake agent-browser
-fixture. The npm package layout for `@rift/cli` is not yet published
-(registry commands currently 404); publishing is pending credentials and
-package-name confirmation. Once published, `npx @rift/cli demo` will be the
+fixture. The npm package layout for `@riftqa/cli` is not yet published
+(registry commands currently 404); publishing is pending npm credentials and
+npm org setup. Once published, `npx @riftqa/cli demo` will be the
 one-command entry. The CI workflow runs the same tarball install + `rift doctor`
 + `rift demo` + evidence checks in a fresh directory so template/asset
 packaging cannot silently break.

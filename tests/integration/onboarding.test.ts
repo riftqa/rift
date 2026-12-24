@@ -88,6 +88,14 @@ describe("rift demo / quickstart", () => {
     expect(r.out).toContain("zero-LLM regression ×3");
     expect(r.out).toContain("✓ demo complete in");
     expect(r.out).toContain("3/3 zero-LLM regressions");
+    expect(r.out).toContain("rerun offline regression:");
+    expect(r.out).toMatch(
+      /node "?[^"\n]*apps\/cli\/dist\/main\.js"? regression checkout\.refund --env local/,
+    );
+    expect(r.out).toContain(
+      "with the packaged CLI on PATH: rift regression checkout.refund --env local",
+    );
+    expect(r.out).toContain("fresh empty target directory");
 
     const evidencePath = join(target, "evidence", "demo-regression-1.json");
     expect(existsSync(evidencePath)).toBe(true);

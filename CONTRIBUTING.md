@@ -33,7 +33,7 @@ Prerequisites: Node.js >= 20 and pnpm 10 (`corepack enable` if needed).
 ```bash
 pnpm install
 pnpm build
-pnpm demo /tmp/rift-demo   # offline fake-tested demo (~20 s, no key/Chrome)
+pnpm demo /tmp/rift-demo   # offline fake-tested demo (no key/Chrome)
 pnpm lint
 pnpm typecheck
 pnpm test

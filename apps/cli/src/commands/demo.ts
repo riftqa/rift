@@ -582,7 +582,10 @@ export async function cmdDemo(args: string[]): Promise<number> {
     console.log(`    cd ${target} && export RIFT_AGENT_BROWSER_BIN="$PWD/demo-app/agent-browser"`);
     console.log("    export FAKE_AGENT_BROWSER_STATE_DIR=\"$PWD/.rift/demo-browser-state\"");
     console.log("    export RIFT_SECRET_DEMO_USERNAME=demo-user RIFT_SECRET_DEMO_PASSWORD=demo-pass");
-    console.log(`    rift regression ${DEMO_SCENARIO} --env local`);
+    const cliPath = resolve(process.argv[1] ?? "apps/cli/dist/main.js");
+    console.log(`    node ${JSON.stringify(cliPath)} regression ${DEMO_SCENARIO} --env local`);
+    console.log(`    # with the packaged CLI on PATH: rift regression ${DEMO_SCENARIO} --env local`);
+    console.log(`  to rerun the demo itself, pass a fresh empty target directory (for example: ${target}-2)`);
     return 0;
   } finally {
     if (demoServer) await demoServer.stop();

@@ -23,7 +23,8 @@ pnpm build
 pnpm demo /tmp/rift-demo
 ```
 
-Expected result (~20–25 s): six labeled sections covering
+Expected result (typically well under 30 s; timing depends on the machine):
+six labeled sections covering
 `validate` → fake-provider `explore` candidate (review pending) → demo-only
 confirm gate → verify gates G1/G2/G4/G6 (`UNVERIFIED → TESTED`) → promote +
 compile → 3× zero-LLM regression with `refund.requested` PASSED
@@ -102,18 +103,34 @@ vocabulary. See [configure](configure.md), [explore](explore-step5.md) and
 
 ## 5. Optional: real browser or mobile paths
 
-The demo's Web UI path needs a real `agent-browser` + Chrome:
+The demo's Web UI path needs a **real** `agent-browser` + Chrome/Chromium:
 
-From the repository root, start the demo server on the port printed by
-`rift demo`, then run the regression against `/tmp/rift-demo`:
+1. Install `agent-browser` and Chrome first (version and install commands are
+   in the [real-browser E2E guide](e2e-real.md), e.g. `agent-browser install`).
+   Do not set `RIFT_AGENT_BROWSER_BIN` for a real run; the default resolves
+   `agent-browser` from `PATH`.
+2. `pnpm demo` is offline and stops its demo server when it finishes. The demo
+   copy pins its local URL in `/tmp/rift-demo/rift.yaml`
+   (`environments.local.baseUrl`), so restart `serve.mjs` on that exact port.
+3. From the repository root, start the server and run the regression against
+   `/tmp/rift-demo`:
 
 ```bash
-node /tmp/rift-demo/demo-app/serve.mjs <the-port-from-the-demo-output> &
+PORT=$(node -e 'const s=require("fs").readFileSync("/tmp/rift-demo/rift.yaml","utf8"); console.log(s.match(/baseUrl:\s*http:\/\/127\.0\.0\.1:(\d+)/)[1])')
+node /tmp/rift-demo/demo-app/serve.mjs "$PORT" &
 export RIFT_SECRET_DEMO_USERNAME=demo-user
 export RIFT_SECRET_DEMO_PASSWORD=demo-pass
 node apps/cli/dist/main.js regression checkout.happy_path --env local \
   --project /tmp/rift-demo
 ```
+
+For an offline **fake-tested** rerun against the same demo copy, use the
+bundled fake browser wrapper instead:
+`RIFT_AGENT_BROWSER_BIN=/tmp/rift-demo/demo-app/agent-browser` and
+`FAKE_AGENT_BROWSER_STATE_DIR=/tmp/rift-demo/.rift/demo-browser-state`.
+That override runs the fake fixture, not a real browser, so label it
+fake-tested. The demo copy's `generated/` only contains the refund plan;
+`regression` resolves/compiles the selected scenario for the run.
 
 See the [real-browser E2E guide](e2e-real.md), [Phase 5 guide](phase5-mobile-performance.md)
 and [Phase 4 guide](phase4-api-data.md) for the other platforms. The
@@ -133,10 +150,12 @@ cd /tmp && rift demo
 
 The tarball bundles the CLI (zero runtime dependencies), `templates/default`,
 the demo-shop assets, the Step 5 refund overlay and the fake agent-browser
-fixture. The npm registry publish of `@rift/cli` is pending credentials; once
-published, `npx @rift/cli demo` is the one-command entry. The CI workflow runs
-the same tarball install + `rift doctor` + `rift demo` + evidence checks in a
-fresh directory so template/asset packaging cannot silently break.
+fixture. The npm package layout for `@rift/cli` is not yet published
+(registry commands currently 404); publishing is pending credentials and
+package-name confirmation. Once published, `npx @rift/cli demo` will be the
+one-command entry. The CI workflow runs the same tarball install + `rift doctor`
++ `rift demo` + evidence checks in a fresh directory so template/asset
+packaging cannot silently break.
 
 ## Troubleshooting
 

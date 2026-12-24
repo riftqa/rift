@@ -24,6 +24,11 @@ attempt failed closed and is pending review. The built-in demo is offline and
 [RFC-0002 explore](docs/RFC/RFC-0002-explore.md) ·
 [Changelog](CHANGELOG.md)
 
+![RIFT demo: offline fake-tested pipeline walkthrough](docs/assets/demo.gif)
+
+*Recorded from `pnpm demo /tmp/rift-demo`: scripted fake provider + fake
+agent-browser, offline; npm preamble trimmed and idle waits shortened.*
+
 ## Try it in under 5 minutes
 
 Requires Node.js >= 20 and pnpm 10. The built-in demo is **offline and

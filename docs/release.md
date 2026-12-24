@@ -36,6 +36,12 @@ maintainer executing those account steps.
   `docs/acceptance/onboarding-smoke.md` preserve earlier `@rift/cli` /
   `rift-cli-0.1.0.tgz` audit entries as historical evidence; those names are
   not current install instructions.
+- **Publisher identity:** npm records the publishing account's username and
+  email permanently in public registry metadata (`_npmUser` and maintainers)
+  for `0.1.0`. Publish from a **dedicated neutral npm account** (not a
+  personal account) with a non-identifying email, owning the `riftqa` org/scope;
+  creating that neutral account and org is a maintainer-owned account step and
+  has **not** been done yet.
 
 ### Package-name and scope availability check (read-only; no login/publish)
 
@@ -51,7 +57,7 @@ command):
 | `GET /-/org/riftqa/user` | HTTP **404** `{"error":"Scope not found"}` (scope not registered yet) |
 | `GET /@rift%2fcli` | HTTP **404** `{"error":"Not found"}` |
 | `GET /-/org/rift/user` | HTTP **200** `{}` (scope/org name already registered; not available) |
-| `GET /@riftqa` scope search | `scope:rift` → `total: 0`; no public packages under `@rift/` |
+| `GET /-/v1/search?text=scope%3Arift` | `total: 0` (no public packages under `@rift/`) |
 | `GET /rift` | HTTP **200**, unscoped `rift@0.1.2` (unrelated package, maintainer `ehesp`; unavailable) |
 
 Interpretation:
@@ -85,10 +91,10 @@ Generated manifest (`apps/cli/dist/package/package.json`, abbreviated):
 
 `pnpm pack:cli` artifact audit (2026-12-24, post-rename tree):
 
-- Tarball `riftqa-cli-0.1.0.tgz`: **268,060 bytes**, npm reports 268.1 kB /
+- Tarball `riftqa-cli-0.1.0.tgz`: **268,636 bytes**, npm reports 268.6 kB /
   71 files; SHA-256
-  `5325e7a90398425c3120f15fa5e74e51c48bc7cf1ab21b8d103f21656fdd480a`
-  (npm shasum/SHA-1 `17a261b8bca09ce739801f8e6275b36235c5d6d3`).
+  `ad08d051df330d841fdba946e5f29b925ae927d9be323c4114c3be55f871fdf9`
+  (npm shasum/SHA-1 `6aa5ecede29e6ba46bea5209de5084a56d64c251`).
 - Uncompressed `dist/rift.mjs`: 1,164,203 bytes, executable mode
   (`-rwxr-xr-x`), no runtime dependencies.
 - Tarball top-level contents: `package.json` (1), `README.md` (1), `LICENSE`
@@ -103,8 +109,11 @@ Generated manifest (`apps/cli/dist/package/package.json`, abbreviated):
 - 12 `.gitkeep` placeholder files from the template/demo directories are
   intentionally included; they contain no data.
 - `package/README.md` is byte-identical to `apps/cli/README.md`; the package
-  README documents the local tarball path first and marks npm commands as not
-  yet published.
+  README is an npm landing page with published install/demo commands
+  (`npm install --global @riftqa/cli` / `npx @riftqa/cli demo`), honest
+  fake-tested/real-verified boundaries, and repository/benchmark links. Root
+  repository README/quickstart retain their pre-publish wording until the
+  post-publish docs update.
 - Publish keywords do not include `playwright`; runtime browser adapter is
   `agent-browser`.
 
@@ -118,30 +127,30 @@ cd "$TMP"                        # unrelated cwd, outside the repository
 export PATH="$TMP/prefix/bin:$PATH"
 rift --version                   # 0.1.0
 rift doctor --json               # exit 0, ok=true (k6 optional warning, no project)
-rift demo "$TMP/demo"            # exit 0, wall 21.58 s
+rift demo "$TMP/demo"            # exit 0, wall 21.67 s
 rift validate "$TMP/demo" --quiet   # Validation PASSED
 rift doctor --project "$TMP/demo" --json  # exit 0, ok=true
 ```
 
 Observed:
 
-- `rift demo` completed in **21,189 ms** (wall 21.58 s), exit 0, labels
+- `rift demo` completed in **21,164 ms** (wall 21.67 s), exit 0, labels
   `FAKE scripted provider + FAKE agent-browser fixture — offline pipeline
   walkthrough, NOT real-provider/real-browser evidence`.
-- Candidate `order-request-refund-explore-exp-20261224091854`, canonical
+- Candidate `order-request-refund-explore-exp-20261224114140`, canonical
   SHA-256
-  `f55981df24e29dfc92e47cd89b6cab71d913bf5007902051836af2f6ccd7a8e4`,
+  `9ad0cf877684f9fc39f5e42cc5947e56398c0484f79c0a49fd46f2aceb15da1f`,
   lifecycle `TESTED`; G4/G6/G1/G2 passed and promoted recipe
   `order.request_refund.web@1.0.0`; 3/3 zero-LLM regressions passed.
 - Evidence indexes:
   - `demo-regression-1.json` SHA-256
-    `b029d489e2e2252fb51e87d871e6ef8a815e2a83fffd5cfb633c63dabbd2047d`
+    `f57114668bee307c4c96a6eee96666fb09f7af5fca96e112c138ad451de28e2c`
   - `demo-regression-2.json` SHA-256
-    `bc99c670c8cd4f3445ffe945d03667351926f55b14fe0457e48e14452a296393`
+    `18cd2973f8cc407b0e3d896e2c130bab24cec46525d9093de85ed3bbb00fd27e`
   - `demo-regression-3.json` SHA-256
-    `1ebb601ba71d9d33c89a5099bd4748ad20d3369708f735476445f0ed3cc48cae`
+    `c6937e22ac21d74d0ab33cff2877d26927e51dce25095c7784e9dca8acc754a6`
   - `demo-summary.json` SHA-256
-    `d4443ddc00bac026f99f6de95f6eb1a34c96b4a47e41cdb71f88e0af7c673952`
+    `5c09e3606f0dcb0f5adf9a1736e16753a374327c409477e2be67c13b137d3dc0`
 - Post-demo `rift doctor --project ... --json`: `ok: true` with
   `project:ok`, `project-assets:ok`, `provider:warn` (demo fake provider config
   disabled after run; `k6` optional warning).
@@ -166,11 +175,13 @@ Observed:
 
 - [ ] Maintainer approves npm publishing and chooses timing; external
   announcements and GitHub Release publication remain held until then.
-- [ ] Create/claim npm org **`riftqa`**; verify account has owner/publish
-  access and 2FA enabled. Keep tokens in npm credential store / environment
-  only — never in chat, files, shell history, or repo.
+- [ ] Create a **dedicated neutral npm account** (non-identifying email, not a
+  personal account) and enable 2FA (auth-and-writes); create/claim npm org
+  **`riftqa`** with that neutral account as owner and confirm publish access.
+  Keep tokens in the neutral account's npm credential store only — never in
+  chat, files, shell history, or repo.
 - [ ] Confirm `npm whoami --registry=https://registry.npmjs.org/` returns the
-  maintainer account and `npm org ls riftqa --json --registry=https://registry.npmjs.org/`
+  neutral account and `npm org ls riftqa --json --registry=https://registry.npmjs.org/`
   shows owner/developer access.
 - [ ] Confirm release notes/version (`0.1.0`) and whether a git tag / GitHub
   Release (currently draft) is published with npm release.
@@ -190,7 +201,10 @@ Observed:
 - [ ] Audit tarball contents (`tar -tzf apps/cli/dist/riftqa-cli-0.1.0.tgz`),
   generated manifest name/bin/files, LICENSE, README, executable
   `dist/rift.mjs`, absence of source/tests/secrets/runtime evidence; record
-  size and SHA-256.
+  size and SHA-256. If a rebuild on another OS/npm version yields a different
+  tar SHA-256, compare the sorted `tar -tzf` file list, `package/package.json`,
+  and SHA-256 of extracted `package/dist/rift.mjs` before deciding whether
+  contents actually differ (tar/gzip metadata may vary by tool version).
 - [ ] Install tarball into a fresh prefix and run `rift --version`,
   `rift doctor --json`, `rift demo`, `rift validate --quiet`, and post-demo
   `rift doctor --project ... --json` from an unrelated cwd; record output and
@@ -198,20 +212,24 @@ Observed:
 
 ### 3. Publish (only after step 0–2 approval; maintainer executes account steps)
 
-- [ ] `npm login --registry=https://registry.npmjs.org/` (browser/2FA), then
-  `npm whoami --registry=https://registry.npmjs.org/`.
+- [ ] `npm login --registry=https://registry.npmjs.org/` with the neutral
+  account (browser/2FA), then `npm whoami --registry=https://registry.npmjs.org/`
+  (expect the neutral account).
 - [ ] Optional non-publishing check (against audited tarball):
   `npm publish --dry-run ./apps/cli/dist/riftqa-cli-0.1.0.tgz --access public --registry=https://registry.npmjs.org/`
   (verify file list/manifest; never publish from `apps/cli/`).
 - [ ] Publish the audited tarball:
   `npm publish ./apps/cli/dist/riftqa-cli-0.1.0.tgz --access public --registry=https://registry.npmjs.org/`
   (scoped packages require `--access public`; complete 2FA if prompted).
-- [ ] Confirm registry metadata:
-  `npm view @riftqa/cli@0.1.0 version dist.tarball dist.integrity --registry=https://registry.npmjs.org/`.
-- [ ] Fresh-cache install smoke from an unrelated cwd/empty cache:
-  `npm_config_cache="$TMP/npm-cache" npm_config_registry=https://registry.npmjs.org/ npx --yes @riftqa/cli@0.1.0 --version`
+- [ ] Confirm public anonymous access + registry metadata:
+  `curl -fsS https://registry.npmjs.org/@riftqa%2fcli/0.1.0 > /dev/null` and
+  `npm_config_userconfig=/dev/null npm view @riftqa/cli@0.1.0 version dist.tarball dist.integrity --registry=https://registry.npmjs.org/`.
+- [ ] Fresh-cache anonymous install smoke from an unrelated cwd/empty cache
+  (using `npm_config_userconfig=/dev/null` so a logged-in `~/.npmrc` token
+  cannot mask restricted access):
+  `npm_config_userconfig=/dev/null npm_config_cache="$TMP/npm-cache" npm_config_registry=https://registry.npmjs.org/ npx --yes @riftqa/cli@0.1.0 --version`
   and
-  `npm_config_cache="$TMP/npm-cache" npm_config_registry=https://registry.npmjs.org/ npx --yes @riftqa/cli@0.1.0 demo "$TMP/rift-npm-demo"`
+  `npm_config_userconfig=/dev/null npm_config_cache="$TMP/npm-cache" npm_config_registry=https://registry.npmjs.org/ npx --yes @riftqa/cli@0.1.0 demo "$TMP/rift-npm-demo"`
   → exit 0, fake-tested labels, expected evidence files.
 - [ ] Post-publish docs PR: update README/quickstart/apps-cli/status wording
   (“not yet published” → published), add registry evidence, update release

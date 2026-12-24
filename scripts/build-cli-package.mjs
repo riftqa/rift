@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build the self-contained npm package layout for @rift/cli under
+// Build the self-contained npm package layout for @riftqa/cli under
 // apps/cli/dist/package: one bundled ESM entry (dist/rift.mjs) with all
 // workspace packages and runtime dependencies inlined, plus templates and
 // the built-in demo-shop assets. `npm pack apps/cli/dist/package` (or
@@ -73,12 +73,13 @@ if (existsSync(licenseSrc)) cpSync(licenseSrc, join(outDir, "LICENSE"));
 if (existsSync(packageReadme)) cpSync(packageReadme, join(outDir, "README.md"));
 
 const publishPackage = {
-  name: "@rift/cli",
+  name: "@riftqa/cli",
   version,
   description:
     "Evidence-first AI E2E testing framework — exploration produces reviewable candidates, human confirmation and gates verify, regression runs with zero LLM calls.",
   license: "MIT",
   type: "module",
+  publishConfig: { access: "public" },
   bin: { rift: "dist/rift.mjs" },
   files: ["dist", "templates", "assets", "README.md", "LICENSE"],
   engines: { node: ">=20" },
@@ -97,4 +98,4 @@ const publishPackage = {
 writeFileSync(join(outDir, "package.json"), `${JSON.stringify(publishPackage, null, 2)}\n`);
 
 const sizeKb = Math.round(readFileSync(join(outDir, "dist", "rift.mjs")).length / 1024);
-console.log(`✓ packaged @rift/cli@${version} -> ${outDir} (dist/rift.mjs ${sizeKb} KB, no runtime dependencies)`);
+console.log(`✓ packaged @riftqa/cli@${version} -> ${outDir} (dist/rift.mjs ${sizeKb} KB, no runtime dependencies)`);

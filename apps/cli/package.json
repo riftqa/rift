@@ -1,5 +1,5 @@
 {
-  "name": "@rift/cli",
+  "name": "@riftqa/cli",
   "version": "0.1.0",
   "private": true,
   "type": "module",

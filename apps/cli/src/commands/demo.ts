@@ -249,7 +249,7 @@ exploration overlay installed **only in this copy**.
 > fake provider config is disabled again so \`rift doctor\` stays green.
 
 > **CLI invocation:** commands below use \`rift\` from a packaged install
-> (on PATH after \`npm install -g @rift/cli\`, or the local release tarball).
+> (on PATH after \`npm install -g @riftqa/cli\`, or the local release tarball).
 > From a source checkout, run the equivalent from the repository root as
 > \`pnpm rift <command> --project ${target}\` (or
 > \`node apps/cli/dist/main.js <command> --project ${target}\`); \`--project\`

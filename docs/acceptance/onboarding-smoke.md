@@ -1,5 +1,11 @@
 # Packaged CLI onboarding smoke — full offline loop (2026-12-24)
 
+> **Historical artifact note:** this record predates the package rename to
+> `@riftqa/cli`. It exercised the earlier `@rift/cli` /
+> `rift-cli-0.1.0.tgz` artifact; current install docs use `@riftqa/cli` /
+> `riftqa-cli-0.1.0.tgz`. Commands and hashes below are preserved as
+> historical evidence of that run.
+
 Status: **PENDING REVIEW — self-run smoke evidence; not yet accepted.**
 Recorded by the operator on a local Mac. The maintainer owns the acceptance
 verdict. This record covers the onboarding demo: one command demonstrates the
@@ -120,8 +126,10 @@ exit 0, 361.34 s (2026-12-24).
 ## Limits / findings
 
 - `npm whoami` reported `ENEEDAUTH`; no npm registry publish was attempted.
-  `@rift/cli` is packed and smoke-tested locally; `npx @rift/cli demo` is not
-  live until maintainer publishes with npm credentials and confirms scope ownership.
+  At the time of this record the package was `@rift/cli` (renamed to
+  `@riftqa/cli` afterward); it was packed and smoke-tested locally, and
+  `npx @riftqa/cli demo` is not live until the maintainer publishes with npm
+  credentials and npm org setup.
 - Demo is explicitly fake-tested/offline: scripted provider and fake
   agent-browser fixture, not evidence of real LLM or real browser behavior.
   Real-environment claims remain in `docs/status.md`.

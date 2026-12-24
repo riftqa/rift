@@ -1,59 +1,77 @@
-# @rift/cli
+# @riftqa/cli
 
-The `rift` CLI — evidence-first AI E2E testing. Exploration produces reviewable
-candidates, human confirmation and gates verify them, and deterministic
-regression runs with zero LLM calls.
+**Explore with AI, review with humans, verify behind gates. Regression runs with zero LLM calls.**
+
+`rift` is the command-line interface for **RIFT** (Reusable Intelligence
+Framework for Testing), an evidence-first AI end-to-end testing framework. A
+model explores only an unresolved capability gap into a review-pending
+candidate; a human confirms it and explicit gates (G1–G6) verify it; promoted
+knowledge is compiled into a plan, and later regression runs deterministically
+with **zero model calls**. Promotion stops at `TESTED`; nothing becomes
+`STABLE` automatically.
+
+![RIFT demo: offline fake-tested pipeline walkthrough](https://raw.githubusercontent.com/riftqa/rift/main/docs/assets/demo.gif)
 
 ## Install
 
-From a repository checkout / release tarball (works today):
+Requires Node.js >= 20.
 
 ```bash
-pnpm pack:cli
-npm install --global apps/cli/dist/rift-cli-0.1.0.tgz
-```
-
-Not yet available on npm: the publishable `@rift/cli` package layout is built
-and smoke-tested, but publishing is pending npm credentials and package-name
-confirmation. The commands below currently return 404:
-
-```bash
-npm install --global @rift/cli
+npm install --global @riftqa/cli
 # or run without installing
-npx @rift/cli demo
+npx @riftqa/cli demo /tmp/rift-demo
 ```
 
-The package is self-contained: one ESM bundle with no runtime dependencies,
-plus the project template, demo-shop assets, Step 5 overlay and fake
-agent-browser fixture.
+The package is self-contained (zero runtime dependencies) and exposes the
+`rift` command plus the project template, demo-shop assets, Step 5 overlay,
+and the offline fake agent-browser fixture.
 
-## First 5 minutes
+## Quick start
 
 ```bash
-rift demo /tmp/rift-demo
-rift doctor --project /tmp/rift-demo
-rift init /tmp/my-tests --name my-project
-rift validate /tmp/my-tests
+npx @riftqa/cli demo /tmp/rift-demo
+npx @riftqa/cli doctor --project /tmp/rift-demo
+npx @riftqa/cli init /tmp/my-tests --name my-project
+npx @riftqa/cli validate /tmp/my-tests
 ```
 
-`rift demo` (alias `rift quickstart`) copies the bundled demo-shop project,
-installs the refund exploration overlay only in that copy, and runs the full
-offline **fake-tested** loop in typically under 30 s (timing depends on the
-machine): scripted fake provider explores the
-missing `order.request_refund` capability → candidate review-pending →
-demo-only simulated confirm (`rift-demo`) → verify gates G1/G2/G4/G6 with the
-bundled fake agent-browser fixture → promote `TESTED` → compile → 3× zero-LLM
-regression asserting `refund.requested` PASSED (`llmCalls: 0`). It leaves
-evidence in `/tmp/rift-demo/evidence/`, `demo-summary.json`, and `demo-app/`
-for offline reruns. No API key, Chrome or network is required; output labels
-the fake provider/browser explicitly (not real-provider/real-browser evidence).
+With a global install, use `rift` directly: `rift demo /tmp/rift-demo`,
+`rift doctor --project /tmp/rift-demo`, and so on.
 
-`rift doctor [directory] [--project <directory>] [--json]` checks Node.js >= 20,
-bundled assets, optional `agent-browser` / `k6`, and inside a project the
-profile schema and provider readiness. Warnings for optional tools exit 0;
-failures exit 1.
+`rift demo` (alias `quickstart`) copies the bundled demo-shop project, installs
+the refund exploration overlay only in that copy, and walks the full loop
+offline in typically under 30 s (timing depends on the machine): scripted fake
+provider explores the missing `order.request_refund` capability → candidate
+review-pending → demo-only simulated confirm (`rift-demo`) → verify gates
+G1/G2/G4/G6 with the bundled fake agent-browser → promote `TESTED` → compile →
+3× zero-LLM regression (`llmCalls: 0`). It needs no API key, Chrome or network,
+and the target directory must be fresh/empty. Output labels the fake
+provider/browser explicitly and states it is not real-provider/real-browser
+evidence. Evidence lands in `/tmp/rift-demo/evidence/`, `demo-summary.json`,
+and `demo-app/` for offline reruns.
+
+## What is and is not verified
+
+- **implemented:** RFC-0001 phases 0–6, including Web, API/data, mobile,
+  performance, knowledge reuse, diagnosis/repair, remote runner, CI/reporting,
+  and the `rift` CLI.
+- **fake-tested:** `rift demo` is an offline fake-tested pipeline walkthrough
+  (scripted fake provider + fake agent-browser). It proves the product flow,
+  not real exploration quality.
+- **real-verified:** small, disclosed real-provider/real-browser evidence exists
+  for local/self-hosted fixtures in the [benchmark](https://github.com/riftqa/rift/blob/main/docs/benchmark.md)
+  and [verification status](https://github.com/riftqa/rift/blob/main/docs/status.md).
+  Failures are recorded honestly: all 8 decoy series failed, and the only
+  hosted third-party attempt failed closed and is pending review. "Explore
+  once" is a design goal, not a measured result. Promotion stops at `TESTED`;
+  nothing becomes `STABLE` automatically.
+- **human-gated:** real projects require human review and explicit
+  confirmation (`rift explore --confirm <id>` or `--reject --reason`); the
+  built-in demo's auto-confirm is a demo-only fixture.
 
 ## Provider setup (for `rift explore`)
+
+Exploration is opt-in and BYOK:
 
 ```bash
 rift configure --enable \
@@ -67,22 +85,31 @@ rift configure --check
 
 `rift configure` edits only `framework.ai` and the matching
 `credentials.<name>.secret` reference; it never accepts, prints or writes a
-plaintext key. See the configure guide in the repository
-(`docs/guides/configure.md`).
+plaintext key. The environment must declare `exploration.allowed: true` and its
+policy vocabulary. See the [configure guide](https://github.com/riftqa/rift/blob/main/docs/guides/configure.md)
+and [exploration guides](https://github.com/riftqa/rift/blob/main/docs/guides/README.md).
 
 ## Commands
 
 Implemented: `demo` / `quickstart`, `doctor`, `init`, `configure`, `validate`
 (`--quiet` prints only the result/errors), `compile` (+ `--check` drift
-detection), `explore` (dry-run, `--execute`, `--confirm`/`--reject`,
-`export`), `regression` (zero LLM, `--remote` dispatch), `verify`
-(G1/G2/G4/G6, plus G3/G5 for repairs; `UNVERIFIED → TESTED` only),
-`diagnose`, `repair --candidate|--confirm|--reject`, `knowledge
+detection), `explore` (dry-run, `--execute`, `--confirm`/`--reject`, `export`),
+`regression` (zero LLM, `--remote` dispatch), `verify` (G1/G2/G4/G6, plus
+G3/G5 for repairs; `UNVERIFIED → TESTED` only), `diagnose`,
+`repair --candidate|--confirm|--reject`, `knowledge
 index|list|inspect|resolve|impact|promote|retire|health`, `metrics`,
 `api check`, `mock record|replay|check`, `runner health|serve`, `impact`,
 `report`, `dashboard`, and `workspace list|validate|metrics`. Unknown commands
 exit 2; nothing fakes behavior that is not implemented.
 
-See the repository [README](https://github.com/riftqa/rift#readme) and
-[verification status](https://github.com/riftqa/rift/blob/main/docs/status.md)
-for what is implemented, fake-tested and real-environment-verified.
+## Links
+
+- [Repository](https://github.com/riftqa/rift)
+- [5-minute quickstart](https://github.com/riftqa/rift/blob/main/docs/guides/quickstart.md)
+- [Benchmark and failures](https://github.com/riftqa/rift/blob/main/docs/benchmark.md)
+- [Verification status](https://github.com/riftqa/rift/blob/main/docs/status.md)
+- [Security policy](https://github.com/riftqa/rift/blob/main/SECURITY.md)
+- [Contributing](https://github.com/riftqa/rift/blob/main/CONTRIBUTING.md)
+- [Changelog](https://github.com/riftqa/rift/blob/main/CHANGELOG.md)
+
+MIT license.

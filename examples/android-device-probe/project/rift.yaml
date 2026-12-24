@@ -1,0 +1,29 @@
+schemaVersion: "0.1"
+project:
+  name: android-device-probe
+  description: "Real Android physical-device probe for runner-mobile (Settings smoke)"
+framework:
+  version: "0.1.0"
+  ai:
+    enabled: false
+runners:
+  - mobile
+lifecycle:
+  passesToTested: 1
+  passesToStable: 2
+  agingDays: 14
+regression:
+  llm: false
+  failOnUnknown: true
+evolution:
+  autoPromote: false
+  requireIndependentVerification: true
+  preserveStableVersions: true
+environments:
+  # One Android device attached via adb; when several are connected add
+  # `serial: <adb serial>` locally (do not commit a personal device id).
+  android-real:
+    baseUrl: http://127.0.0.1:4173
+    device:
+      platform: android
+      app: com.android.settings

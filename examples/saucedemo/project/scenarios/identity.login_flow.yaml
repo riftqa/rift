@@ -1,0 +1,6 @@
+id: identity.login_flow
+name: Login only (deterministic bootstrap for identity.login)
+tags: [saucedemo, pilot, real-app]
+preconditions: [test_user_exists]
+capabilities: [identity.login]
+assertions: [identity.authenticated]

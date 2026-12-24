@@ -1,0 +1,13 @@
+id: account.view_orders
+name: View my orders (reuses identity.login)
+tags:
+  - example
+  - phase1
+preconditions:
+  - test_user_exists
+capabilities:
+  - identity.login
+  - account.view_orders
+assertions:
+  - identity.authenticated
+  - orders.listed

@@ -1,0 +1,35 @@
+{
+  "name": "@rift/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ../../scripts/build-cli-package.mjs"
+  },
+  "dependencies": {
+    "@rift/assertion": "workspace:*",
+    "@rift/compiler": "workspace:*",
+    "@rift/contracts": "workspace:*",
+    "@rift/core": "workspace:*",
+    "@rift/evidence": "workspace:*",
+    "@rift/evolution": "workspace:*",
+    "@rift/explorer": "workspace:*",
+    "@rift/knowledge": "workspace:*",
+    "@rift/reporter": "workspace:*",
+    "@rift/runner-api": "workspace:*",
+    "@rift/runner-mobile": "workspace:*",
+    "@rift/runner-performance": "workspace:*",
+    "@rift/runner-protocol": "workspace:*",
+    "@rift/runner-web": "workspace:*",
+    "@rift/schema": "workspace:*",
+    "yaml": "^2.8.0"
+  }
+}

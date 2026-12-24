@@ -1,0 +1,11 @@
+id: article.publish
+name: Publish article
+purpose: Create and publish an article from the editor
+tags: [article, editor]
+preconditions: [session_established]
+postconditions: [article_published]
+assertionContracts: [article.published]
+implementations:
+  - recipeId: article.publish.web
+    platform: web
+    adapter: web.agent-browser

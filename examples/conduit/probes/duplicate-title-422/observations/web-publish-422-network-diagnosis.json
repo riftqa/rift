@@ -1,0 +1,28 @@
+{
+  "runId": "conduit-422-web-net-1",
+  "scenarioId": "article.publish_flow",
+  "status": "FAILED",
+  "primary": "DATA_ISSUE",
+  "diagnosed_at": "2026-12-22T07:41:00.716Z",
+  "note": "diagnosis is a hypothesis with evidence (RFC §11.2), not a fact",
+  "diagnoses": [
+    {
+      "recipeId": "article.publish.web",
+      "recipeVersion": "1.0.0",
+      "category": "DATA_ISSUE",
+      "confidence": 0.8,
+      "failure_signature": "-|ASSERTION:article.published|missing required evidence: article_title",
+      "rationale": "assertion failed because precondition data was absent, not because behavior was wrong",
+      "evidence": [
+        "assertion article.published (business_state): missing required evidence: article_title"
+      ],
+      "recommended_action": "fix data preparation and rerun; do not degrade recipe health",
+      "runId": "conduit-422-web-net-1",
+      "scenarioId": "article.publish_flow",
+      "health_action": "none"
+    }
+  ],
+  "affected_scenarios": [
+    "article.publish_flow"
+  ]
+}

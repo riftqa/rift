@@ -1,0 +1,6 @@
+id: identity.login_flow
+name: Login only (bootstrap verify for identity.login)
+tags: [conduit, real-app]
+preconditions: [test_user_exists]
+capabilities: [identity.login]
+assertions: [identity.authenticated]

@@ -1,0 +1,64 @@
+# EXAMPLE — semantic steps only; no refs, coordinates, or positional selectors.
+id: identity.login.web
+capabilityId: identity.login
+platform: web
+adapter: web.agent-browser
+version: 0.1.0
+lifecycle: UNVERIFIED
+health: HEALTHY
+steps:
+  - step_key: identity.open_login
+    scope:
+      app: example-web
+      page: login
+    semantic:
+      role: heading
+      accessible_name: Sign in
+      purpose: Confirm the login page is shown
+    locator_candidates:
+      - strategy: role_name
+        role: heading
+        name: Sign in
+        exact: true
+    # Actions are explicit, never inferred from the semantic role. A step
+    # without an action must be marked draft: true / executable: false.
+    action:
+      kind: wait_visible
+    assertions:
+      - kind: step_visible
+  - step_key: identity.submit_login
+    scope:
+      app: example-web
+      page: login
+      container: login-form
+    preconditions:
+      - credentials_filled
+    semantic:
+      role: button
+      accessible_name: Sign in
+      purpose: Submit credentials and establish the session
+    locator_candidates:
+      - strategy: role_name
+        role: button
+        name: Sign in
+        exact: true
+      - strategy: test_id
+        value: login-submit
+    disambiguation:
+      description: Submit button inside the login form, not the header sign-in link
+    action:
+      kind: click
+      extract:
+        session_user_id:
+          strategy: test_id
+          value: session-user
+        # entity+state contracts evidence `<entity>_status` (here
+        # session_status must read "authenticated"); extract it for real.
+        session_status:
+          strategy: test_id
+          value: session-status
+    assertions:
+      - kind: business_state
+        contract: identity.authenticated
+provenance:
+  source: template-example

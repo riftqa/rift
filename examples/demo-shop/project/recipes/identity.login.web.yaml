@@ -1,0 +1,99 @@
+id: identity.login.web
+capabilityId: identity.login
+platform: web
+adapter: web.agent-browser
+version: 1.0.0
+lifecycle: STABLE
+health: HEALTHY
+steps:
+  - step_key: identity.open_login
+    scope:
+      app: demo-shop
+      page: login
+    semantic:
+      role: heading
+      accessible_name: 登录
+      purpose: Open the shop and confirm the login page is shown
+    locator_candidates:
+      - strategy: role_name
+        role: heading
+        name: 登录
+        exact: true
+    action:
+      kind: open
+      path: /
+    assertions:
+      - kind: step_visible
+  - step_key: identity.fill_username
+    scope:
+      app: demo-shop
+      page: login
+      container: login-form
+    semantic:
+      role: textbox
+      accessible_name: 用户名
+      purpose: Enter the test username
+    locator_candidates:
+      - strategy: role_name
+        role: textbox
+        name: 用户名
+        exact: true
+      - strategy: test_id
+        value: username
+    action:
+      kind: fill
+      value_from:
+        secret: demo-username
+    assertions:
+      - kind: step_visible
+  - step_key: identity.fill_password
+    scope:
+      app: demo-shop
+      page: login
+      container: login-form
+    semantic:
+      role: textbox
+      accessible_name: 密码
+      purpose: Enter the test password from a secret reference
+    locator_candidates:
+      - strategy: role_name
+        role: textbox
+        name: 密码
+        exact: true
+      - strategy: test_id
+        value: password
+    action:
+      kind: fill
+      value_from:
+        secret: demo-password
+    assertions:
+      - kind: step_visible
+  - step_key: identity.submit_login
+    scope:
+      app: demo-shop
+      page: login
+      container: login-form
+    preconditions:
+      - credentials_filled
+    semantic:
+      role: button
+      accessible_name: 登录
+      purpose: Submit credentials and establish the session
+    locator_candidates:
+      - strategy: role_name
+        role: button
+        name: 登录
+        exact: true
+      - strategy: test_id
+        value: login-submit
+    action:
+      kind: click
+      extract:
+        session_user_id:
+          strategy: test_id
+          value: session-user
+    assertions:
+      - kind: business_state
+        contract: identity.authenticated
+provenance:
+  source: phase1-example

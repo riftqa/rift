@@ -1,0 +1,11 @@
+id: identity.authenticated
+kind: business_state
+description: The inventory header shows Open Menu, only rendered for an authenticated session
+expected:
+  entity: session
+  fields:
+    auth_marker: "Open Menu"
+evidence:
+  required: [auth_marker]
+failure_policy:
+  on_missing_evidence: fail

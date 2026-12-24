@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rift.dev/schemas/assertion.schema.json",
+  "title": "RIFT Assertion Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "expected",
+    "evidence",
+    "failure_policy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]+$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "business_state",
+        "api_state",
+        "data_state",
+        "step_visible",
+        "element_present",
+        "element_visible",
+        "element_clickable",
+        "no_error",
+        "url_changed",
+        "metric_threshold",
+        "url_contains",
+        "visible",
+        "text_equals",
+        "text_contains",
+        "performance",
+        "performance_threshold"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "expected": {},
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required"
+      ],
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "failure_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "on_missing_evidence"
+      ],
+      "properties": {
+        "on_missing_evidence": {
+          "type": "string",
+          "enum": [
+            "fail",
+            "warn"
+          ]
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "business_state",
+              "api_state",
+              "data_state"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "properties": {
+              "required": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "required"
+            ]
+          }
+        },
+        "required": [
+          "evidence"
+        ]
+      }
+    }
+  ]
+}

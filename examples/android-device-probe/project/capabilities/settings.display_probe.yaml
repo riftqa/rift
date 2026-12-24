@@ -1,0 +1,19 @@
+id: settings.display_probe
+name: Android Settings real-device probe
+purpose: >-
+  Exercise runner-mobile against a real Android device through system
+  Settings: open, role-kind matching, snapshot extraction, ImageButton
+  navigation, a SearchEditText role match, and evidence capture.
+tags:
+  - android
+  - probe
+preconditions:
+  - android_device_connected
+postconditions:
+  - settings_probe_evidenced
+assertionContracts:
+  - settings.display_ready
+implementations:
+  - recipeId: settings.display_probe.android
+    platform: android
+    adapter: mobile.agent-device

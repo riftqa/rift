@@ -1,0 +1,399 @@
+{
+  "scenarioId": "checkout.happy_path",
+  "platform": "web",
+  "environment": "local",
+  "baseUrl": "http://127.0.0.1:4173",
+  "capabilities": [
+    "identity.login",
+    "cart.add_item",
+    "checkout.submit_order"
+  ],
+  "assertions": [
+    "identity.authenticated",
+    "order.created"
+  ],
+  "steps": [
+    {
+      "index": 0,
+      "step_key": "identity.open_login",
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "platform": "web",
+      "adapter": "web.agent-browser",
+      "scope": {
+        "app": "demo-shop",
+        "page": "login"
+      },
+      "semantic": {
+        "role": "heading",
+        "accessible_name": "登录",
+        "purpose": "Open the shop and confirm the login page is shown"
+      },
+      "locator_candidates": [
+        {
+          "strategy": "role_name",
+          "role": "heading",
+          "name": "登录",
+          "exact": true
+        }
+      ],
+      "action": {
+        "kind": "open",
+        "path": "/"
+      },
+      "assertions": [
+        {
+          "kind": "step_visible"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "index": 1,
+      "step_key": "identity.fill_username",
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "platform": "web",
+      "adapter": "web.agent-browser",
+      "scope": {
+        "app": "demo-shop",
+        "page": "login",
+        "container": "login-form"
+      },
+      "semantic": {
+        "role": "textbox",
+        "accessible_name": "用户名",
+        "purpose": "Enter the test username"
+      },
+      "locator_candidates": [
+        {
+          "strategy": "role_name",
+          "role": "textbox",
+          "name": "用户名",
+          "exact": true
+        },
+        {
+          "strategy": "test_id",
+          "value": "username"
+        }
+      ],
+      "action": {
+        "kind": "fill",
+        "value_from": {
+          "secret": "demo-username"
+        }
+      },
+      "assertions": [
+        {
+          "kind": "step_visible"
+        }
+      ],
+      "dependsOn": [
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "step_key": "identity.fill_password",
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "platform": "web",
+      "adapter": "web.agent-browser",
+      "scope": {
+        "app": "demo-shop",
+        "page": "login",
+        "container": "login-form"
+      },
+      "semantic": {
+        "role": "textbox",
+        "accessible_name": "密码",
+        "purpose": "Enter the test password from a secret reference"
+      },
+      "locator_candidates": [
+        {
+          "strategy": "role_name",
+          "role": "textbox",
+          "name": "密码",
+          "exact": true
+        },
+        {
+          "strategy": "test_id",
+          "value": "password"
+        }
+      ],
+      "action": {
+        "kind": "fill",
+        "value_from": {
+          "secret": "demo-password"
+        }
+      },
+      "assertions": [
+        {
+          "kind": "step_visible"
+        }
+      ],
+      "dependsOn": [
+        1
+      ]
+    },
+    {
+      "index": 3,
+      "step_key": "identity.submit_login",
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "platform": "web",
+      "adapter": "web.agent-browser",
+      "scope": {
+        "app": "demo-shop",
+        "page": "login",
+        "container": "login-form"
+      },
+      "semantic": {
+        "role": "button",
+        "accessible_name": "登录",
+        "purpose": "Submit credentials and establish the session"
+      },
+      "locator_candidates": [
+        {
+          "strategy": "role_name",
+          "role": "button",
+          "name": "登录",
+          "exact": true
+        },
+        {
+          "strategy": "test_id",
+          "value": "login-submit"
+        }
+      ],
+      "action": {
+        "kind": "click",
+        "extract": {
+          "session_user_id": {
+            "strategy": "test_id",
+            "value": "session-user"
+          }
+        }
+      },
+      "assertions": [
+        {
+          "kind": "business_state",
+          "contract": "identity.authenticated"
+        }
+      ],
+      "dependsOn": [
+        2
+      ]
+    },
+    {
+      "index": 4,
+      "step_key": "cart.add_apple",
+      "capabilityId": "cart.add_item",
+      "recipeId": "cart.add_item.web",
+      "recipeVersion": "1.1.0",
+      "platform": "web",
+      "adapter": "web.agent-browser",
+      "scope": {
+        "app": "demo-shop",
+        "page": "home",
+        "container": "product-apple"
+      },
+      "semantic": {
+        "role": "button",
+        "accessible_name": "加入购物车",
+        "purpose": "Add the apple product to the cart (scoped; banana has the same button name)"
+      },
+      "locator_candidates": [
+        {
+          "strategy": "role_name",
+          "role": "button",
+          "name": "加入购物车",
+          "exact": true
+        }
+      ],
+      "disambiguation": {
+        "description": "Add-to-cart button inside the apple product container"
+      },
+      "action": {
+        "kind": "click"
+      },
+      "assertions": [
+        {
+          "kind": "step_visible"
+        }
+      ],
+      "dependsOn": [
+        3
+      ]
+    },
+    {
+      "index": 5,
+      "step_key": "cart.go_checkout",
+      "capabilityId": "cart.add_item",
+      "recipeId": "cart.add_item.web",
+      "recipeVersion": "1.1.0",
+      "platform": "web",
+      "adapter": "web.agent-browser",
+      "scope": {
+        "app": "demo-shop",
+        "page": "home"
+      },
+      "semantic": {
+        "role": "button",
+        "accessible_name": "去结算",
+        "purpose": "Proceed from the product list to checkout"
+      },
+      "locator_candidates": [
+        {
+          "strategy": "role_name",
+          "role": "button",
+          "name": "去结算",
+          "exact": true
+        },
+        {
+          "strategy": "test_id",
+          "value": "go-checkout"
+        }
+      ],
+      "action": {
+        "kind": "click",
+        "extract": {
+          "summary_count": {
+            "strategy": "test_id",
+            "value": "summary-count"
+          }
+        }
+      },
+      "assertions": [
+        {
+          "kind": "step_visible"
+        },
+        {
+          "kind": "business_state",
+          "contract": "cart.checkout_ready"
+        }
+      ],
+      "dependsOn": [
+        4
+      ]
+    },
+    {
+      "index": 6,
+      "step_key": "checkout.submit_order",
+      "capabilityId": "checkout.submit_order",
+      "recipeId": "checkout.submit_order.web",
+      "recipeVersion": "1.0.0",
+      "platform": "web",
+      "adapter": "web.agent-browser",
+      "scope": {
+        "app": "demo-shop",
+        "page": "checkout",
+        "container": "order-summary"
+      },
+      "semantic": {
+        "role": "button",
+        "accessible_name": "提交订单",
+        "purpose": "提交当前订单并进入支付流程"
+      },
+      "locator_candidates": [
+        {
+          "strategy": "role_name",
+          "role": "button",
+          "name": "提交订单",
+          "exact": true
+        }
+      ],
+      "disambiguation": {
+        "description": "订单汇总区域中的提交按钮，不是页脚的同名按钮"
+      },
+      "action": {
+        "kind": "click"
+      },
+      "assertions": [
+        {
+          "kind": "business_state",
+          "contract": "order.created"
+        }
+      ],
+      "dependsOn": [
+        5
+      ]
+    },
+    {
+      "index": 7,
+      "step_key": "checkout.confirm_order",
+      "capabilityId": "checkout.submit_order",
+      "recipeId": "checkout.submit_order.web",
+      "recipeVersion": "1.0.0",
+      "platform": "web",
+      "adapter": "web.agent-browser",
+      "scope": {
+        "app": "demo-shop",
+        "page": "confirmation"
+      },
+      "semantic": {
+        "role": "heading",
+        "accessible_name": "订单已创建",
+        "purpose": "Confirm the order and extract its id and status as evidence"
+      },
+      "locator_candidates": [
+        {
+          "strategy": "role_name",
+          "role": "heading",
+          "name": "订单已创建",
+          "exact": true
+        }
+      ],
+      "action": {
+        "kind": "assert",
+        "extract": {
+          "order_id": {
+            "strategy": "test_id",
+            "value": "order-id"
+          },
+          "order_status": {
+            "strategy": "test_id",
+            "value": "order-status"
+          }
+        }
+      },
+      "assertions": [
+        {
+          "kind": "business_state",
+          "contract": "order.created"
+        }
+      ],
+      "dependsOn": [
+        6
+      ]
+    }
+  ],
+  "requiredCapabilities": [
+    "semantic_locator",
+    "screenshot"
+  ],
+  "provenance": {
+    "scenario_hash": "sha256:e316ebae89d532c84329c48bf7474de1c93a0c91e827f05abec6129404bf58a2",
+    "recipe_versions": [
+      {
+        "id": "identity.login.web",
+        "version": "1.0.0"
+      },
+      {
+        "id": "cart.add_item.web",
+        "version": "1.1.0"
+      },
+      {
+        "id": "checkout.submit_order.web",
+        "version": "1.0.0"
+      }
+    ],
+    "compiler_version": "0.1.0",
+    "adapter_version": "0.1.0",
+    "environment_profile_hash": "sha256:ac41b912df62b512cb985bdde72740f099e38bac4f6c2ed99f8f3ec66b70cb66",
+    "generated_at": "2026-12-18T18:59:56.548Z"
+  }
+}

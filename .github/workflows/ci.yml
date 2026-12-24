@@ -1,0 +1,114 @@
+# Deterministic CI (push/PR): fake agent-browser/agent-device/k6, no
+# network/Chrome/device. Real-browser E2E is separate and non-gating:
+# .github/workflows/e2e-real.yml (manual/weekly).
+# Third-party actions are pinned to full commit SHAs (version in the
+# trailing comment); Dependabot (.github/dependabot.yml) proposes bumps.
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.34.10
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Smoke — init and validate a fresh project
+        run: |
+          node apps/cli/dist/main.js init /tmp/rift-smoke --name smoke-project
+          node apps/cli/dist/main.js validate /tmp/rift-smoke
+      # Product onboarding: build the self-contained npm tarball, install it
+      # into a temp prefix, and run doctor + demo from an unrelated directory
+      # (proves templates/demo assets are bundled, no monorepo needed).
+      - name: Smoke — packaged CLI tarball (doctor + demo, fresh dir)
+        run: |
+          TMP="$(mktemp -d)"
+          TARBALL="$(npm pack ./apps/cli/dist/package --pack-destination "$TMP" | tail -n 1)"
+          npm install --global --prefix "$TMP/prefix" "$TMP/$TARBALL" --no-audit --no-fund
+          cd "$TMP"
+          export PATH="$TMP/prefix/bin:$PATH"
+          rift --version
+          rift doctor --json
+          rift demo "$TMP/demo"
+          test -f "$TMP/demo/evidence/demo-regression-1.json"
+          test -f "$TMP/demo/demo-summary.json"
+          rift validate "$TMP/demo" --quiet
+          rift doctor --project "$TMP/demo" --json
+      # Deterministic only: fake agent-browser CLI, no network/Chrome.
+      # (pnpm test already covers compile+regression+verify+10x via the fake.)
+      - name: Smoke — compile the example project, drift-check, knowledge reuse
+        run: |
+          cp -r examples/demo-shop/project /tmp/rift-example
+          node apps/cli/dist/main.js validate /tmp/rift-example
+          # Committed generated plans must reproduce from current knowledge
+          # (RFC §5.4 compile drift detection), before any recompilation.
+          node apps/cli/dist/main.js compile --check --project /tmp/rift-example
+          node apps/cli/dist/main.js compile --project /tmp/rift-example
+          test -f /tmp/rift-example/generated/checkout.happy_path.plan.json
+          node apps/cli/dist/main.js compile --check --project /tmp/rift-example
+          # Phase 2: third scenario resolves with zero gaps from existing
+          # knowledge; metrics derive from assets, no LLM/network involved.
+          node apps/cli/dist/main.js knowledge index --project /tmp/rift-example
+          node apps/cli/dist/main.js knowledge resolve checkout.cart_ready --project /tmp/rift-example
+          node apps/cli/dist/main.js metrics --project /tmp/rift-example
+      # Phase 4: OpenAPI endpoint check + mock store integrity (offline).
+      - name: Smoke — API check and mock check on the example project
+        run: |
+          node apps/cli/dist/main.js api check --project /tmp/rift-example
+          node apps/cli/dist/main.js mock check --store /tmp/rift-example/mocks/payment-status.json
+      # Phase 5: cross-platform coverage + per-platform compile + mobile/perf
+      # regression via deterministic fake agent-device/k6 (no device/network).
+      - name: Smoke — Phase 5 coverage, mobile and performance (fakes)
+        env:
+          RIFT_SECRET_DEMO_USERNAME: demo-user
+          RIFT_SECRET_DEMO_PASSWORD: demo-pass
+          RIFT_SECRET_DEMO_TOKEN: demo-token
+        run: |
+          node apps/cli/dist/main.js knowledge resolve checkout.happy_path --platform ios --project /tmp/rift-example
+          node apps/cli/dist/main.js compile checkout.happy_path --platform ios --project /tmp/rift-example
+          node apps/cli/dist/main.js compile checkout.happy_path --platform android --project /tmp/rift-example
+          node apps/cli/dist/main.js compile checkout.performance --platform performance --project /tmp/rift-example
+          test -f /tmp/rift-example/generated/checkout.performance.performance.k6.js
+          node apps/cli/dist/main.js compile --check --project /tmp/rift-example
+          RIFT_AGENT_DEVICE_BIN=$PWD/tests/fixtures/fake-agent-device.mjs \
+          node apps/cli/dist/main.js regression checkout.happy_path --platform ios --env ios-sim --project /tmp/rift-example
+          RIFT_K6_BIN=$PWD/tests/fixtures/fake-k6.mjs \
+          node apps/cli/dist/main.js regression checkout.performance --platform performance --project /tmp/rift-example
+          node apps/cli/dist/main.js runner health --project /tmp/rift-example
+      # Phase 6: impact selection, health governance, reports, dashboard,
+      # workspace aggregation (deterministic, offline).
+      - name: Smoke — Phase 6 impact/health/report/dashboard/workspace
+        run: |
+          node apps/cli/dist/main.js impact --files recipes/checkout.submit_order.web.yaml --project /tmp/rift-example
+          node apps/cli/dist/main.js knowledge health --project /tmp/rift-example
+          node apps/cli/dist/main.js report --format junit --out /tmp/rift-example/junit.xml --project /tmp/rift-example
+          node apps/cli/dist/main.js report --format markdown --out /tmp/rift-example/summary.md --project /tmp/rift-example
+          node apps/cli/dist/main.js dashboard --project /tmp/rift-example
+          test -f /tmp/rift-example/dashboard.html
+          printf 'projects:\n  - name: example\n    path: /tmp/rift-example\n' > /tmp/rift-workspace.yaml
+          node apps/cli/dist/main.js workspace metrics --workspace /tmp/rift-workspace.yaml
+      # Conduit real-app assets guard (no browser/network): the seeded
+      # project must keep validating, both publish and favorite scenarios
+      # must keep compiling from TESTED knowledge, and metrics must keep
+      # deriving from the committed evidence. No compile --check here:
+      # no plans are committed for Conduit, so an all-scenario drift
+      # check fails by design.
+      - name: Smoke — Conduit project validate, compile publish/favorite, metrics
+        run: |
+          cp -r examples/conduit/project /tmp/rift-conduit
+          node apps/cli/dist/main.js validate /tmp/rift-conduit
+          node apps/cli/dist/main.js compile article.publish_flow --project /tmp/rift-conduit
+          test -f /tmp/rift-conduit/generated/article.publish_flow.plan.json
+          node apps/cli/dist/main.js compile article.favorite_flow --project /tmp/rift-conduit
+          test -f /tmp/rift-conduit/generated/article.favorite_flow.plan.json
+          node apps/cli/dist/main.js knowledge resolve article.favorite_flow --project /tmp/rift-conduit
+          node apps/cli/dist/main.js metrics --project /tmp/rift-conduit

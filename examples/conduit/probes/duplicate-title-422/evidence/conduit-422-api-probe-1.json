@@ -1,0 +1,83 @@
+{
+  "runId": "conduit-422-api-probe-1",
+  "scenarioId": "probe.duplicate_article",
+  "status": "FAILED",
+  "createdAt": "2026-12-22T07:31:05.368Z",
+  "llmCalls": 0,
+  "environment": "local",
+  "adapter": "api.http",
+  "recipeVersions": [
+    {
+      "id": "probe.duplicate_article.api",
+      "version": "1.0.0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "conduit-422-api-probe-1:api_response:0-probe.create_blocker.http.json",
+      "runId": "conduit-422-api-probe-1",
+      "kind": "api_response",
+      "uri": ".rift/runs/conduit-422-api-probe-1/0-probe.create_blocker.http.json",
+      "sha256": "3e7bd5287463ab83a55240ffe89cfcd57521ba031ae6f4cb8428fc34fde8df90",
+      "createdAt": "2026-12-22T07:31:05.360Z",
+      "scenarioId": "probe.duplicate_article",
+      "recipeId": "probe.duplicate_article.api",
+      "metadata": {
+        "method": "POST",
+        "status": 201,
+        "step_key": "probe.create_blocker"
+      }
+    }
+  ],
+  "fields": {
+    "conduit_token": "[redacted]",
+    "conduit_username": "rift-user",
+    "articles_before": "0",
+    "http_error_status": "422",
+    "http_error_body": "{\"errors\":{\"title\":[\"must be unique\"]}}"
+  },
+  "assertions": [
+    {
+      "id": "article.published",
+      "kind": "business_state",
+      "status": "FAILED",
+      "message": "missing required evidence: article_title",
+      "missingEvidence": [
+        "article_title"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "probe.create_blocker",
+      "status": "PASSED",
+      "durationMs": 12,
+      "capabilityId": "probe.duplicate_article",
+      "recipeId": "probe.duplicate_article.api",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit-api",
+      "locator": {
+        "strategy": "adapter_native",
+        "matches": 1
+      },
+      "fields": {}
+    },
+    {
+      "step_key": "probe.duplicate_title",
+      "status": "FAILED",
+      "durationMs": 7,
+      "capabilityId": "probe.duplicate_article",
+      "recipeId": "probe.duplicate_article.api",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit-api",
+      "error": {
+        "code": "HTTP_STEP_FAILED",
+        "message": "HTTP POST /api/articles: expected status 201, got 422"
+      },
+      "fields": {
+        "http_error_status": "422",
+        "http_error_body": "{\"errors\":{\"title\":[\"must be unique\"]}}"
+      }
+    }
+  ]
+}

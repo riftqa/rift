@@ -1,0 +1,139 @@
+{
+  "runId": "conduit-fav-ambiguity-probe",
+  "scenarioId": "article.favorite_flow",
+  "status": "FAILED",
+  "createdAt": "2026-12-21T06:04:10.313Z",
+  "llmCalls": 0,
+  "environment": "local",
+  "adapter": "web.agent-browser",
+  "url": "http://127.0.0.1:4100/#/",
+  "recipeVersions": [
+    {
+      "id": "identity.login.web",
+      "version": "1.0.0"
+    },
+    {
+      "id": "article.favorite.web",
+      "version": "1.0.0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "conduit-fav-ambiguity-probe:screenshot:final.png",
+      "runId": "conduit-fav-ambiguity-probe",
+      "kind": "screenshot",
+      "uri": ".rift/runs/conduit-fav-ambiguity-probe/final.png",
+      "sha256": "79a65159837f7cf7c9b538ea042ddac26d0f327399adc752a465d81a46b9ef9f",
+      "createdAt": "2026-12-21T06:04:09.997Z",
+      "scenarioId": "article.favorite_flow"
+    },
+    {
+      "id": "conduit-fav-ambiguity-probe:dom_snapshot:final.snapshot.txt",
+      "runId": "conduit-fav-ambiguity-probe",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/conduit-fav-ambiguity-probe/final.snapshot.txt",
+      "sha256": "1a7c52bf3a7e1b2a055f19efcbd65bf424e43446f38f2fe41c03fafa1ec49179",
+      "createdAt": "2026-12-21T06:04:10.025Z",
+      "scenarioId": "article.favorite_flow"
+    }
+  ],
+  "fields": {
+    "auth_marker": "New Article"
+  },
+  "assertions": [
+    {
+      "id": "identity.authenticated",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (auth_marker=\"New Article\")"
+    },
+    {
+      "id": "article.favorited",
+      "kind": "business_state",
+      "status": "FAILED",
+      "message": "missing required evidence: favorites_count",
+      "missingEvidence": [
+        "favorites_count"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "identity.open_login",
+      "status": "PASSED",
+      "durationMs": 3179,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login"
+    },
+    {
+      "step_key": "identity.fill_email",
+      "status": "PASSED",
+      "durationMs": 140,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "identity.fill_password",
+      "status": "PASSED",
+      "durationMs": 104,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "identity.submit_login",
+      "status": "PASSED",
+      "durationMs": 667,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "auth_marker": "New Article"
+      }
+    },
+    {
+      "step_key": "article.open_global_feed",
+      "status": "PASSED",
+      "durationMs": 151,
+      "capabilityId": "article.favorite",
+      "recipeId": "article.favorite.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/home",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "article.favorite_seeded",
+      "status": "FAILED",
+      "durationMs": 5036,
+      "capabilityId": "article.favorite",
+      "recipeId": "article.favorite.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/home",
+      "error": {
+        "code": "AMBIGUOUS_LOCATOR",
+        "message": "ambiguous locator for step \"article.favorite_seeded\": role=button name=\"( 0 )\" matched 2 elements (no scope container); refusing to pick the first (RFC §4.4/G1) — add scope.container or a unique test_id candidate"
+      }
+    }
+  ]
+}

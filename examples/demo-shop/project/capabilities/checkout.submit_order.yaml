@@ -1,0 +1,25 @@
+id: checkout.submit_order
+name: Submit order
+purpose: Submit the current order from the order-summary area
+tags:
+  - checkout
+  - order
+preconditions:
+  - cart_has_items
+postconditions:
+  - order_created
+assertionContracts:
+  - order.created
+implementations:
+  - recipeId: checkout.submit_order.web
+    platform: web
+    adapter: web.agent-browser
+  - recipeId: checkout.submit_order.api
+    platform: api
+    adapter: api.http
+  - recipeId: checkout.submit_order.ios
+    platform: ios
+    adapter: mobile.agent-device
+  - recipeId: checkout.submit_order.android
+    platform: android
+    adapter: mobile.agent-device

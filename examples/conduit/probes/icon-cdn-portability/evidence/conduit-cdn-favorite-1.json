@@ -1,0 +1,145 @@
+{
+  "runId": "conduit-cdn-favorite-1",
+  "scenarioId": "article.favorite_flow",
+  "status": "PASSED",
+  "createdAt": "2026-12-22T09:47:30.672Z",
+  "llmCalls": 0,
+  "environment": "local",
+  "adapter": "web.agent-browser",
+  "url": "http://127.0.0.1:4100/#/",
+  "recipeVersions": [
+    {
+      "id": "identity.login.web",
+      "version": "1.0.0"
+    },
+    {
+      "id": "article.favorite.web",
+      "version": "2.0.0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "conduit-cdn-favorite-1:screenshot:final.png",
+      "runId": "conduit-cdn-favorite-1",
+      "kind": "screenshot",
+      "uri": ".rift/runs/conduit-cdn-favorite-1/final.png",
+      "sha256": "4e5e6b2a896716916561a8f3cb6cb02964aff818d839bfd7e06902a63c8d1a8a",
+      "createdAt": "2026-12-22T09:47:30.201Z",
+      "scenarioId": "article.favorite_flow"
+    },
+    {
+      "id": "conduit-cdn-favorite-1:dom_snapshot:final.snapshot.txt",
+      "runId": "conduit-cdn-favorite-1",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/conduit-cdn-favorite-1/final.snapshot.txt",
+      "sha256": "eb2775253d26e542ac695e622fe192f39f78b5938dc97b922b175a975b33e12d",
+      "createdAt": "2026-12-22T09:47:30.236Z",
+      "scenarioId": "article.favorite_flow"
+    }
+  ],
+  "fields": {
+    "conduit_token": "[redacted]",
+    "conduit_username": "rift-user",
+    "seeded_slug": "Seeded-article-for-favorite-1",
+    "alpha_slug": "Alpha-neighbor-article-1",
+    "beta_slug": "Beta-neighbor-article-1",
+    "auth_marker": "New Article",
+    "favorites_count": "( 1 )"
+  },
+  "assertions": [
+    {
+      "id": "identity.authenticated",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (auth_marker=\"New Article\")"
+    },
+    {
+      "id": "article.favorited",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (favorites_count=\"( 1 )\")"
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "identity.open_login",
+      "status": "PASSED",
+      "durationMs": 3937,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login"
+    },
+    {
+      "step_key": "identity.fill_email",
+      "status": "PASSED",
+      "durationMs": 191,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "identity.fill_password",
+      "status": "PASSED",
+      "durationMs": 144,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "identity.submit_login",
+      "status": "PASSED",
+      "durationMs": 460,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "auth_marker": "New Article"
+      }
+    },
+    {
+      "step_key": "article.open_global_feed",
+      "status": "PASSED",
+      "durationMs": 144,
+      "capabilityId": "article.favorite",
+      "recipeId": "article.favorite.web",
+      "recipeVersion": "2.0.0",
+      "scope": "conduit/home",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "article.favorite_seeded",
+      "status": "PASSED",
+      "durationMs": 253,
+      "capabilityId": "article.favorite",
+      "recipeId": "article.favorite.web",
+      "recipeVersion": "2.0.0",
+      "scope": "conduit/home",
+      "locator": {
+        "strategy": "scope_semantic",
+        "matches": 1
+      },
+      "fields": {
+        "favorites_count": "( 1 )"
+      }
+    }
+  ]
+}

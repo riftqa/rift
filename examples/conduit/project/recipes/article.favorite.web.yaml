@@ -1,0 +1,54 @@
+id: article.favorite.web
+capabilityId: article.favorite
+platform: web
+adapter: web.agent-browser
+version: 2.0.0
+lifecycle: TESTED
+health: HEALTHY
+steps:
+  - step_key: article.open_global_feed
+    scope:
+      app: conduit
+      page: home
+    semantic:
+      role: button
+      accessible_name: Global Feed
+      purpose: Open global feed
+    locator_candidates:
+      - strategy: role_name
+        role: button
+        name: Global Feed
+        exact: true
+    action:
+      kind: click
+    assertions:
+      - kind: step_visible
+  - step_key: article.favorite_seeded
+    scope:
+      app: conduit
+      page: home
+    semantic:
+      role: button
+      accessible_name: Favorite seeded article
+      purpose: Favorite the seeded article in a multi-article feed
+    locator_candidates:
+      - strategy: scope_semantic
+        role: button
+        description: Seeded article for favorite
+    action:
+      kind: click
+      extract:
+        favorites_count:
+          strategy: scope_semantic
+          role: button
+          name: ( 1 )
+          description: Seeded article for favorite
+    assertions:
+      - kind: business_state
+        contract: article.favorited
+provenance:
+  source: locator-scope-design-prototype
+  promotion:
+    promoted_at: 2026-12-21T13:57:30.524Z
+    from_candidate: conduit-favorite-v2
+    evidence: evidence/conduit-fav3-verify.json

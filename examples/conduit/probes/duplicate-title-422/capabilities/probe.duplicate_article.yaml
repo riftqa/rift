@@ -1,0 +1,11 @@
+id: probe.duplicate_article
+name: Duplicate article probe
+purpose: Exercise the real Conduit backend duplicate-title 422 response as evidence
+tags: [conduit, probe]
+preconditions: [session_established]
+postconditions: [article_created]
+assertionContracts: [article.published]
+implementations:
+  - recipeId: probe.duplicate_article.api
+    platform: api
+    adapter: api.http

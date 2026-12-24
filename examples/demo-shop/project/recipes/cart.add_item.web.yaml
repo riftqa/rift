@@ -1,0 +1,55 @@
+id: cart.add_item.web
+capabilityId: cart.add_item
+platform: web
+adapter: web.agent-browser
+version: 1.1.0
+lifecycle: STABLE
+health: HEALTHY
+steps:
+  - step_key: cart.add_apple
+    scope:
+      app: demo-shop
+      page: home
+      container: product-apple
+    semantic:
+      role: button
+      accessible_name: 加入购物车
+      purpose: Add the apple product to the cart (scoped; banana has the same button name)
+    locator_candidates:
+      - strategy: role_name
+        role: button
+        name: 加入购物车
+        exact: true
+    disambiguation:
+      description: Add-to-cart button inside the apple product container
+    action:
+      kind: click
+    assertions:
+      - kind: step_visible
+  - step_key: cart.go_checkout
+    scope:
+      app: demo-shop
+      page: home
+    semantic:
+      role: button
+      accessible_name: 去结算
+      purpose: Proceed from the product list to checkout
+    locator_candidates:
+      - strategy: role_name
+        role: button
+        name: 去结算
+        exact: true
+      - strategy: test_id
+        value: go-checkout
+    action:
+      kind: click
+      extract:
+        summary_count:
+          strategy: test_id
+          value: summary-count
+    assertions:
+      - kind: step_visible
+      - kind: business_state
+        contract: cart.checkout_ready
+provenance:
+  source: phase1-example

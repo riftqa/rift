@@ -1,0 +1,194 @@
+{
+  "runId": "mobile-demo-shop-final-1",
+  "scenarioId": "checkout.happy_path",
+  "status": "PASSED",
+  "createdAt": "2026-12-22T15:15:11.737Z",
+  "llmCalls": 0,
+  "environment": "android-emu",
+  "adapter": "mobile.agent-device",
+  "recipeVersions": [
+    {
+      "id": "identity.login.android",
+      "version": "0.1.0"
+    },
+    {
+      "id": "cart.add_item.android",
+      "version": "0.1.0"
+    },
+    {
+      "id": "checkout.submit_order.android",
+      "version": "0.1.0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "mobile-demo-shop-final-1:screenshot:final.png",
+      "runId": "mobile-demo-shop-final-1",
+      "kind": "screenshot",
+      "uri": ".rift/runs/mobile-demo-shop-final-1/final.png",
+      "sha256": "6ea1c7e8087aea90d76e1e9845133b7fb6d5f2a11ace080f57d708c05366d683",
+      "createdAt": "2026-12-22T15:15:09.381Z",
+      "scenarioId": "checkout.happy_path"
+    },
+    {
+      "id": "mobile-demo-shop-final-1:dom_snapshot:final.snapshot.txt",
+      "runId": "mobile-demo-shop-final-1",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/mobile-demo-shop-final-1/final.snapshot.txt",
+      "sha256": "cba6298ffc10b86f9c265c051bb513d15c36440801f5e8a54975e7f796c35171",
+      "createdAt": "2026-12-22T15:15:10.252Z",
+      "scenarioId": "checkout.happy_path"
+    },
+    {
+      "id": "mobile-demo-shop-final-1:dom_snapshot:final.snapshot.json",
+      "runId": "mobile-demo-shop-final-1",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/mobile-demo-shop-final-1/final.snapshot.json",
+      "sha256": "47386e8549f3f577abae7a0427d63e1e1534252aaff8ab0e09ad63bf181435fb",
+      "createdAt": "2026-12-22T15:15:10.253Z",
+      "scenarioId": "checkout.happy_path"
+    }
+  ],
+  "fields": {
+    "session_user_id": "demo-user",
+    "summary_count": "1",
+    "order_id": "ORD-20261219-001",
+    "order_status": "待支付"
+  },
+  "assertions": [
+    {
+      "id": "identity.authenticated",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (session_user_id=\"demo-user\")"
+    },
+    {
+      "id": "order.created",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (order_status=\"待支付\")"
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "identity.open_login",
+      "status": "PASSED",
+      "durationMs": 5239,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login"
+    },
+    {
+      "step_key": "identity.fill_username",
+      "status": "PASSED",
+      "durationMs": 7420,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login/login-form",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 1,
+        "container": "login-form"
+      }
+    },
+    {
+      "step_key": "identity.fill_password",
+      "status": "PASSED",
+      "durationMs": 7344,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login/login-form",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 1,
+        "container": "login-form"
+      }
+    },
+    {
+      "step_key": "identity.submit_login",
+      "status": "PASSED",
+      "durationMs": 8021,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login/login-form",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 1,
+        "container": "login-form"
+      },
+      "fields": {
+        "session_user_id": "demo-user"
+      }
+    },
+    {
+      "step_key": "cart.add_apple",
+      "status": "PASSED",
+      "durationMs": 5296,
+      "capabilityId": "cart.add_item",
+      "recipeId": "cart.add_item.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/home/product-apple",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 2,
+        "container": "product-apple"
+      }
+    },
+    {
+      "step_key": "cart.go_checkout",
+      "status": "PASSED",
+      "durationMs": 7592,
+      "capabilityId": "cart.add_item",
+      "recipeId": "cart.add_item.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/home",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "summary_count": "1"
+      }
+    },
+    {
+      "step_key": "checkout.submit_order",
+      "status": "PASSED",
+      "durationMs": 5400,
+      "capabilityId": "checkout.submit_order",
+      "recipeId": "checkout.submit_order.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/checkout/order-summary",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 2,
+        "container": "order-summary"
+      }
+    },
+    {
+      "step_key": "checkout.confirm_order",
+      "status": "PASSED",
+      "durationMs": 5284,
+      "capabilityId": "checkout.submit_order",
+      "recipeId": "checkout.submit_order.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/confirmation",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "order_id": "ORD-20261219-001",
+        "order_status": "待支付"
+      }
+    }
+  ]
+}

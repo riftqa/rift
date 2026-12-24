@@ -1,0 +1,118 @@
+id: conduit-login-v1
+kind: new
+scenario: identity.login_flow
+assertions:
+  - identity.authenticated
+recipe:
+  id: identity.login.web
+  capabilityId: identity.login
+  platform: web
+  adapter: web.agent-browser
+  version: 1.0.0
+  lifecycle: TESTED
+  health: HEALTHY
+  steps:
+    - step_key: identity.open_login
+      scope:
+        app: conduit
+        page: login
+      semantic:
+        role: heading
+        accessible_name: Sign in
+        purpose: Open login page
+      locator_candidates:
+        - strategy: role_name
+          role: heading
+          name: Sign in
+          exact: true
+      action:
+        kind: open
+        path: /#/login
+      assertions:
+        - kind: step_visible
+    - step_key: identity.fill_email
+      scope:
+        app: conduit
+        page: login
+      semantic:
+        role: textbox
+        accessible_name: Email
+        purpose: Enter seeded email
+      locator_candidates:
+        - strategy: role_name
+          role: textbox
+          name: Email
+      action:
+        kind: fill
+        value_from:
+          secret: conduit-email
+      assertions:
+        - kind: step_visible
+    - step_key: identity.fill_password
+      scope:
+        app: conduit
+        page: login
+      semantic:
+        role: textbox
+        accessible_name: Password
+        purpose: Enter seeded password
+      locator_candidates:
+        - strategy: role_name
+          role: textbox
+          name: Password
+      action:
+        kind: fill
+        value_from:
+          secret: conduit-password
+      assertions:
+        - kind: step_visible
+    - step_key: identity.submit_login
+      scope:
+        app: conduit
+        page: login
+      semantic:
+        role: button
+        accessible_name: Login
+        purpose: Submit credentials
+      locator_candidates:
+        - strategy: role_name
+          role: button
+          name: Login
+          exact: true
+      action:
+        kind: click
+        extract:
+          auth_marker:
+            strategy: role_name
+            role: link
+            name: New Article
+            exact: true
+      assertions:
+        - kind: business_state
+          contract: identity.authenticated
+  provenance:
+    source: conduit-validation-handwritten
+verification_attempts:
+  - verified_at: 2026-12-21T05:59:45.527Z
+    run_id: run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1
+    passed: true
+    evidence_index: evidence/run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1.json
+    gates:
+      G1: true
+      G2: true
+      G4: true
+      G6: true
+verification:
+  verifier: rift verify (independent rerun, zero LLM)
+  verified_at: 2026-12-21T05:59:45.527Z
+  run_id: run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1
+  evidence_index: evidence/run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1.json
+  gates:
+    G1: true
+    G2: true
+    G4: true
+    G6: true
+promoted:
+  promoted_at: 2026-12-21T05:59:47.661Z
+  recipe_id: identity.login.web
+  recipe_file: recipes/identity.login.web.yaml

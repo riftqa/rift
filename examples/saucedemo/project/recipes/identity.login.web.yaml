@@ -1,0 +1,90 @@
+id: identity.login.web
+capabilityId: identity.login
+platform: web
+adapter: web.agent-browser
+version: 1.0.0
+lifecycle: TESTED
+health: HEALTHY
+steps:
+  - step_key: identity.open_login
+    scope:
+      app: saucedemo
+      page: login
+    semantic:
+      role: heading
+      accessible_name: "Accepted usernames are:"
+      purpose: Open login page
+    locator_candidates:
+      - strategy: role_name
+        role: heading
+        name: "Accepted usernames are:"
+        exact: true
+    action:
+      kind: open
+      path: /
+    assertions:
+      - kind: step_visible
+  - step_key: identity.fill_username
+    scope:
+      app: saucedemo
+      page: login
+    semantic:
+      role: textbox
+      accessible_name: Username
+      purpose: Enter demo username from environment secret reference
+    locator_candidates:
+      - strategy: role_name
+        role: textbox
+        name: Username
+        exact: true
+    action:
+      kind: fill
+      value_from:
+        secret: saucedemo-username
+    assertions:
+      - kind: step_visible
+  - step_key: identity.fill_password
+    scope:
+      app: saucedemo
+      page: login
+    semantic:
+      role: textbox
+      accessible_name: Password
+      purpose: Enter demo password from environment secret reference
+    locator_candidates:
+      - strategy: role_name
+        role: textbox
+        name: Password
+        exact: true
+    action:
+      kind: fill
+      value_from:
+        secret: saucedemo-password
+    assertions:
+      - kind: step_visible
+  - step_key: identity.submit_login
+    scope:
+      app: saucedemo
+      page: login
+    semantic:
+      role: button
+      accessible_name: Login
+      purpose: Submit credentials
+    locator_candidates:
+      - strategy: role_name
+        role: button
+        name: Login
+        exact: true
+    action:
+      kind: click
+      extract:
+        auth_marker:
+          strategy: role_name
+          role: button
+          name: Open Menu
+          exact: true
+    assertions:
+      - kind: business_state
+        contract: identity.authenticated
+provenance:
+  source: saucedemo-pilot-handwritten

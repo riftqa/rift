@@ -1,0 +1,23 @@
+id: article.read_flow
+name: Read seeded article detail (unguided exploration, real Conduit)
+tags: [conduit, pilot, unguided]
+preconditions: [test_user_exists]
+capabilities: [identity.login, article.read]
+assertions: [identity.authenticated]
+setup: [conduit.session, conduit.read_article]
+assertion_specs:
+  article.viewed:
+    kind: business_state
+    description: The seeded article detail page shows its title
+    expected:
+      entity: article
+      fields:
+        article_title: RIFT unguided reading probe
+    evidence_required:
+      - article_title
+    extract:
+      article_title:
+        strategy: role_name
+        role: heading
+        name: RIFT unguided reading probe
+        exact: true

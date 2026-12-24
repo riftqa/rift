@@ -1,0 +1,60 @@
+# RFC-0002 Step 5 scenario intent (human-declared, not knowledge).
+# Installed into a COPY of examples/demo-shop/project by
+# scripts/explore-step5.sh — deliberately not committed into the
+# example project itself, where an unexplored gap would break
+# `rift compile --check` for every scenario. identity.login and
+# account.view_orders must resolve as reused knowledge; only
+# order.request_refund is an exploration gap (missing_recipe).
+id: checkout.refund
+name: Request a refund for a paid order (explore order.request_refund)
+description: >-
+  Log in, open my orders, open the seeded order detail, request a
+  refund and confirm it; the business outcome is refund_status
+  reaching 退款处理中, asserted by the refund.requested contract
+  exploration must reference.
+tags:
+  - example
+  - explore-step5
+preconditions:
+  - test_user_exists
+capabilities:
+  - identity.login
+  - account.view_orders
+  - order.request_refund
+assertions:
+  - identity.authenticated
+  - orders.listed
+# Human pre-authorization for L-WRITE exploration actions (RFC §3.4):
+# dry-run displays this list, never generates it. Matching requires
+# action kind + intent + resolved target name/scope (fail-closed).
+planned_writes:
+  - step_key: order.request_refund
+    intent: order.request_refund
+    action_kind: click
+    target:
+      accessible_name: 申请退款
+      scope:
+        app: demo-shop
+        page: order-detail
+        container: order-actions
+  - step_key: order.confirm_refund
+    intent: order.confirm_refund
+    action_kind: click
+    target:
+      accessible_name: 确认退款
+      scope:
+        app: demo-shop
+        page: order-detail
+        container: refund-confirm
+# Human-declared assertion spec for the contract exploration must
+# reference; the pending contract is generated from this spec and
+# hash-bound for human review at confirm (never auto-installed).
+assertion_specs:
+  refund.requested:
+    kind: business_state
+    description: Refund request accepted; order enters refund processing
+    expected:
+      entity: refund
+      state: 退款处理中
+    evidence_required:
+      - refund_status

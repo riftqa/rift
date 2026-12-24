@@ -1,0 +1,162 @@
+{
+  "runId": "mobile-scope-semantic-2",
+  "scenarioId": "probe.cart_semantic",
+  "status": "PASSED",
+  "createdAt": "2026-12-22T15:31:57.910Z",
+  "llmCalls": 0,
+  "environment": "android-emu",
+  "adapter": "mobile.agent-device",
+  "recipeVersions": [
+    {
+      "id": "identity.login.android",
+      "version": "0.1.0"
+    },
+    {
+      "id": "probe.cart_semantic.android",
+      "version": "0.1.0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "mobile-scope-semantic-2:screenshot:final.png",
+      "runId": "mobile-scope-semantic-2",
+      "kind": "screenshot",
+      "uri": ".rift/runs/mobile-scope-semantic-2/final.png",
+      "sha256": "f866903aba561f351ffb3e59b822b407cac62df87240b7bb29bdc89b154ee7e2",
+      "createdAt": "2026-12-22T15:31:55.286Z",
+      "scenarioId": "probe.cart_semantic"
+    },
+    {
+      "id": "mobile-scope-semantic-2:dom_snapshot:final.snapshot.txt",
+      "runId": "mobile-scope-semantic-2",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/mobile-scope-semantic-2/final.snapshot.txt",
+      "sha256": "69cf81304faaeb17bbdbca5d09e697eb66c1602753a34264ee90d676f53e0114",
+      "createdAt": "2026-12-22T15:31:56.182Z",
+      "scenarioId": "probe.cart_semantic"
+    },
+    {
+      "id": "mobile-scope-semantic-2:dom_snapshot:final.snapshot.json",
+      "runId": "mobile-scope-semantic-2",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/mobile-scope-semantic-2/final.snapshot.json",
+      "sha256": "e2304e87335e2319a79705e599658adde5a6c4332a248069edbb82a35577b8b1",
+      "createdAt": "2026-12-22T15:31:56.183Z",
+      "scenarioId": "probe.cart_semantic"
+    }
+  ],
+  "fields": {
+    "session_user_id": "demo-user",
+    "apple_last_added": "苹果",
+    "apple_cart_count": "1",
+    "banana_last_added": "香蕉",
+    "banana_cart_count": "2"
+  },
+  "assertions": [
+    {
+      "id": "identity.authenticated",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (session_user_id=\"demo-user\")"
+    },
+    {
+      "id": "probe.cart_sequence",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (apple_last_added=\"苹果\", apple_cart_count=\"1\", banana_last_added=\"香蕉\", banana_cart_count=\"2\")"
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "identity.open_login",
+      "status": "PASSED",
+      "durationMs": 5616,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login"
+    },
+    {
+      "step_key": "identity.fill_username",
+      "status": "PASSED",
+      "durationMs": 8104,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login/login-form",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 1,
+        "container": "login-form"
+      }
+    },
+    {
+      "step_key": "identity.fill_password",
+      "status": "PASSED",
+      "durationMs": 7664,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login/login-form",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 1,
+        "container": "login-form"
+      }
+    },
+    {
+      "step_key": "identity.submit_login",
+      "status": "PASSED",
+      "durationMs": 8109,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login/login-form",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 1,
+        "container": "login-form"
+      },
+      "fields": {
+        "session_user_id": "demo-user"
+      }
+    },
+    {
+      "step_key": "probe.add_apple_via_anchor",
+      "status": "PASSED",
+      "durationMs": 9158,
+      "capabilityId": "probe.cart_semantic",
+      "recipeId": "probe.cart_semantic.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/home",
+      "locator": {
+        "strategy": "scope_semantic",
+        "matches": 1
+      },
+      "fields": {
+        "apple_last_added": "苹果",
+        "apple_cart_count": "1"
+      }
+    },
+    {
+      "step_key": "probe.add_banana_via_anchor",
+      "status": "PASSED",
+      "durationMs": 8970,
+      "capabilityId": "probe.cart_semantic",
+      "recipeId": "probe.cart_semantic.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/home",
+      "locator": {
+        "strategy": "scope_semantic",
+        "matches": 1
+      },
+      "fields": {
+        "banana_last_added": "香蕉",
+        "banana_cart_count": "2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "runId": "mobile-demo-shop-1",
+  "scenarioId": "checkout.happy_path",
+  "status": "FAILED",
+  "createdAt": "2026-12-22T15:07:05.309Z",
+  "llmCalls": 0,
+  "environment": "android-emu",
+  "adapter": "mobile.agent-device",
+  "recipeVersions": [
+    {
+      "id": "identity.login.android",
+      "version": "0.1.0"
+    },
+    {
+      "id": "cart.add_item.android",
+      "version": "0.1.0"
+    },
+    {
+      "id": "checkout.submit_order.android",
+      "version": "0.1.0"
+    }
+  ],
+  "evidence": [],
+  "fields": {
+    "session_user_id": "demo-user",
+    "summary_count": "1",
+    "order_id": "ORD-20261219-001",
+    "order_status": "待支付"
+  },
+  "assertions": [
+    {
+      "id": "identity.authenticated",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (session_user_id=\"demo-user\")"
+    },
+    {
+      "id": "order.created",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (order_status=\"待支付\")"
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "identity.open_login",
+      "status": "PASSED",
+      "durationMs": 6090,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login"
+    },
+    {
+      "step_key": "identity.fill_username",
+      "status": "PASSED",
+      "durationMs": 7591,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login/login-form",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 1,
+        "container": "login-form"
+      }
+    },
+    {
+      "step_key": "identity.fill_password",
+      "status": "PASSED",
+      "durationMs": 7554,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login/login-form",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 1,
+        "container": "login-form"
+      }
+    },
+    {
+      "step_key": "identity.submit_login",
+      "status": "PASSED",
+      "durationMs": 8226,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/login/login-form",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 1,
+        "container": "login-form"
+      },
+      "fields": {
+        "session_user_id": "demo-user"
+      }
+    },
+    {
+      "step_key": "cart.add_apple",
+      "status": "PASSED",
+      "durationMs": 5529,
+      "capabilityId": "cart.add_item",
+      "recipeId": "cart.add_item.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/home/product-apple",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 2,
+        "container": "product-apple"
+      }
+    },
+    {
+      "step_key": "cart.go_checkout",
+      "status": "PASSED",
+      "durationMs": 7620,
+      "capabilityId": "cart.add_item",
+      "recipeId": "cart.add_item.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/home",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "summary_count": "1"
+      }
+    },
+    {
+      "step_key": "checkout.submit_order",
+      "status": "PASSED",
+      "durationMs": 5258,
+      "capabilityId": "checkout.submit_order",
+      "recipeId": "checkout.submit_order.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/checkout/order-summary",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1,
+        "globalMatches": 2,
+        "container": "order-summary"
+      }
+    },
+    {
+      "step_key": "checkout.confirm_order",
+      "status": "PASSED",
+      "durationMs": 5877,
+      "capabilityId": "checkout.submit_order",
+      "recipeId": "checkout.submit_order.android",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop/confirmation",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "order_id": "ORD-20261219-001",
+        "order_status": "待支付"
+      }
+    }
+  ]
+}

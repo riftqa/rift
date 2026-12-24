@@ -1,0 +1,12 @@
+id: identity.authenticated
+kind: business_state
+description: The session belongs to the expected test user
+expected:
+  entity: session
+  fields:
+    session_user_id: demo-user
+evidence:
+  required:
+    - session_user_id
+failure_policy:
+  on_missing_evidence: fail

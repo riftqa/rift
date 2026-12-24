@@ -1,0 +1,13 @@
+id: order.api_verified
+kind: business_state
+description: The same order is confirmed server-side via API evidence (cross-platform, RFC §7.2)
+expected:
+  entity: order
+  fields:
+    api_order_status: 待支付
+evidence:
+  required:
+    - api_order_id
+    - api_order_status
+failure_policy:
+  on_missing_evidence: fail

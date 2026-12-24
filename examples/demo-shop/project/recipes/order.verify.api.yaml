@@ -1,0 +1,36 @@
+id: order.verify.api
+capabilityId: order.verify
+platform: api
+adapter: api.http
+version: 1.0.0
+lifecycle: STABLE
+health: HEALTHY
+steps:
+  - step_key: order.verify_api
+    scope:
+      app: demo-shop-api
+    semantic:
+      role: endpoint
+      accessible_name: GET /api/orders/{id}
+      purpose: Verify the Web-created order exists server-side with matching id and status
+    locator_candidates:
+      - strategy: adapter_native
+        value: GET /api/orders/{id}
+    action:
+      kind: http
+      http:
+        method: GET
+        path: /api/orders/{{fields.order_id}}
+        headers:
+          authorization: "Bearer {{fields.auth_token}}"
+        expect_status: 200
+        extract_json:
+          api_order_id: $.order_id
+          api_order_status: $.order_status
+        assert_json:
+          $.order_id: "{{fields.order_id}}"
+    assertions:
+      - kind: business_state
+        contract: order.api_verified
+provenance:
+  source: phase4-example

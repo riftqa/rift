@@ -1,0 +1,6 @@
+id: product.view
+name: View product detail
+purpose: Open the Sauce Labs Backpack product detail page and verify its name and price
+tags: [product, read]
+preconditions: [session_established]
+postconditions: [product_viewed]

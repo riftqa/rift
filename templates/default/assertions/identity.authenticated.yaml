@@ -1,0 +1,15 @@
+# EXAMPLE — business assertion contract, independent of any runner.
+id: identity.authenticated
+kind: business_state
+description: The session belongs to the expected test user
+expected:
+  entity: session
+  state: authenticated
+evidence:
+  required:
+    - session_user_id
+    # expected.entity+state requires `<entity>_status` evidence equal to
+    # the state; missing/mismatched session_status fails the contract.
+    - session_status
+failure_policy:
+  on_missing_evidence: fail

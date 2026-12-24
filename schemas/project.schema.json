@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rift.dev/schemas/project.schema.json",
+  "title": "RIFT Project Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "project",
+    "framework",
+    "runners",
+    "lifecycle",
+    "regression",
+    "evolution",
+    "environments"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "framework": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ai": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "provider": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "api_key_secret": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z0-9][a-z0-9._-]*$",
+              "description": "BYOK: secret reference name only, never a plaintext key (RFC-0002 Q1)"
+            },
+            "base_url": {
+              "type": "string",
+              "format": "uri",
+              "description": "OpenAI-compatible endpoint base URL (BYOK); non-loopback must be HTTPS, enforced at provider construction"
+            }
+          }
+        }
+      }
+    },
+    "runners": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "web",
+          "api",
+          "mobile",
+          "performance"
+        ]
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passesToTested",
+        "passesToStable",
+        "agingDays"
+      ],
+      "properties": {
+        "passesToTested": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "passesToStable": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "agingDays": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "regression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "llm",
+        "failOnUnknown"
+      ],
+      "properties": {
+        "llm": {
+          "type": "boolean"
+        },
+        "failOnUnknown": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "autoPromote",
+        "requireIndependentVerification",
+        "preserveStableVersions"
+      ],
+      "properties": {
+        "autoPromote": {
+          "type": "boolean"
+        },
+        "requireIndependentVerification": {
+          "type": "boolean"
+        },
+        "preserveStableVersions": {
+          "type": "boolean"
+        }
+      }
+    },
+    "environments": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "baseUrl"
+        ],
+        "properties": {
+          "baseUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "description": {
+            "type": "string"
+          },
+          "device": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "platform": {
+                "type": "string",
+                "enum": [
+                  "ios",
+                  "android"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "serial": {
+                "type": "string"
+              },
+              "udid": {
+                "type": "string"
+              },
+              "app": {
+                "type": "string"
+              }
+            }
+          },
+          "runner": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "endpoint"
+            ],
+            "properties": {
+              "endpoint": {
+                "type": "string",
+                "format": "uri"
+              },
+              "healthPath": {
+                "type": "string"
+              },
+              "tokenSecret": {
+                "type": "string"
+              },
+              "executePath": {
+                "type": "string"
+              },
+              "allowedHttpOrigins": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^https?://[^/?#]+$"
+                }
+              },
+              "remote": {
+                "type": "boolean"
+              }
+            }
+          },
+          "exploration": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "allowed": {
+                "type": "boolean",
+                "default": false
+              },
+              "policy": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Project-declared exploration policy rules: business vocabulary for side-effect classification (framework ships generic mechanism defaults only; undeclared interactions pause UNKNOWN).",
+                "properties": {
+                  "deny_terms": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "write_terms": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "read_terms": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "read_roles": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "read_paths": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "credentials": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "secret"
+        ],
+        "properties": {
+          "secret": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

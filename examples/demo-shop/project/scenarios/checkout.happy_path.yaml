@@ -1,0 +1,14 @@
+id: checkout.happy_path
+name: Successful checkout
+tags:
+  - example
+  - phase1
+preconditions:
+  - test_user_exists
+capabilities:
+  - identity.login
+  - cart.add_item
+  - checkout.submit_order
+assertions:
+  - identity.authenticated
+  - order.created

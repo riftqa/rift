@@ -1,0 +1,20 @@
+id: probe.cart_semantic
+name: Real-device scope_semantic cart probe
+purpose: >-
+  Verify mobile scope_semantic on a real Android full snapshot: exact
+  anchor descriptions (苹果 / 香蕉) select their own 加入购物车 button and
+  act/extract through the resolved runtime @ref.
+tags:
+  - android
+  - probe
+  - scope_semantic
+preconditions:
+  - android_device_connected
+postconditions:
+  - cart_sequence_evidenced
+assertionContracts:
+  - probe.cart_sequence
+implementations:
+  - recipeId: probe.cart_semantic.android
+    platform: android
+    adapter: mobile.agent-device

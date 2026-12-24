@@ -1,0 +1,19 @@
+id: checkout.with_factory
+name: Web checkout with data-factory setup/teardown
+tags:
+  - example
+  - phase4
+  - data-factory
+preconditions:
+  - test_user_exists
+setup:
+  - test.user
+teardown:
+  - test.user
+capabilities:
+  - identity.login
+  - cart.add_item
+  - checkout.submit_order
+assertions:
+  - identity.authenticated
+  - order.created

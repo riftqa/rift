@@ -1,0 +1,36 @@
+id: conduit.seeded_article
+version: 1.0.0
+description: >-
+  Creates the single feed article the favorite scenario needs; teardown
+  unfavorites and deletes it over HTTP (ordered cleanup chain).
+kind: data_factory
+create:
+  method: POST
+  path: /api/articles
+  headers:
+    authorization: "Token {{fields.conduit_token}}"
+  body:
+    article:
+      title: Seeded article for favorite
+      description: seed
+      body: seed body
+      tagList: []
+  expect_status: 201
+  extract_json:
+    seeded_slug: $.article.slug
+cleanup:
+  - method: DELETE
+    path: /api/articles/{{fields.seeded_slug}}/favorite
+    headers:
+      authorization: "Token {{fields.conduit_token}}"
+    expect_status: 200
+  - method: DELETE
+    path: /api/articles/{{fields.seeded_slug}}
+    headers:
+      authorization: "Token {{fields.conduit_token}}"
+    expect_status: 204
+required_fields:
+  - seeded_slug
+isolation: per-run seeded article, unfavorited and deleted in teardown
+scenarios:
+  - article.favorite_flow

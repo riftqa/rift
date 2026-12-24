@@ -1,0 +1,62 @@
+schemaVersion: "0.1"
+project:
+  name: saucedemo
+  description: "RIFT read-only pilot project for the hosted Sauce Demo (Swag Labs) public demo"
+framework:
+  version: "0.1.0"
+  ai:
+    enabled: false
+runners:
+  - web
+lifecycle:
+  passesToTested: 1
+  passesToStable: 2
+  agingDays: 14
+regression:
+  llm: false
+  failOnUnknown: true
+evolution:
+  autoPromote: false
+  requireIndependentVerification: true
+  preserveStableVersions: true
+environments:
+  local:
+    baseUrl: https://www.saucedemo.com/
+    # Read-only pilot scope: legal demo site, hard-deny writes/account/payment
+    # and positively declare read-only inventory/product-detail navigation.
+    exploration:
+      allowed: true
+      policy:
+        deny_terms:
+          - "Checkout"
+          - "Continue"
+          - "Finish"
+          - "Add to cart"
+          - "Remove"
+          - "Logout"
+          - "Reset App State"
+          - "Cancel"
+          - "Cart"
+        write_terms:
+          - "Checkout"
+          - "Continue"
+          - "Finish"
+          - "Add to cart"
+          - "Remove"
+          - "Logout"
+          - "Reset App State"
+        read_terms:
+          - "View details"
+          - "Back to products"
+        read_roles:
+          - "link"
+          - "tab"
+        read_paths:
+          - "/"
+          - "/inventory.html"
+          - "/inventory-item.html?id=4"
+credentials:
+  username:
+    secret: saucedemo-username
+  password:
+    secret: saucedemo-password

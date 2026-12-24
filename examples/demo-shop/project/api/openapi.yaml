@@ -1,0 +1,184 @@
+openapi: 3.0.3
+info:
+  title: Demo Shop API
+  version: 1.0.0
+paths:
+  /api/login:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+  /api/cart/items:
+    post:
+      parameters:
+        - name: authorization
+          in: header
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [item]
+              properties:
+                item: { type: string }
+      responses:
+        "201":
+          description: Added to cart
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [cart_id, count]
+                properties:
+                  cart_id: { type: string }
+                  count: { type: integer }
+  /api/orders:
+    post:
+      parameters:
+        - name: authorization
+          in: header
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items:
+                  type: array
+                  items: { type: string }
+      responses:
+        "201":
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+    get:
+      parameters:
+        - name: authorization
+          in: header
+          required: true
+      responses:
+        "200":
+          description: Orders
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [orders, count]
+                properties:
+                  count: { type: integer }
+  /api/orders/{id}:
+    get:
+      parameters:
+        - name: id
+          in: path
+          required: true
+        - name: authorization
+          in: header
+          required: true
+      responses:
+        "200":
+          description: One order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+  /api/test/users:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username: { type: string }
+      responses:
+        "201":
+          description: Factory user created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+  /api/test/users/{id}:
+    get:
+      parameters:
+        - name: id
+          in: path
+          required: true
+      responses:
+        "200":
+          description: One factory user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    delete:
+      parameters:
+        - name: id
+          in: path
+          required: true
+      responses:
+        "200":
+          description: Factory user deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [deleted]
+                properties:
+                  deleted: { type: string }
+  /api/payment/status:
+    get:
+      responses:
+        "200":
+          description: Payment provider status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [provider, status]
+                properties:
+                  provider: { type: string }
+                  status: { type: string }
+components:
+  schemas:
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username: { type: string }
+        password: { type: string }
+    LoginResponse:
+      type: object
+      required: [token, username]
+      properties:
+        token: { type: string }
+        username: { type: string }
+    Order:
+      type: object
+      required: [order_id, order_status]
+      properties:
+        order_id: { type: string }
+        order_status: { type: string }
+    User:
+      type: object
+      required: [user_id, username]
+      properties:
+        user_id: { type: string }
+        username: { type: string }

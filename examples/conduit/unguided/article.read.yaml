@@ -1,0 +1,6 @@
+id: article.read
+name: Read article detail
+purpose: Open the seeded article from the feed and show its detail page
+tags: [article, read]
+preconditions: [session_established]
+postconditions: [article_read]

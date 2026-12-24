@@ -1,0 +1,13 @@
+id: checkout.performance
+name: Checkout performance under load
+tags:
+  - example
+  - phase5
+  - performance
+platform: performance
+preconditions:
+  - api_available
+capabilities:
+  - checkout.load_test
+assertions:
+  - checkout.performance

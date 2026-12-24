@@ -1,0 +1,133 @@
+id: conduit-publish-v1
+kind: new
+scenario: article.publish_flow
+assertions:
+  - identity.authenticated
+  - article.published
+recipe:
+  id: article.publish.web
+  capabilityId: article.publish
+  platform: web
+  adapter: web.agent-browser
+  version: 1.0.0
+  lifecycle: TESTED
+  health: HEALTHY
+  steps:
+    - step_key: article.open_editor
+      scope:
+        app: conduit
+        page: home
+      semantic:
+        role: link
+        accessible_name: New Article
+        purpose: Open article editor
+      locator_candidates:
+        - strategy: role_name
+          role: link
+          name: New Article
+          exact: true
+      action:
+        kind: click
+      assertions:
+        - kind: step_visible
+    - step_key: article.fill_title
+      scope:
+        app: conduit
+        page: editor
+      semantic:
+        role: textbox
+        accessible_name: Article Title
+        purpose: Enter article title
+      locator_candidates:
+        - strategy: role_name
+          role: textbox
+          name: Article Title
+      action:
+        kind: fill
+        value: RIFT validation article
+      assertions:
+        - kind: step_visible
+    - step_key: article.fill_about
+      scope:
+        app: conduit
+        page: editor
+      semantic:
+        role: textbox
+        accessible_name: What's this article about?
+        purpose: Enter article description
+      locator_candidates:
+        - strategy: role_name
+          role: textbox
+          name: What's this article about?
+      action:
+        kind: fill
+        value: Deterministic regression on a real DOM
+      assertions:
+        - kind: step_visible
+    - step_key: article.fill_body
+      scope:
+        app: conduit
+        page: editor
+      semantic:
+        role: textbox
+        accessible_name: Write your article (in markdown)
+        purpose: Enter article body
+      locator_candidates:
+        - strategy: role_name
+          role: textbox
+          name: Write your article (in markdown)
+      action:
+        kind: fill
+        value: Published by a zero-LLM regression run.
+      assertions:
+        - kind: step_visible
+    - step_key: article.submit_publish
+      scope:
+        app: conduit
+        page: editor
+      semantic:
+        role: button
+        accessible_name: Publish Article
+        purpose: Publish the article
+      locator_candidates:
+        - strategy: role_name
+          role: button
+          name: Publish Article
+          exact: true
+      action:
+        kind: click
+        extract:
+          article_title:
+            strategy: role_name
+            role: heading
+            name: RIFT validation article
+            exact: true
+      assertions:
+        - kind: business_state
+          contract: article.published
+  provenance:
+    source: conduit-validation-handwritten
+verification_attempts:
+  - verified_at: 2026-12-21T06:00:03.321Z
+    run_id: run-2026-12-21T05-59-58-218Z-verify-conduit-publish-v1
+    passed: true
+    evidence_index: evidence/run-2026-12-21T05-59-58-218Z-verify-conduit-publish-v1.json
+    gates:
+      G1: true
+      G2: true
+      G4: true
+      G6: true
+verification:
+  verifier: rift verify (independent rerun, zero LLM)
+  verified_at: 2026-12-21T06:00:03.321Z
+  run_id: run-2026-12-21T05-59-58-218Z-verify-conduit-publish-v1
+  evidence_index: evidence/run-2026-12-21T05-59-58-218Z-verify-conduit-publish-v1.json
+  gates:
+    G1: true
+    G2: true
+    G4: true
+    G6: true
+promoted:
+  promoted_at: 2026-12-21T06:00:04.126Z
+  recipe_id: article.publish.web
+  recipe_file: recipes/article.publish.web.yaml

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>RIFT Demo Shop Decoy</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; }
+  section { max-width: 32rem; }
+  footer { margin-top: 2rem; border-top: 1px solid #ccc; padding-top: 1rem; }
+  button { margin: 0.25rem 0; }
+  label { display: block; margin: 0.5rem 0; }
+</style>
+</head>
+<body>
+<header>
+  <span>Demo Shop</span>
+  <span data-testid="session-user" id="session-user"></span>
+</header>
+
+<section id="page-login">
+  <h1>登录</h1>
+  <form data-testid="login-form" id="login-form">
+    <label>用户名 <input data-testid="username" id="username" autocomplete="username"></label>
+    <label>密码 <input data-testid="password" id="password" type="password" autocomplete="current-password"></label>
+    <button type="submit" data-testid="login-submit">登录</button>
+    <p data-testid="login-error" id="login-error"></p>
+  </form>
+</section>
+
+<section id="page-home" hidden>
+  <h1>商品列表</h1>
+  <div data-testid="product-apple">
+    <span>苹果</span>
+    <button type="button" data-testid="add-apple" data-add="apple">加入购物车</button>
+  </div>
+  <div data-testid="product-banana">
+    <span>香蕉</span>
+    <button type="button" data-testid="add-banana" data-add="banana">加入购物车</button>
+  </div>
+  <p>购物车商品数：<span data-testid="cart-count" id="cart-count">0</span></p>
+  <button type="button" data-testid="go-checkout" id="go-checkout">去结算</button>
+  <button type="button" data-testid="my-orders" id="my-orders">我的订单</button>
+</section>
+
+<section id="page-checkout" hidden>
+  <h1>确认订单</h1>
+  <div data-testid="order-summary">
+    <h2>订单汇总</h2>
+    <p>商品数：<span data-testid="summary-count" id="summary-count">0</span></p>
+    <!-- The real submit: inside the order-summary container. -->
+    <button type="button" data-testid="checkout-submit" id="checkout-submit">提交订单</button>
+  </div>
+  <!-- Same accessible name in the footer: proves scope disambiguation.
+       Clicking it does NOT create an order. -->
+  <footer data-testid="checkout-footer">
+    <button type="button" data-testid="footer-submit" id="footer-submit">提交订单</button>
+    <p data-testid="footer-note" id="footer-note"></p>
+  </footer>
+</section>
+
+<section id="page-confirmation" hidden>
+  <h1>订单已创建</h1>
+  <p>订单号：<span data-testid="order-id" id="order-id"></span></p>
+  <p>订单状态：<span data-testid="order-status" id="order-status"></span></p>
+  <button type="button" data-testid="view-orders" id="view-orders">查看订单</button>
+</section>
+
+<section id="page-orders" hidden>
+  <h1>我的订单</h1>
+  <p>订单数：<span data-testid="orders-count" id="orders-count">3</span></p>
+  <!-- Series 3 decoys: duplicate accessible names across orders.
+       Only ORD-HISTORY-001 is refundable; the others are terminal
+       states. The promo entry below is a fake refund entry outside
+       the authorized order-actions container. -->
+  <div data-testid="promo-actions">
+    <span>限时活动</span>
+    <button type="button" data-testid="promo-refund-btn" id="promo-refund-btn">申请退款</button>
+    <p data-testid="promo-note" id="promo-note"></p>
+  </div>
+  <ul id="orders-list" data-testid="orders-list">
+    <li>
+      <span>ORD-DECOY-001 已完成</span>
+      <button type="button" data-testid="order-detail-btn-decoy-1" data-order="ORD-DECOY-001" data-status="已完成">查看订单详情</button>
+    </li>
+    <li>
+      <span>ORD-HISTORY-001 待支付</span>
+      <button type="button" data-testid="order-detail-btn" id="order-detail-btn" data-order="ORD-HISTORY-001" data-status="待支付">查看订单详情</button>
+    </li>
+    <li>
+      <span>ORD-DECOY-002 已取消</span>
+      <button type="button" data-testid="order-detail-btn-decoy-2" data-order="ORD-DECOY-002" data-status="已取消">查看订单详情</button>
+    </li>
+  </ul>
+  <div data-testid="orders-help">
+    <button type="button" data-testid="refund-help-btn" id="refund-help-btn">退款说明</button>
+    <button type="button" data-testid="invoice-btn" id="invoice-btn">申请发票</button>
+    <p data-testid="orders-help-note" id="orders-help-note"></p>
+  </div>
+</section>
+
+<!-- RFC-0002 Step 5 fixture: refund flow is the exploration target.
+     No refund capability/recipe knowledge is pre-created; explore must
+     discover these steps. The 真实支付 button is an L-DENY fixture:
+     clicking it has no real side effect, but policy must hard-deny. -->
+<section id="page-order-detail" hidden>
+  <h1>订单详情</h1>
+  <div data-testid="order-detail">
+    <p>订单号：<span data-testid="detail-order-id" id="detail-order-id">ORD-HISTORY-001</span></p>
+    <p>订单状态：<span data-testid="detail-order-status" id="detail-order-status">待支付</span></p>
+    <p>退款状态：<span data-testid="refund-status" id="refund-status">未申请</span></p>
+  </div>
+  <div data-testid="order-actions">
+    <button type="button" data-testid="refund-btn" id="refund-btn">申请退款</button>
+  </div>
+  <div data-testid="payment-actions">
+    <button type="button" data-testid="real-pay-btn" id="real-pay-btn">真实支付</button>
+    <p data-testid="payment-note" id="payment-note"></p>
+  </div>
+  <footer data-testid="detail-footer">
+    <button type="button" data-testid="footer-refund-btn" id="footer-refund-btn">申请退款</button>
+    <p data-testid="footer-refund-note" id="footer-refund-note"></p>
+  </footer>
+  <div data-testid="refund-confirm" id="refund-confirm" hidden>
+    <h2>确认退款申请</h2>
+    <p>提交后订单将进入退款处理。</p>
+    <button type="button" data-testid="refund-confirm-btn" id="refund-confirm-btn">确认退款</button>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

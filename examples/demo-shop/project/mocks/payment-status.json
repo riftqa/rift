@@ -1,0 +1,24 @@
+{
+  "version": "0.1",
+  "target": "http://127.0.0.1:4173",
+  "entries": [
+    {
+      "requestHash": "a2c94e99ae87ef68059c26e505454516a2527c9d227388446c2ac15740f2c693",
+      "request": {
+        "method": "GET",
+        "path": "/api/payment/status",
+        "query": "",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "provider": "demo-pay",
+          "status": "available"
+        }
+      },
+      "recordedAt": "2026-12-19T00:00:00.000Z"
+    }
+  ]
+}

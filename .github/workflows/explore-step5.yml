@@ -1,0 +1,130 @@
+name: explore-step5
+
+# RFC-0002 Step 5 real-scenario acceptance, two candidate-specific
+# stages (PR #12 P1-2). There is NO pre-approval boolean:
+#   Stage A (stage=A): real provider + real agent-browser/Chrome
+#     explore the demo-shop refund gap reusing login/order knowledge,
+#     stop at the review-pending candidate, upload the workdir
+#     (candidate + snapshot + trace + evidence bundle) as an artifact.
+#   Human reviews that exact candidate from the Stage A artifact.
+#   Stage B (stage=B): download the Stage A artifact, verify the
+#     evidence bundle manifest/hashes, confirm ONLY that candidate
+#     bound to its canonical content SHA-256 + reviewer, then
+#     verify -> promote -> 10x zero-LLM regression. Stage B never
+#     re-explores and needs no provider key.
+# Provider key (Stage A only) comes from the STEP5_PROVIDER_KEY
+# repository secret (BYOK reference step5-provider-key); it is never
+# committed or echoed.
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "A = explore + stop at candidate review; B = confirm reviewed candidate + verify/promote/regression"
+        type: choice
+        options: ["A", "B"]
+        default: "A"
+      stage_a_run_id:
+        description: "Stage B only: workflow run id of the Stage A run whose artifact holds the reviewed candidate"
+        type: string
+        default: ""
+      candidate_id:
+        description: "Stage B only: exact candidate id from Stage A"
+        type: string
+        default: ""
+      candidate_sha256:
+        description: "Stage B only: canonical content SHA-256 of the candidate as reviewed"
+        type: string
+        default: ""
+      model:
+        description: "Stage A provider model id"
+        type: string
+        default: "gpt-4o-mini"
+      base_url:
+        description: "OpenAI-compatible base URL (blank = provider default)"
+        type: string
+        default: ""
+      budget_tokens:
+        description: "Exploration token budget"
+        type: string
+        default: "100000"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: explore-step5
+  cancel-in-progress: false
+
+jobs:
+  step5-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RIFT_SECRET_DEMO_USERNAME: demo-user
+      RIFT_SECRET_DEMO_PASSWORD: demo-pass
+      RIFT_SECRET_STEP5_PROVIDER_KEY: ${{ secrets.STEP5_PROVIDER_KEY }}
+      STEP5_PROVIDER_MODEL: ${{ inputs.model }}
+      STEP5_PROVIDER_BASE_URL: ${{ inputs.base_url }}
+      STEP5_BUDGET_TOKENS: ${{ inputs.budget_tokens }}
+      STEP5_WORKDIR: /tmp/rift-step5-run
+      AGENT_BROWSER_VERSION: "0.45.1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.34.10
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Install agent-browser and Chrome
+        run: |
+          npm install -g "agent-browser@${AGENT_BROWSER_VERSION}"
+          agent-browser --version
+          agent-browser install --with-deps
+      - name: Stage A — explore, stop at candidate review gate
+        if: inputs.stage == 'A'
+        run: |
+          SKIP_AGENT_BROWSER_INSTALL=1 scripts/explore-step5.sh
+          echo "Stage A candidate + canonical hash:"
+          cat /tmp/rift-step5-run/stage-a.json
+      - name: Stage B — download Stage A artifact
+        if: inputs.stage == 'B'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGE_A_RUN_ID: ${{ inputs.stage_a_run_id }}
+        run: |
+          if [ -z "$STAGE_A_RUN_ID" ]; then
+            echo "stage_a_run_id input is required for Stage B" >&2
+            exit 1
+          fi
+          mkdir -p /tmp/rift-step5-run
+          gh run download "$STAGE_A_RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name "explore-step5-evidence-${STAGE_A_RUN_ID}" \
+            --dir /tmp/rift-step5-run
+          test -f /tmp/rift-step5-run/stage-a.json
+          cat /tmp/rift-step5-run/stage-a.json
+      - name: Stage B — verify bundle, confirm reviewed candidate, verify/promote/regression
+        if: inputs.stage == 'B'
+        env:
+          STEP5_RESUME_WORKDIR: /tmp/rift-step5-run
+          STEP5_CANDIDATE_ID: ${{ inputs.candidate_id }}
+          STEP5_CANDIDATE_SHA256: ${{ inputs.candidate_sha256 }}
+          STEP5_REVIEWED_BY: ${{ github.actor }}
+        run: |
+          # Bundle manifest/hash verification happens inside the
+          # harness before any confirmation; a tampered or mismatched
+          # candidate is refused, never re-explored or blind-approved.
+          SKIP_AGENT_BROWSER_INSTALL=1 scripts/explore-step5.sh
+      - name: Upload Step 5 evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: explore-step5-evidence-${{ github.run_id }}
+          path: /tmp/rift-step5-run
+          if-no-files-found: ignore
+          retention-days: 30

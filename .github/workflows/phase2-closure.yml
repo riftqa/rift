@@ -1,0 +1,129 @@
+name: phase2-closure
+
+# Phase 2 closure evidence (PR #8 review P2): independently reviewable
+# real-browser knowledge-reuse acceptance. Runs the closure scenarios
+# against examples/demo-shop with real agent-browser + Chrome and uploads
+# a self-contained evidence artifact on success AND failure: evidence
+# indexes, run artifacts (screenshots/snapshots), compiled plans,
+# resolve/metrics output, SHA-256 manifest, CI run id + commit SHA.
+# Manual dispatch only — default CI stays fake/deterministic; the weekly
+# real-browser drift check remains e2e-real.yml.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase2-closure
+  cancel-in-progress: false
+
+jobs:
+  closure-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Fixture credentials for examples/demo-shop only (documented in
+      # examples/demo-shop/README.md) — not real secrets.
+      RIFT_SECRET_DEMO_USERNAME: demo-user
+      RIFT_SECRET_DEMO_PASSWORD: demo-pass
+      AGENT_BROWSER_VERSION: "0.45.1"
+    steps:
+      - name: Initialize closure evidence directory
+        run: mkdir -p /tmp/phase2-closure-evidence
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.34.10
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: Install agent-browser and Chrome
+        run: |
+          npm install -g "agent-browser@${AGENT_BROWSER_VERSION}"
+          agent-browser --version
+          agent-browser install --with-deps
+
+      - name: Phase 2 closure runs (reuse, resolve, metrics, drift)
+        run: |
+          cp -r examples/demo-shop/project /tmp/rift-phase2-project
+          node examples/demo-shop/serve.mjs 4173 > /tmp/demo-shop.log 2>&1 &
+          echo $! > /tmp/demo-shop.pid
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4173/ > /dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ > /dev/null
+          CLI="node apps/cli/dist/main.js"
+          OUT=/tmp/phase2-closure-evidence
+          $CLI validate /tmp/rift-phase2-project | tee "$OUT/validate.txt"
+          # Retrieval/reuse decisions + metrics from real assets.
+          $CLI knowledge resolve checkout.cart_ready \
+            --project /tmp/rift-phase2-project --json \
+            | tee "$OUT/resolve-cart-ready.json"
+          $CLI knowledge resolve account.view_orders \
+            --project /tmp/rift-phase2-project --json \
+            | tee "$OUT/resolve-view-orders.json"
+          $CLI metrics --project /tmp/rift-phase2-project --json \
+            | tee "$OUT/metrics.json"
+          # Compiler reproducibility / drift gate on committed plans.
+          $CLI compile --check --project /tmp/rift-phase2-project \
+            | tee "$OUT/compile-check.txt"
+          # Cross-scenario reuse on real Chrome: third scenario combining
+          # identity.login + cart.add_item, plus view_orders reuse.
+          $CLI regression checkout.cart_ready \
+            --project /tmp/rift-phase2-project \
+            --run-id phase2-closure-cart-ready
+          $CLI regression account.view_orders \
+            --project /tmp/rift-phase2-project \
+            --run-id phase2-closure-view-orders
+
+      - name: Stop demo-shop
+        if: always()
+        run: kill "$(cat /tmp/demo-shop.pid)" 2>/dev/null || true
+
+      - name: Collect closure evidence
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          OUT=/tmp/phase2-closure-evidence
+          PROJECT=/tmp/rift-phase2-project
+          if [ -d "$PROJECT/generated" ]; then
+            cp -r "$PROJECT/generated" "$OUT/plans"
+          fi
+          if [ -d "$PROJECT/evidence" ]; then
+            cp -r "$PROJECT/evidence" "$OUT/evidence"
+          fi
+          if [ -d "$PROJECT/.rift/runs" ]; then
+            cp -r "$PROJECT/.rift/runs" "$OUT/runs"
+          fi
+          cat > "$OUT/manifest.json" <<EOF
+          {
+            "workflow": "phase2-closure",
+            "ciRunId": "${GITHUB_RUN_ID}",
+            "commitSha": "${GITHUB_SHA}",
+            "jobStatus": "${JOB_STATUS}",
+            "scenarios": ["checkout.cart_ready", "account.view_orders"],
+            "agentBrowserVersion": "${AGENT_BROWSER_VERSION}"
+          }
+          EOF
+          find "$OUT" -type f ! -name sha256.txt -print0 \
+            | sort -z | xargs -0 sha256sum > "$OUT/sha256.txt"
+          cat "$OUT/sha256.txt"
+
+      - name: Upload closure evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phase2-closure-evidence-${{ github.run_id }}
+          path: |
+            /tmp/phase2-closure-evidence
+            /tmp/demo-shop.log
+          if-no-files-found: error
+          retention-days: 30

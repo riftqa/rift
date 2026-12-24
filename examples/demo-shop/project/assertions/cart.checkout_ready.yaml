@@ -1,0 +1,15 @@
+id: cart.checkout_ready
+kind: business_state
+description: The checkout order summary contains the added item; reaching the page alone is not proof
+tags:
+  - cart
+  - checkout
+expected:
+  entity: cart
+  fields:
+    summary_count: "1"
+evidence:
+  required:
+    - summary_count
+failure_policy:
+  on_missing_evidence: fail

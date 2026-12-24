@@ -1,0 +1,62 @@
+id: settings.ambiguous_probe.android
+capabilityId: settings.ambiguous_probe
+platform: android
+adapter: mobile.agent-device
+version: 0.1.0
+lifecycle: TESTED
+health: HEALTHY
+steps:
+  - step_key: settings.open
+    scope:
+      app: settings
+      page: home
+    semantic:
+      role: static-text
+      accessible_name: 设置
+      purpose: Open Settings
+    locator_candidates:
+      - strategy: role_name
+        role: static-text
+        name: 设置
+        exact: true
+    action:
+      kind: open
+      app: com.android.settings
+    assertions:
+      - kind: step_visible
+  - step_key: settings.open_display
+    scope:
+      app: settings
+      page: home
+    semantic:
+      role: static-text
+      accessible_name: 显示和亮度
+      purpose: Reach the display page where two static-text labels are 关闭
+    locator_candidates:
+      - strategy: role_name
+        role: static-text
+        name: 显示和亮度
+        exact: true
+    action:
+      kind: click
+    assertions:
+      - kind: step_visible
+  - step_key: settings.click_ambiguous
+    scope:
+      app: settings
+      page: display
+    semantic:
+      role: static-text
+      accessible_name: 关闭
+      purpose: Attempt a locator that matches two elements; must fail closed
+    locator_candidates:
+      - strategy: role_name
+        role: static-text
+        name: 关闭
+        exact: true
+    action:
+      kind: click
+    assertions:
+      - kind: step_visible
+provenance:
+  source: android-real-device-negative-probe-2026-12-22

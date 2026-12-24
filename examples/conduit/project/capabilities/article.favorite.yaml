@@ -1,0 +1,11 @@
+id: article.favorite
+name: Favorite article
+purpose: Favorite the seeded article from the global feed
+tags: [article, feed]
+preconditions: [session_established]
+postconditions: [article_favorited]
+assertionContracts: [article.favorited]
+implementations:
+  - recipeId: article.favorite.web
+    platform: web
+    adapter: web.agent-browser

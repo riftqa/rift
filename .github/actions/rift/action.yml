@@ -1,0 +1,125 @@
+name: RIFT
+description: >-
+  Validate, drift-check, impact-select and regress a RIFT project test
+  repository, then emit JUnit + Markdown reports (RFC-0001 Phase 6).
+inputs:
+  project:
+    description: Path to the RIFT project test repository
+    required: false
+    default: "."
+  env:
+    description: Environment profile name for regression
+    required: false
+    default: ""
+  base-ref:
+    description: >-
+      Git ref to diff against for impact selection (e.g. origin/main).
+      Empty = run all scenarios.
+    required: false
+    default: ""
+  run-regression:
+    description: Run impact-selected regression scenarios
+    required: false
+    default: "true"
+  report-dir:
+    description: Directory for report artifacts (relative to workspace)
+    required: false
+    default: rift-reports
+outputs:
+  selected-scenarios:
+    description: Space-separated impact-selected scenario ids
+    value: ${{ steps.impact.outputs.selected }}
+  report-markdown:
+    description: Path to the generated Markdown PR summary
+    value: ${{ steps.report.outputs.markdown }}
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      with:
+        version: 10.34.10
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: 24
+        cache: pnpm
+        cache-dependency-path: ${{ github.action_path }}/../../../pnpm-lock.yaml
+    - name: Build RIFT CLI from this action's repository
+      shell: bash
+      run: |
+        FRAMEWORK="$(cd "$GITHUB_ACTION_PATH/../../.." && pwd)"
+        echo "RIFT_FRAMEWORK=$FRAMEWORK" >> "$GITHUB_ENV"
+        cd "$FRAMEWORK"
+        pnpm install --frozen-lockfile
+        pnpm build
+    - name: Validate project
+      shell: bash
+      env:
+        RIFT_PROJECT: ${{ inputs.project }}
+      run: node "$RIFT_FRAMEWORK/apps/cli/dist/main.js" validate "$RIFT_PROJECT"
+    - name: Compile drift check (RFC §5.4)
+      shell: bash
+      env:
+        RIFT_PROJECT: ${{ inputs.project }}
+      run: >-
+        node "$RIFT_FRAMEWORK/apps/cli/dist/main.js" compile --check
+        --project "$RIFT_PROJECT"
+    - name: Impact selection
+      id: impact
+      shell: bash
+      env:
+        RIFT_PROJECT: ${{ inputs.project }}
+        RIFT_BASE_REF: ${{ inputs.base-ref }}
+      run: |
+        CLI=(node "$RIFT_FRAMEWORK/apps/cli/dist/main.js")
+        if [ -n "$RIFT_BASE_REF" ]; then
+          SELECTED="$("${CLI[@]}" impact --since "$RIFT_BASE_REF" \
+            --project "$RIFT_PROJECT" --format lines)"
+        else
+          SELECTED="$("${CLI[@]}" impact --all --project "$RIFT_PROJECT" --format lines)"
+        fi
+        echo "selected scenarios: ${SELECTED:-<none>}"
+        printf 'selected=%s\n' "$SELECTED" >> "$GITHUB_OUTPUT"
+    - name: Regression (impact-selected, zero LLM)
+      if: inputs.run-regression == 'true'
+      shell: bash
+      env:
+        RIFT_PROJECT: ${{ inputs.project }}
+        RIFT_ENV: ${{ inputs.env }}
+        RIFT_SELECTED: ${{ steps.impact.outputs.selected }}
+      run: |
+        CLI=(node "$RIFT_FRAMEWORK/apps/cli/dist/main.js")
+        STATUS=0
+        read -r -a SCENARIOS <<< "$RIFT_SELECTED"
+        for scenario in "${SCENARIOS[@]}"; do
+          ARGS=(regression "$scenario" --project "$RIFT_PROJECT")
+          if [ -n "$RIFT_ENV" ]; then ARGS+=(--env "$RIFT_ENV"); fi
+          "${CLI[@]}" "${ARGS[@]}" || STATUS=1
+        done
+        exit $STATUS
+    - name: Reports (JUnit + Markdown + metrics)
+      id: report
+      if: always()
+      shell: bash
+      env:
+        RIFT_PROJECT: ${{ inputs.project }}
+        RIFT_REPORT_DIR: ${{ inputs.report-dir }}
+      run: |
+        CLI="node $RIFT_FRAMEWORK/apps/cli/dist/main.js"
+        mkdir -p "$RIFT_REPORT_DIR"
+        $CLI report --format junit --project "$RIFT_PROJECT" \
+          --out "$RIFT_REPORT_DIR/junit.xml"
+        $CLI report --format markdown --project "$RIFT_PROJECT" \
+          --out "$RIFT_REPORT_DIR/summary.md"
+        $CLI metrics --json --project "$RIFT_PROJECT" \
+          > "$RIFT_REPORT_DIR/metrics.json"
+        $CLI dashboard --project "$RIFT_PROJECT" \
+          --out "$RIFT_REPORT_DIR/dashboard.html"
+        cat "$RIFT_REPORT_DIR/summary.md" >> "$GITHUB_STEP_SUMMARY"
+        printf 'markdown=%s\n' "$RIFT_REPORT_DIR/summary.md" >> "$GITHUB_OUTPUT"
+    - name: Upload RIFT reports
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      with:
+        name: rift-reports
+        path: ${{ inputs.report-dir }}
+        if-no-files-found: ignore

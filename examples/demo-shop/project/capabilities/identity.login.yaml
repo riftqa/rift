@@ -1,0 +1,28 @@
+id: identity.login
+name: User login
+purpose: Authenticate a test user and establish a session
+tags:
+  - authentication
+  - session
+preconditions:
+  - test_user_exists
+postconditions:
+  - session_established
+inputs:
+  username_ref: credentials.username
+  password_ref: credentials.password
+assertionContracts:
+  - identity.authenticated
+implementations:
+  - recipeId: identity.login.web
+    platform: web
+    adapter: web.agent-browser
+  - recipeId: identity.login.api
+    platform: api
+    adapter: api.http
+  - recipeId: identity.login.ios
+    platform: ios
+    adapter: mobile.agent-device
+  - recipeId: identity.login.android
+    platform: android
+    adapter: mobile.agent-device

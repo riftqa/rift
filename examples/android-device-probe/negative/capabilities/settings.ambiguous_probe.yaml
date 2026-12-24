@@ -1,0 +1,13 @@
+id: settings.ambiguous_probe
+name: Android Settings ambiguous duplicate probe
+purpose: Verify runner-mobile fails closed on duplicate labels on a real device
+preconditions:
+  - android_device_connected
+postconditions:
+  - ambiguity_refused_without_click
+assertionContracts:
+  - settings.display_ready
+implementations:
+  - recipeId: settings.ambiguous_probe.android
+    platform: android
+    adapter: mobile.agent-device

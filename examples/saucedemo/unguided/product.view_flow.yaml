@@ -1,0 +1,32 @@
+id: product.view_flow
+name: View Sauce Labs Backpack detail (unguided exploration, hosted Sauce Demo)
+tags: [saucedemo, pilot, unguided]
+preconditions: [test_user_exists]
+capabilities: [identity.login, product.view]
+assertions: [identity.authenticated]
+assertion_specs:
+  product.viewed:
+    kind: business_state
+    description: The Sauce Labs Backpack product detail page shows its name and price
+    expected:
+      entity: product
+      fields:
+        product_name: Sauce Labs Backpack
+        product_price: "$29.99"
+    evidence_required:
+      - product_name
+      - product_price
+    # Declared scenario extraction intent (never sent to the proposer).
+    # Sauce Demo renders product name/price as static text with data-test
+    # attributes, not refs/headings or data-testid, so use class selectors.
+    # PILOT DOCUMENTATION ONLY / NOT EXECUTABLE: current runner-web
+    # extractFields supports only test_id/role_name/scope_semantic and does
+    # not execute these adapter_native CSS selectors. Do not run Stage B or
+    # verify with this overlay until extraction support/overlay is revised.
+    extract:
+      product_name:
+        strategy: adapter_native
+        value: ".inventory_details_name"
+      product_price:
+        strategy: adapter_native
+        value: ".inventory_details_price"

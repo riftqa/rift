@@ -1,0 +1,37 @@
+id: checkout.submit_order.api
+capabilityId: checkout.submit_order
+platform: api
+adapter: api.http
+version: 1.0.0
+lifecycle: STABLE
+health: HEALTHY
+steps:
+  - step_key: checkout.submit_order_api
+    scope:
+      app: demo-shop-api
+    semantic:
+      role: endpoint
+      accessible_name: POST /api/orders
+      purpose: Create the order via API and extract its id and status as evidence
+    locator_candidates:
+      - strategy: adapter_native
+        value: POST /api/orders
+    action:
+      kind: http
+      http:
+        method: POST
+        path: /api/orders
+        headers:
+          authorization: "Bearer {{fields.auth_token}}"
+        body:
+          items:
+            - apple
+        expect_status: 201
+        extract_json:
+          order_id: $.order_id
+          order_status: $.order_status
+    assertions:
+      - kind: business_state
+        contract: order.created
+provenance:
+  source: phase4-example

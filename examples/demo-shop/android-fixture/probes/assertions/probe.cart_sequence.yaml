@@ -1,0 +1,20 @@
+id: probe.cart_sequence
+kind: business_state
+description: >-
+  scope_semantic anchors resolve to the correct repeated button on a real
+  Android snapshot; the second anchor click adds a different product
+expected:
+  entity: cart
+  fields:
+    apple_last_added: 苹果
+    apple_cart_count: "1"
+    banana_last_added: 香蕉
+    banana_cart_count: "2"
+evidence:
+  required:
+    - apple_last_added
+    - apple_cart_count
+    - banana_last_added
+    - banana_cart_count
+failure_policy:
+  on_missing_evidence: fail

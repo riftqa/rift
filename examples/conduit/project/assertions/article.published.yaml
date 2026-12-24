@@ -1,0 +1,11 @@
+id: article.published
+kind: business_state
+description: The published article page shows the seeded validation title
+expected:
+  entity: article
+  fields:
+    article_title: RIFT validation article
+evidence:
+  required: [article_title]
+failure_policy:
+  on_missing_evidence: fail

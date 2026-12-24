@@ -1,0 +1,62 @@
+id: probe.duplicate_article.api
+capabilityId: probe.duplicate_article
+platform: api
+adapter: api.http
+version: 1.0.0
+lifecycle: TESTED
+health: HEALTHY
+steps:
+  - step_key: probe.create_blocker
+    scope:
+      app: conduit-api
+    semantic:
+      role: endpoint
+      accessible_name: POST /api/articles
+      purpose: Create the title blocker article via the real Conduit backend
+    locator_candidates:
+      - strategy: adapter_native
+        value: POST /api/articles
+    action:
+      kind: http
+      http:
+        method: POST
+        path: /api/articles
+        headers:
+          authorization: "Token {{fields.conduit_token}}"
+        body:
+          article:
+            title: RIFT validation article
+            description: duplicate-title probe blocker
+            body: blocker
+            tagList: []
+        expect_status: 201
+    assertions:
+      - kind: step_visible
+  - step_key: probe.duplicate_title
+    scope:
+      app: conduit-api
+    semantic:
+      role: endpoint
+      accessible_name: POST /api/articles
+      purpose: Repeat the same title so the real backend returns 422
+    locator_candidates:
+      - strategy: adapter_native
+        value: POST /api/articles
+    action:
+      kind: http
+      http:
+        method: POST
+        path: /api/articles
+        headers:
+          authorization: "Token {{fields.conduit_token}}"
+        body:
+          article:
+            title: RIFT validation article
+            description: duplicate-title probe duplicate
+            body: duplicate
+            tagList: []
+        expect_status: 201
+    assertions:
+      - kind: step_visible
+provenance:
+  source: conduit-422-api-probe

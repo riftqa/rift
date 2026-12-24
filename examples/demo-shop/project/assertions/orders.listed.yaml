@@ -1,0 +1,12 @@
+id: orders.listed
+kind: business_state
+description: The seeded historical order is listed for the account
+expected:
+  entity: orders
+  fields:
+    orders_count: "1"
+evidence:
+  required:
+    - orders_count
+failure_policy:
+  on_missing_evidence: fail

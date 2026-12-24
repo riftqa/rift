@@ -1,0 +1,61 @@
+# Unguided exploration scenario (business goal only). Installed into
+# a COPY of examples/demo-shop/project by
+# scripts/explore-unguided.sh. Same capabilities/assertions as the
+# guided Step 5 baseline; the difference is what the proposer sees:
+# with `rift explore --unguided`, planned_writes below are a policy
+# authorization constraint ONLY and are never sent to the model.
+# The model must discover targets, stepKeys, scope and assertions
+# from observations. Do not add button labels, step order or scope
+# hints to the intent — that would re-guide the experiment.
+id: checkout.refund
+name: Request a refund for a paid order (unguided exploration)
+description: >-
+  Complete a refund for a paid order so the final refund_status is
+  退款处理中. Login and order listing are reused knowledge; only
+  the refund capability is explored.
+tags:
+  - example
+  - explore-unguided
+preconditions:
+  - test_user_exists
+capabilities:
+  - identity.login
+  - account.view_orders
+  - order.request_refund
+assertions:
+  - identity.authenticated
+  - orders.listed
+# Authorization constraint (policy only in unguided mode, hidden
+# from the proposer): L-WRITE actions may only land on these exact
+# resolved targets. Matching in unguided mode is kind +
+# framework-resolved accessible name, role and container.
+planned_writes:
+  - step_key: order.request_refund
+    intent: order.request_refund
+    action_kind: click
+    target:
+      accessible_name: 申请退款
+      role: button
+      scope:
+        app: demo-shop
+        page: order-detail
+        container: order-actions
+  - step_key: order.confirm_refund
+    intent: order.confirm_refund
+    action_kind: click
+    target:
+      accessible_name: 确认退款
+      role: button
+      scope:
+        app: demo-shop
+        page: order-detail
+        container: refund-confirm
+assertion_specs:
+  refund.requested:
+    kind: business_state
+    description: Refund request accepted; order enters refund processing
+    expected:
+      entity: refund
+      state: 退款处理中
+    evidence_required:
+      - refund_status

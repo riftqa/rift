@@ -1,0 +1,21 @@
+id: conduit.session
+version: 1.0.0
+description: API login for the seeded test user; token feeds later fixtures
+kind: data_factory
+create:
+  method: POST
+  path: /api/users/login
+  body:
+    user:
+      email: "{{secret:conduit-email}}"
+      password: "{{secret:conduit-password}}"
+  expect_status: 200
+  extract_json:
+    conduit_token: $.user.token
+    conduit_username: $.user.username
+required_fields:
+  - conduit_username
+isolation: stateless JWT session, nothing to clean up
+scenarios:
+  - article.publish_flow
+  - article.favorite_flow

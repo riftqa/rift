@@ -1,0 +1,11 @@
+id: identity.authenticated
+kind: business_state
+description: The nav shows New Article, only rendered for an authenticated session
+expected:
+  entity: session
+  fields:
+    auth_marker: "New Article"
+evidence:
+  required: [auth_marker]
+failure_policy:
+  on_missing_evidence: fail

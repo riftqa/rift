@@ -1,0 +1,13 @@
+id: order.created
+kind: business_state
+description: Order created and awaiting payment; button disappearance alone is not proof
+expected:
+  entity: order
+  fields:
+    order_status: 待支付
+evidence:
+  required:
+    - order_id
+    - order_status
+failure_policy:
+  on_missing_evidence: fail

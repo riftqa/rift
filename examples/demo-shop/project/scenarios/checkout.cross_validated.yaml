@@ -1,0 +1,20 @@
+id: checkout.cross_validated
+name: Web checkout cross-validated by API evidence
+tags:
+  - example
+  - phase4
+  - cross-platform
+preconditions:
+  - test_user_exists
+capabilities:
+  - identity.login
+  - cart.add_item
+  - checkout.submit_order
+  - id: identity.login
+    platform: api
+  - id: order.verify
+    platform: api
+assertions:
+  - identity.authenticated
+  - order.created
+  - order.api_verified

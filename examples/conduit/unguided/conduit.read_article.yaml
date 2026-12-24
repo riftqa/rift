@@ -1,0 +1,31 @@
+id: conduit.read_article
+version: 1.0.0
+description: >-
+  Seed one article for the read exploration flow; teardown deletes it
+  over HTTP.
+kind: data_factory
+create:
+  method: POST
+  path: /api/articles
+  headers:
+    authorization: "Token {{fields.conduit_token}}"
+  body:
+    article:
+      title: RIFT unguided reading probe
+      description: Read probe
+      body: Body for unguided navigation.
+      tagList: []
+  expect_status: 201
+  extract_json:
+    read_slug: $.article.slug
+cleanup:
+  - method: DELETE
+    path: /api/articles/{{fields.read_slug}}
+    headers:
+      authorization: "Token {{fields.conduit_token}}"
+    expect_status: 204
+required_fields:
+  - read_slug
+isolation: per-run seeded article, deleted in teardown via API
+scenarios:
+  - article.read_flow

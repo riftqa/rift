@@ -1,0 +1,35 @@
+id: conduit.ui_article
+version: 1.0.0
+description: >-
+  Tracks articles for the UI authoring flow: records the baseline count
+  (read) and deletes the article authored through the UI by title over
+  HTTP in teardown.
+kind: data_factory
+create:
+  method: GET
+  path: /api/articles?author={{fields.conduit_username}}
+  headers:
+    authorization: "Token {{fields.conduit_token}}"
+  expect_status: 200
+  extract_json:
+    articles_before: $.articlesCount
+cleanup:
+  - method: GET
+    path: /api/articles?author={{fields.conduit_username}}
+    headers:
+      authorization: "Token {{fields.conduit_token}}"
+    expect_status: 200
+    extract_json:
+      authored_slug: "$.articles[?title=RIFT unguided authored article].slug"
+    optional: true
+  - method: DELETE
+    path: /api/articles/{{fields.authored_slug}}
+    headers:
+      authorization: "Token {{fields.conduit_token}}"
+    expect_status: 204
+    optional: true
+required_fields:
+  - articles_before
+isolation: per-run authored article, deleted in teardown via API
+scenarios:
+  - article.author_flow

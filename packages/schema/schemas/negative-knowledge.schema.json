@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rift.dev/schemas/negative-knowledge.schema.json",
+  "title": "RIFT Negative Knowledge (RFC-0002 §6.3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "scenario",
+    "gap",
+    "reason",
+    "first_seen_at",
+    "last_seen_at",
+    "occurrence_count",
+    "status",
+    "trace"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]+$"
+    },
+    "scenario": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]+$"
+    },
+    "gap": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]+$"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "AMBIGUOUS_LOCATOR",
+        "NO_STABLE_ANCHOR",
+        "BUDGET_EXHAUSTED",
+        "SAFETY_BLOCKED",
+        "NO_STRONG_ASSERTION",
+        "ENV_UNAVAILABLE"
+      ]
+    },
+    "tried": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tokens_used": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "first_seen_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_seen_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "occurrence_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "storage",
+        "manifest",
+        "manifest_sha256"
+      ],
+      "properties": {
+        "storage": {
+          "type": "string",
+          "enum": [
+            "local",
+            "ci-artifact",
+            "remote"
+          ]
+        },
+        "manifest": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "^(?:/|[A-Za-z]:|\\\\\\\\|https?:)"
+          }
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "resolved"
+      ]
+    },
+    "resolved_by": {
+      "type": "string"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

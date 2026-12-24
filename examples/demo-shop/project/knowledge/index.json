@@ -1,0 +1,815 @@
+{
+  "schemaVersion": "0.1",
+  "generatedBy": "rift knowledge index",
+  "counts": {
+    "capability": 6,
+    "recipe": 15,
+    "scenario": 7,
+    "assertion": 6,
+    "candidate": 1,
+    "domain": 1
+  },
+  "entries": [
+    {
+      "id": "account.view_orders",
+      "kind": "capability",
+      "tags": [
+        "account",
+        "order"
+      ],
+      "file": "capabilities/account.view_orders.yaml"
+    },
+    {
+      "id": "cart.add_item",
+      "kind": "capability",
+      "tags": [
+        "cart",
+        "checkout"
+      ],
+      "file": "capabilities/cart.add_item.yaml"
+    },
+    {
+      "id": "checkout.load_test",
+      "kind": "capability",
+      "tags": [
+        "checkout",
+        "performance"
+      ],
+      "file": "capabilities/checkout.load_test.yaml"
+    },
+    {
+      "id": "checkout.submit_order",
+      "kind": "capability",
+      "tags": [
+        "checkout",
+        "order"
+      ],
+      "file": "capabilities/checkout.submit_order.yaml"
+    },
+    {
+      "id": "identity.login",
+      "kind": "capability",
+      "tags": [
+        "authentication",
+        "session"
+      ],
+      "file": "capabilities/identity.login.yaml"
+    },
+    {
+      "id": "order.verify",
+      "kind": "capability",
+      "tags": [
+        "api",
+        "order"
+      ],
+      "file": "capabilities/order.verify.yaml"
+    },
+    {
+      "id": "account.view_orders.web",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop/home"
+      ],
+      "capabilityId": "account.view_orders",
+      "platform": "web",
+      "file": "recipes/account.view_orders.web.yaml"
+    },
+    {
+      "id": "cart.add_item.android",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop/home",
+        "demo-shop/home/product-apple"
+      ],
+      "capabilityId": "cart.add_item",
+      "platform": "android",
+      "file": "recipes/cart.add_item.android.yaml"
+    },
+    {
+      "id": "cart.add_item.api",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop-api"
+      ],
+      "capabilityId": "cart.add_item",
+      "platform": "api",
+      "file": "recipes/cart.add_item.api.yaml"
+    },
+    {
+      "id": "cart.add_item.ios",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop/home",
+        "demo-shop/home/product-apple"
+      ],
+      "capabilityId": "cart.add_item",
+      "platform": "ios",
+      "file": "recipes/cart.add_item.ios.yaml"
+    },
+    {
+      "id": "cart.add_item.web",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop/home",
+        "demo-shop/home/product-apple"
+      ],
+      "capabilityId": "cart.add_item",
+      "platform": "web",
+      "file": "recipes/cart.add_item.web.yaml"
+    },
+    {
+      "id": "checkout.load_test.performance",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop-api"
+      ],
+      "capabilityId": "checkout.load_test",
+      "platform": "performance",
+      "file": "recipes/checkout.load_test.performance.yaml"
+    },
+    {
+      "id": "checkout.submit_order.android",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop/checkout/order-summary",
+        "demo-shop/confirmation"
+      ],
+      "capabilityId": "checkout.submit_order",
+      "platform": "android",
+      "file": "recipes/checkout.submit_order.android.yaml"
+    },
+    {
+      "id": "checkout.submit_order.api",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop-api"
+      ],
+      "capabilityId": "checkout.submit_order",
+      "platform": "api",
+      "file": "recipes/checkout.submit_order.api.yaml"
+    },
+    {
+      "id": "checkout.submit_order.ios",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop/checkout/order-summary",
+        "demo-shop/confirmation"
+      ],
+      "capabilityId": "checkout.submit_order",
+      "platform": "ios",
+      "file": "recipes/checkout.submit_order.ios.yaml"
+    },
+    {
+      "id": "checkout.submit_order.web",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop/checkout/order-summary",
+        "demo-shop/confirmation"
+      ],
+      "capabilityId": "checkout.submit_order",
+      "platform": "web",
+      "file": "recipes/checkout.submit_order.web.yaml"
+    },
+    {
+      "id": "identity.login.android",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop/login",
+        "demo-shop/login/login-form"
+      ],
+      "capabilityId": "identity.login",
+      "platform": "android",
+      "file": "recipes/identity.login.android.yaml"
+    },
+    {
+      "id": "identity.login.api",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop-api"
+      ],
+      "capabilityId": "identity.login",
+      "platform": "api",
+      "file": "recipes/identity.login.api.yaml"
+    },
+    {
+      "id": "identity.login.ios",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop/login",
+        "demo-shop/login/login-form"
+      ],
+      "capabilityId": "identity.login",
+      "platform": "ios",
+      "file": "recipes/identity.login.ios.yaml"
+    },
+    {
+      "id": "identity.login.web",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop/login",
+        "demo-shop/login/login-form"
+      ],
+      "capabilityId": "identity.login",
+      "platform": "web",
+      "file": "recipes/identity.login.web.yaml"
+    },
+    {
+      "id": "order.verify.api",
+      "kind": "recipe",
+      "tags": [],
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop-api"
+      ],
+      "capabilityId": "order.verify",
+      "platform": "api",
+      "file": "recipes/order.verify.api.yaml"
+    },
+    {
+      "id": "account.view_orders",
+      "kind": "scenario",
+      "tags": [
+        "example",
+        "phase1"
+      ],
+      "file": "scenarios/account.view_orders.yaml"
+    },
+    {
+      "id": "checkout.api_happy_path",
+      "kind": "scenario",
+      "tags": [
+        "api",
+        "example",
+        "phase4"
+      ],
+      "file": "scenarios/checkout.api_happy_path.yaml"
+    },
+    {
+      "id": "checkout.cart_ready",
+      "kind": "scenario",
+      "tags": [
+        "example",
+        "phase2",
+        "reuse"
+      ],
+      "file": "scenarios/checkout.cart_ready.yaml"
+    },
+    {
+      "id": "checkout.cross_validated",
+      "kind": "scenario",
+      "tags": [
+        "cross-platform",
+        "example",
+        "phase4"
+      ],
+      "file": "scenarios/checkout.cross_validated.yaml"
+    },
+    {
+      "id": "checkout.happy_path",
+      "kind": "scenario",
+      "tags": [
+        "example",
+        "phase1"
+      ],
+      "file": "scenarios/checkout.happy_path.yaml"
+    },
+    {
+      "id": "checkout.performance",
+      "kind": "scenario",
+      "tags": [
+        "example",
+        "performance",
+        "phase5"
+      ],
+      "file": "scenarios/checkout.performance.yaml"
+    },
+    {
+      "id": "checkout.with_factory",
+      "kind": "scenario",
+      "tags": [
+        "data-factory",
+        "example",
+        "phase4"
+      ],
+      "file": "scenarios/checkout.with_factory.yaml"
+    },
+    {
+      "id": "cart.checkout_ready",
+      "kind": "assertion",
+      "tags": [
+        "cart",
+        "checkout"
+      ],
+      "file": "assertions/cart.checkout_ready.yaml"
+    },
+    {
+      "id": "checkout.performance",
+      "kind": "assertion",
+      "tags": [
+        "checkout",
+        "performance"
+      ],
+      "file": "assertions/checkout.performance.yaml"
+    },
+    {
+      "id": "identity.authenticated",
+      "kind": "assertion",
+      "tags": [],
+      "file": "assertions/identity.authenticated.yaml"
+    },
+    {
+      "id": "order.api_verified",
+      "kind": "assertion",
+      "tags": [],
+      "file": "assertions/order.api_verified.yaml"
+    },
+    {
+      "id": "order.created",
+      "kind": "assertion",
+      "tags": [],
+      "file": "assertions/order.created.yaml"
+    },
+    {
+      "id": "orders.listed",
+      "kind": "assertion",
+      "tags": [],
+      "file": "assertions/orders.listed.yaml"
+    },
+    {
+      "id": "checkout-submit-order-v2",
+      "kind": "candidate",
+      "tags": [],
+      "lifecycle": "UNVERIFIED",
+      "health": "HEALTHY",
+      "scope": [
+        "demo-shop/checkout/order-summary",
+        "demo-shop/confirmation"
+      ],
+      "capabilityId": "checkout.submit_order",
+      "platform": "web",
+      "file": "candidates/checkout-submit-order-v2.yaml"
+    },
+    {
+      "id": "domain.checkout-rules",
+      "kind": "domain",
+      "tags": [],
+      "file": "domain/checkout-rules.md"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "account.view_orders",
+      "name": "View my orders",
+      "purpose": "Open the account order list",
+      "file": "capabilities/account.view_orders.yaml",
+      "assertionContracts": [
+        "orders.listed"
+      ],
+      "recipes": [
+        {
+          "id": "account.view_orders.web",
+          "platform": "web",
+          "version": "1.0.0",
+          "lifecycle": "STABLE",
+          "health": "HEALTHY",
+          "reuseCount": 1
+        }
+      ],
+      "usedByScenarios": [
+        "account.view_orders"
+      ]
+    },
+    {
+      "id": "cart.add_item",
+      "name": "Add item to cart",
+      "purpose": "Add one product to the cart and proceed to checkout",
+      "file": "capabilities/cart.add_item.yaml",
+      "assertionContracts": [
+        "cart.checkout_ready"
+      ],
+      "recipes": [
+        {
+          "id": "cart.add_item.android",
+          "platform": "android",
+          "version": "0.1.0",
+          "lifecycle": "TESTED",
+          "health": "HEALTHY",
+          "reuseCount": 0
+        },
+        {
+          "id": "cart.add_item.api",
+          "platform": "api",
+          "version": "1.0.0",
+          "lifecycle": "STABLE",
+          "health": "HEALTHY",
+          "reuseCount": 1
+        },
+        {
+          "id": "cart.add_item.ios",
+          "platform": "ios",
+          "version": "0.1.0",
+          "lifecycle": "TESTED",
+          "health": "HEALTHY",
+          "reuseCount": 0
+        },
+        {
+          "id": "cart.add_item.web",
+          "platform": "web",
+          "version": "1.1.0",
+          "lifecycle": "STABLE",
+          "health": "HEALTHY",
+          "reuseCount": 4
+        }
+      ],
+      "usedByScenarios": [
+        "checkout.api_happy_path",
+        "checkout.cart_ready",
+        "checkout.cross_validated",
+        "checkout.happy_path",
+        "checkout.with_factory"
+      ]
+    },
+    {
+      "id": "checkout.load_test",
+      "name": "Checkout load test",
+      "purpose": "Exercise order creation under load and prove latency/error thresholds",
+      "file": "capabilities/checkout.load_test.yaml",
+      "assertionContracts": [
+        "checkout.performance"
+      ],
+      "recipes": [
+        {
+          "id": "checkout.load_test.performance",
+          "platform": "performance",
+          "version": "0.1.0",
+          "lifecycle": "TESTED",
+          "health": "HEALTHY",
+          "reuseCount": 1
+        }
+      ],
+      "usedByScenarios": [
+        "checkout.performance"
+      ]
+    },
+    {
+      "id": "checkout.submit_order",
+      "name": "Submit order",
+      "purpose": "Submit the current order from the order-summary area",
+      "file": "capabilities/checkout.submit_order.yaml",
+      "assertionContracts": [
+        "order.created"
+      ],
+      "recipes": [
+        {
+          "id": "checkout.submit_order.android",
+          "platform": "android",
+          "version": "0.1.0",
+          "lifecycle": "TESTED",
+          "health": "HEALTHY",
+          "reuseCount": 0
+        },
+        {
+          "id": "checkout.submit_order.api",
+          "platform": "api",
+          "version": "1.0.0",
+          "lifecycle": "STABLE",
+          "health": "HEALTHY",
+          "reuseCount": 1
+        },
+        {
+          "id": "checkout.submit_order.ios",
+          "platform": "ios",
+          "version": "0.1.0",
+          "lifecycle": "TESTED",
+          "health": "HEALTHY",
+          "reuseCount": 0
+        },
+        {
+          "id": "checkout.submit_order.web",
+          "platform": "web",
+          "version": "1.0.0",
+          "lifecycle": "STABLE",
+          "health": "HEALTHY",
+          "reuseCount": 3
+        }
+      ],
+      "usedByScenarios": [
+        "checkout.api_happy_path",
+        "checkout.cross_validated",
+        "checkout.happy_path",
+        "checkout.with_factory"
+      ]
+    },
+    {
+      "id": "identity.login",
+      "name": "User login",
+      "purpose": "Authenticate a test user and establish a session",
+      "file": "capabilities/identity.login.yaml",
+      "assertionContracts": [
+        "identity.authenticated"
+      ],
+      "recipes": [
+        {
+          "id": "identity.login.android",
+          "platform": "android",
+          "version": "0.1.0",
+          "lifecycle": "TESTED",
+          "health": "HEALTHY",
+          "reuseCount": 0
+        },
+        {
+          "id": "identity.login.api",
+          "platform": "api",
+          "version": "1.0.0",
+          "lifecycle": "STABLE",
+          "health": "HEALTHY",
+          "reuseCount": 2
+        },
+        {
+          "id": "identity.login.ios",
+          "platform": "ios",
+          "version": "0.1.0",
+          "lifecycle": "TESTED",
+          "health": "HEALTHY",
+          "reuseCount": 0
+        },
+        {
+          "id": "identity.login.web",
+          "platform": "web",
+          "version": "1.0.0",
+          "lifecycle": "STABLE",
+          "health": "HEALTHY",
+          "reuseCount": 5
+        }
+      ],
+      "usedByScenarios": [
+        "account.view_orders",
+        "checkout.api_happy_path",
+        "checkout.cart_ready",
+        "checkout.cross_validated",
+        "checkout.happy_path",
+        "checkout.with_factory"
+      ]
+    },
+    {
+      "id": "order.verify",
+      "name": "Verify order server-side",
+      "purpose": "Confirm an order exists on the server with the expected status (API evidence)",
+      "file": "capabilities/order.verify.yaml",
+      "assertionContracts": [
+        "order.api_verified"
+      ],
+      "recipes": [
+        {
+          "id": "order.verify.api",
+          "platform": "api",
+          "version": "1.0.0",
+          "lifecycle": "STABLE",
+          "health": "HEALTHY",
+          "reuseCount": 1
+        }
+      ],
+      "usedByScenarios": [
+        "checkout.cross_validated"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "account.view_orders.web",
+      "capabilityId": "account.view_orders",
+      "platform": "web",
+      "version": "1.0.0",
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "file": "recipes/account.view_orders.web.yaml",
+      "reuseCount": 1,
+      "usedByScenarios": [
+        "account.view_orders"
+      ]
+    },
+    {
+      "id": "cart.add_item.android",
+      "capabilityId": "cart.add_item",
+      "platform": "android",
+      "version": "0.1.0",
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "file": "recipes/cart.add_item.android.yaml",
+      "reuseCount": 0,
+      "usedByScenarios": []
+    },
+    {
+      "id": "cart.add_item.api",
+      "capabilityId": "cart.add_item",
+      "platform": "api",
+      "version": "1.0.0",
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "file": "recipes/cart.add_item.api.yaml",
+      "reuseCount": 1,
+      "usedByScenarios": [
+        "checkout.api_happy_path"
+      ]
+    },
+    {
+      "id": "cart.add_item.ios",
+      "capabilityId": "cart.add_item",
+      "platform": "ios",
+      "version": "0.1.0",
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "file": "recipes/cart.add_item.ios.yaml",
+      "reuseCount": 0,
+      "usedByScenarios": []
+    },
+    {
+      "id": "cart.add_item.web",
+      "capabilityId": "cart.add_item",
+      "platform": "web",
+      "version": "1.1.0",
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "file": "recipes/cart.add_item.web.yaml",
+      "reuseCount": 4,
+      "usedByScenarios": [
+        "checkout.cart_ready",
+        "checkout.cross_validated",
+        "checkout.happy_path",
+        "checkout.with_factory"
+      ]
+    },
+    {
+      "id": "checkout.load_test.performance",
+      "capabilityId": "checkout.load_test",
+      "platform": "performance",
+      "version": "0.1.0",
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "file": "recipes/checkout.load_test.performance.yaml",
+      "reuseCount": 1,
+      "usedByScenarios": [
+        "checkout.performance"
+      ]
+    },
+    {
+      "id": "checkout.submit_order.android",
+      "capabilityId": "checkout.submit_order",
+      "platform": "android",
+      "version": "0.1.0",
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "file": "recipes/checkout.submit_order.android.yaml",
+      "reuseCount": 0,
+      "usedByScenarios": []
+    },
+    {
+      "id": "checkout.submit_order.api",
+      "capabilityId": "checkout.submit_order",
+      "platform": "api",
+      "version": "1.0.0",
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "file": "recipes/checkout.submit_order.api.yaml",
+      "reuseCount": 1,
+      "usedByScenarios": [
+        "checkout.api_happy_path"
+      ]
+    },
+    {
+      "id": "checkout.submit_order.ios",
+      "capabilityId": "checkout.submit_order",
+      "platform": "ios",
+      "version": "0.1.0",
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "file": "recipes/checkout.submit_order.ios.yaml",
+      "reuseCount": 0,
+      "usedByScenarios": []
+    },
+    {
+      "id": "checkout.submit_order.web",
+      "capabilityId": "checkout.submit_order",
+      "platform": "web",
+      "version": "1.0.0",
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "file": "recipes/checkout.submit_order.web.yaml",
+      "reuseCount": 3,
+      "usedByScenarios": [
+        "checkout.cross_validated",
+        "checkout.happy_path",
+        "checkout.with_factory"
+      ]
+    },
+    {
+      "id": "identity.login.android",
+      "capabilityId": "identity.login",
+      "platform": "android",
+      "version": "0.1.0",
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "file": "recipes/identity.login.android.yaml",
+      "reuseCount": 0,
+      "usedByScenarios": []
+    },
+    {
+      "id": "identity.login.api",
+      "capabilityId": "identity.login",
+      "platform": "api",
+      "version": "1.0.0",
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "file": "recipes/identity.login.api.yaml",
+      "reuseCount": 2,
+      "usedByScenarios": [
+        "checkout.api_happy_path",
+        "checkout.cross_validated"
+      ]
+    },
+    {
+      "id": "identity.login.ios",
+      "capabilityId": "identity.login",
+      "platform": "ios",
+      "version": "0.1.0",
+      "lifecycle": "TESTED",
+      "health": "HEALTHY",
+      "file": "recipes/identity.login.ios.yaml",
+      "reuseCount": 0,
+      "usedByScenarios": []
+    },
+    {
+      "id": "identity.login.web",
+      "capabilityId": "identity.login",
+      "platform": "web",
+      "version": "1.0.0",
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "file": "recipes/identity.login.web.yaml",
+      "reuseCount": 5,
+      "usedByScenarios": [
+        "account.view_orders",
+        "checkout.cart_ready",
+        "checkout.cross_validated",
+        "checkout.happy_path",
+        "checkout.with_factory"
+      ]
+    },
+    {
+      "id": "order.verify.api",
+      "capabilityId": "order.verify",
+      "platform": "api",
+      "version": "1.0.0",
+      "lifecycle": "STABLE",
+      "health": "HEALTHY",
+      "file": "recipes/order.verify.api.yaml",
+      "reuseCount": 1,
+      "usedByScenarios": [
+        "checkout.cross_validated"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Capability DECLARATION only (intent): no implementations, no recipe.
+# That absence is the exploration gap — explore must discover the
+# recipe; promotion later points this declaration at the verified
+# recipe. Do not add a hand-written recipe here (Step 5 acceptance
+# would stop proving Explore -> Reuse -> Regression).
+id: order.request_refund
+name: Request order refund
+purpose: From the order detail, request and confirm a refund so the order enters refund processing
+tags:
+  - order
+  - refund
+preconditions:
+  - session_established
+  - orders_listed
+postconditions:
+  - refund_requested

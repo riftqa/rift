@@ -1,0 +1,163 @@
+{
+  "runId": "mobile-real-probe-baseline-1",
+  "scenarioId": "settings.real_device_smoke",
+  "status": "FAILED",
+  "createdAt": "2026-12-22T14:01:37.807Z",
+  "llmCalls": 0,
+  "environment": "android-real",
+  "adapter": "mobile.agent-device",
+  "recipeVersions": [
+    {
+      "id": "settings.display_probe.android",
+      "version": "0.1.0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "mobile-real-probe-baseline-1:screenshot:final.png",
+      "runId": "mobile-real-probe-baseline-1",
+      "kind": "screenshot",
+      "uri": ".rift/runs/mobile-real-probe-baseline-1/final.png",
+      "sha256": "b6f0f50b9b36471c0320c9309216673f4d7f52c96d249776bc303b4165cfca03",
+      "createdAt": "2026-12-22T14:01:34.828Z",
+      "scenarioId": "settings.real_device_smoke"
+    },
+    {
+      "id": "mobile-real-probe-baseline-1:dom_snapshot:final.snapshot.txt",
+      "runId": "mobile-real-probe-baseline-1",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/mobile-real-probe-baseline-1/final.snapshot.txt",
+      "sha256": "a42a99475391830377e8b29648c4578981a7fe711c99a7fb30b0279a55c3d04f",
+      "createdAt": "2026-12-22T14:01:35.966Z",
+      "scenarioId": "settings.real_device_smoke"
+    },
+    {
+      "id": "mobile-real-probe-baseline-1:dom_snapshot:final.snapshot.json",
+      "runId": "mobile-real-probe-baseline-1",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/mobile-real-probe-baseline-1/final.snapshot.json",
+      "sha256": "cf08783b5c4f2a4d4a75d2956cc2a539ca62c25f536c3a5916412c5aaca8ad84",
+      "createdAt": "2026-12-22T14:01:35.967Z",
+      "scenarioId": "settings.real_device_smoke"
+    }
+  ],
+  "fields": {
+    "home_title": "设置",
+    "search_bar": "搜索设置",
+    "search_id_hint": "搜索设置",
+    "display_title": "显示和亮度",
+    "eye_care_label": "护眼模式"
+  },
+  "assertions": [
+    {
+      "id": "settings.display_ready",
+      "kind": "business_state",
+      "status": "FAILED",
+      "message": "missing required evidence: home_title_after_back, search_field, home_title_final",
+      "missingEvidence": [
+        "home_title_after_back",
+        "search_field",
+        "home_title_final"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "settings.open",
+      "status": "PASSED",
+      "durationMs": 5869,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/home"
+    },
+    {
+      "step_key": "settings.home_ready",
+      "status": "PASSED",
+      "durationMs": 7720,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/home",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "home_title": "设置",
+        "search_bar": "搜索设置",
+        "search_id_hint": "搜索设置"
+      }
+    },
+    {
+      "step_key": "settings.open_display",
+      "status": "PASSED",
+      "durationMs": 6407,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/home",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "settings.display_ready",
+      "status": "PASSED",
+      "durationMs": 6954,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/display",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "display_title": "显示和亮度",
+        "eye_care_label": "护眼模式"
+      }
+    },
+    {
+      "step_key": "settings.back_home",
+      "status": "FAILED",
+      "durationMs": 5605,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/display",
+      "error": {
+        "code": "LOCATOR_NOT_FOUND",
+        "message": "no element matched step \"settings.back_home\" locators within 5000ms"
+      }
+    },
+    {
+      "step_key": "settings.open_search",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/home"
+    },
+    {
+      "step_key": "settings.search_ready",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/search"
+    },
+    {
+      "step_key": "settings.back_home_final",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/search"
+    }
+  ]
+}

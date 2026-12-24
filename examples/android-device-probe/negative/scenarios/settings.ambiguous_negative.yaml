@@ -1,0 +1,11 @@
+id: settings.ambiguous_negative
+name: Android real-device ambiguous locator negative
+description: Duplicate 关闭 labels on display settings must fail AMBIGUOUS_LOCATOR and never click
+tags:
+  - android
+  - probe
+  - negative
+capabilities:
+  - settings.ambiguous_probe
+assertions:
+  - settings.display_ready

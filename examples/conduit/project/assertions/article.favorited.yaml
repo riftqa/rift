@@ -1,0 +1,11 @@
+id: article.favorited
+kind: business_state
+description: The seeded article shows a favorites count of at least the seeded baseline
+expected:
+  entity: article
+  fields:
+    favorites_count: "( 1 )"
+evidence:
+  required: [favorites_count]
+failure_policy:
+  on_missing_evidence: fail

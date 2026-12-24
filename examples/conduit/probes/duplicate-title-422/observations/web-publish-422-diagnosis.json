@@ -1,0 +1,29 @@
+{
+  "runId": "conduit-422-evidence-2",
+  "scenarioId": "article.publish_flow",
+  "status": "FAILED",
+  "primary": "FLAKY",
+  "diagnosed_at": "2026-12-22T07:29:44.252Z",
+  "note": "diagnosis is a hypothesis with evidence (RFC §11.2), not a fact",
+  "diagnoses": [
+    {
+      "recipeId": "article.publish.web",
+      "recipeVersion": "1.0.0",
+      "category": "FLAKY",
+      "confidence": 0.6,
+      "failure_signature": "-|ASSERTION:article.published|missing required evidence: article_title",
+      "rationale": "assertion failure with mixed pass/fail history for the same scenario",
+      "evidence": [
+        "history outcomes: PASS,PASS,FAIL,FAIL,FAIL,FAIL,FAIL,FAIL,FAIL,FAIL,FAIL,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS",
+        "assertion article.published (business_state): missing required evidence: article_title"
+      ],
+      "recommended_action": "stability queue: reproduce before changing knowledge",
+      "runId": "conduit-422-evidence-2",
+      "scenarioId": "article.publish_flow",
+      "health_action": "stability_queue"
+    }
+  ],
+  "affected_scenarios": [
+    "article.publish_flow"
+  ]
+}

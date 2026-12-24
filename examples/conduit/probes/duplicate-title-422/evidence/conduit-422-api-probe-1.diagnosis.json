@@ -1,0 +1,30 @@
+{
+  "runId": "conduit-422-api-probe-1",
+  "scenarioId": "probe.duplicate_article",
+  "status": "FAILED",
+  "primary": "DATA_ISSUE",
+  "diagnosed_at": "2026-12-22T07:31:10.908Z",
+  "note": "diagnosis is a hypothesis with evidence (RFC §11.2), not a fact",
+  "diagnoses": [
+    {
+      "step_key": "probe.duplicate_title",
+      "scope": "conduit-api",
+      "failure_signature": "probe.duplicate_title|HTTP_STEP_FAILED|http post /api/articles: expected status <n>, got <n> | {\"errors\":{\"title\":[\"must be unique\"]}} | {\"errors\":{\"title\":[\"m",
+      "recipeId": "probe.duplicate_article.api",
+      "recipeVersion": "1.0.0",
+      "category": "DATA_ISSUE",
+      "confidence": 0.85,
+      "rationale": "precondition test data was missing/unseeded, so the scenario never reached the behavior under test",
+      "evidence": [
+        "step probe.duplicate_title error HTTP_STEP_FAILED: HTTP POST /api/articles: expected status 201, got 422 | {\"errors\":{\"title\":[\"must be unique\"]}} | {\"errors\":{\"title\":[\"must be unique\"]}}"
+      ],
+      "recommended_action": "repair data factory/fixture seeding and rerun; do not degrade recipe health",
+      "runId": "conduit-422-api-probe-1",
+      "scenarioId": "probe.duplicate_article",
+      "health_action": "none"
+    }
+  ],
+  "affected_scenarios": [
+    "probe.duplicate_article"
+  ]
+}

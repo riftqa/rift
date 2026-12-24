@@ -1,0 +1,57 @@
+schemaVersion: "0.1"
+project:
+  name: demo-shop
+  description: "RIFT Phase 1 example project test repository for examples/demo-shop"
+framework:
+  version: "0.1.0"
+  ai:
+    enabled: false
+runners:
+  - web
+  - api
+  - mobile
+  - performance
+lifecycle:
+  passesToTested: 1
+  passesToStable: 2
+  agingDays: 14
+regression:
+  llm: false
+  failOnUnknown: true
+evolution:
+  autoPromote: false
+  requireIndependentVerification: true
+  preserveStableVersions: true
+environments:
+  local:
+    baseUrl: http://127.0.0.1:4173
+    exploration:
+      allowed: false
+      # Project-declared policy vocabulary (business terms live in the
+      # project profile, not framework code). Step 5/unguided harness
+      # flips allowed:true on its copy; rules stay as declared here.
+      policy:
+        deny_terms: ["真实支付", "确认支付", "立即支付", "付款"]
+        write_terms: ["申请退款", "确认退款", "下单", "确认订单", "加入购物车"]
+        read_terms: ["查看订单详情", "查看详情"]
+        read_paths: ["/", "/orders"]
+  ios-sim:
+    baseUrl: http://127.0.0.1:4173
+    device:
+      platform: ios
+      app: com.example.demo-shop
+  android-emu:
+    baseUrl: http://127.0.0.1:4173
+    device:
+      platform: android
+      app: com.example.demoshop
+  remote-example:
+    baseUrl: http://127.0.0.1:4173
+    runner:
+      endpoint: http://127.0.0.1:4173
+      healthPath: /
+credentials:
+  username:
+    secret: demo-username
+  password:
+    secret: demo-password

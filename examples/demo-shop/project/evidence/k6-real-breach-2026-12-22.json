@@ -1,0 +1,108 @@
+{
+  "runId": "k6-real-breach-2",
+  "scenarioId": "checkout.performance",
+  "status": "FAILED",
+  "createdAt": "2026-12-22T06:46:04.190Z",
+  "llmCalls": 0,
+  "environment": "local",
+  "adapter": "performance.k6",
+  "recipeVersions": [
+    {
+      "id": "checkout.load_test.performance",
+      "version": "0.1.0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "k6-real-breach-2:report:checkout.performance.k6.js",
+      "runId": "k6-real-breach-2",
+      "kind": "report",
+      "uri": ".rift/runs/k6-real-breach-2/checkout.performance.k6.js",
+      "sha256": "0dc9b23d5cb7533f6ef602adf8be40190dcfaa4a1e9b092de38e5211a9e87dbc",
+      "createdAt": "2026-12-22T06:45:23.373Z",
+      "scenarioId": "checkout.performance",
+      "metadata": {
+        "adapter": "performance.k6",
+        "artifact": "k6-script"
+      }
+    },
+    {
+      "id": "k6-real-breach-2:metric:k6-summary.json",
+      "runId": "k6-real-breach-2",
+      "kind": "metric",
+      "uri": ".rift/runs/k6-real-breach-2/k6-summary.json",
+      "sha256": "806547ea18397c5b209144f417196af85c0dc4d5534794380f10405321aad546",
+      "createdAt": "2026-12-22T06:46:04.188Z",
+      "scenarioId": "checkout.performance",
+      "metadata": {
+        "adapter": "performance.k6",
+        "artifact": "k6-summary",
+        "metrics": {
+          "p95Ms": 1.462,
+          "p99Ms": 2.177,
+          "avgMs": 0.6950659395585018,
+          "errorRate": 0,
+          "requests": 268094,
+          "checksRate": 1
+        },
+        "thresholds": [
+          {
+            "name": "p95_ms_max",
+            "limit": 0.001,
+            "actual": 1.462,
+            "passed": false
+          },
+          {
+            "name": "error_rate_max",
+            "limit": 0.01,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "name": "min_requests",
+            "limit": 100,
+            "actual": 268094,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ],
+  "fields": {
+    "perf_p95_ms": "1.462",
+    "perf_p99_ms": "2.177",
+    "perf_avg_ms": "0.6950659395585018",
+    "perf_error_rate": "0",
+    "perf_requests": "268094"
+  },
+  "assertions": [
+    {
+      "id": "checkout.performance",
+      "kind": "performance",
+      "status": "FAILED",
+      "message": "performance threshold breached: p95=1.462 vs limit 0.001"
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "checkout.load_create_order",
+      "status": "FAILED",
+      "durationMs": 40816,
+      "capabilityId": "checkout.load_test",
+      "recipeId": "checkout.load_test.performance",
+      "recipeVersion": "0.1.0",
+      "scope": "demo-shop-api",
+      "error": {
+        "code": "PERF_THRESHOLD",
+        "message": "performance threshold breached: p95_ms_max: actual 1.462 vs limit 0.001"
+      },
+      "fields": {
+        "perf_p95_ms": "1.462",
+        "perf_p99_ms": "2.177",
+        "perf_avg_ms": "0.6950659395585018",
+        "perf_error_rate": "0",
+        "perf_requests": "268094"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+schemaVersion: "0.1"
+project:
+  name: conduit
+  description: "RIFT real-app validation project for self-hosted Conduit (RealWorld)"
+framework:
+  version: "0.1.0"
+  ai:
+    enabled: false
+runners:
+  - web
+lifecycle:
+  passesToTested: 1
+  passesToStable: 2
+  agingDays: 14
+regression:
+  llm: false
+  failOnUnknown: true
+evolution:
+  autoPromote: false
+  requireIndependentVerification: true
+  preserveStableVersions: true
+environments:
+  local:
+    baseUrl: http://127.0.0.1:4100
+    # Exploration remains default-off; no policy block is declared here
+    # because this validation ran deterministic regression only.
+credentials:
+  email:
+    secret: conduit-email
+  password:
+    secret: conduit-password

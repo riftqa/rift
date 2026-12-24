@@ -1,0 +1,25 @@
+id: settings.display_ready
+kind: business_state
+description: >-
+  Real-device Android Settings probe evidence: home title, search
+  identifier, display page title and eye-care label, plus navigation back
+  through the ImageButton and the SearchEditText field.
+expected:
+  entity: settings
+  fields:
+    home_title: 设置
+    display_title: 显示和亮度
+    search_query: 护眼
+evidence:
+  required:
+    - home_title
+    - search_bar
+    - search_id_hint
+    - display_title
+    - eye_care_label
+    - home_title_after_back
+    - search_field
+    - search_query
+    - home_title_final
+failure_policy:
+  on_missing_evidence: fail

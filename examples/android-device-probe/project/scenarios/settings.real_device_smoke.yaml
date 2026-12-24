@@ -1,0 +1,12 @@
+id: settings.real_device_smoke
+name: Android real-device Settings smoke
+description: >-
+  Physical Android device probe for the runner-mobile adapter using the
+  system Settings app (no demo-shop APK required).
+tags:
+  - android
+  - probe
+capabilities:
+  - settings.display_probe
+assertions:
+  - settings.display_ready

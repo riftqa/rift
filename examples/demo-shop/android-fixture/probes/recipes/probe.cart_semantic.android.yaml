@@ -1,0 +1,58 @@
+id: probe.cart_semantic.android
+capabilityId: probe.cart_semantic
+platform: android
+adapter: mobile.agent-device
+version: 0.1.0
+lifecycle: TESTED
+health: HEALTHY
+steps:
+  - step_key: probe.add_apple_via_anchor
+    scope:
+      app: demo-shop
+      page: home
+    semantic:
+      role: button
+      accessible_name: 加入购物车
+      purpose: Add only the apple product by anchoring scope_semantic on 苹果
+    locator_candidates:
+      - strategy: scope_semantic
+        description: 苹果
+        role: button
+        name: 加入购物车
+    action:
+      kind: click
+      extract:
+        apple_last_added:
+          strategy: test_id
+          value: last-added
+        apple_cart_count:
+          strategy: test_id
+          value: cart-count
+    assertions:
+      - kind: step_visible
+  - step_key: probe.add_banana_via_anchor
+    scope:
+      app: demo-shop
+      page: home
+    semantic:
+      role: button
+      accessible_name: 加入购物车
+      purpose: Add only the banana product by anchoring scope_semantic on 香蕉
+    locator_candidates:
+      - strategy: scope_semantic
+        description: 香蕉
+        role: button
+        name: 加入购物车
+    action:
+      kind: click
+      extract:
+        banana_last_added:
+          strategy: test_id
+          value: last-added
+        banana_cart_count:
+          strategy: test_id
+          value: cart-count
+    assertions:
+      - kind: step_visible
+provenance:
+  source: android-real-scope-semantic-probe-2026-12-22

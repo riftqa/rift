@@ -1,0 +1,215 @@
+id: settings.display_probe.android
+capabilityId: settings.display_probe
+platform: android
+adapter: mobile.agent-device
+version: 0.1.0
+lifecycle: TESTED
+health: HEALTHY
+steps:
+  - step_key: settings.open
+    scope:
+      app: settings
+      page: home
+    semantic:
+      role: static-text
+      accessible_name: 设置
+      purpose: Open Android Settings on the real device
+    locator_candidates:
+      - strategy: role_name
+        role: static-text
+        name: 设置
+        exact: true
+    action:
+      kind: open
+      app: com.android.settings
+    assertions:
+      - kind: step_visible
+  - step_key: settings.home_ready
+    scope:
+      app: settings
+      page: home
+    semantic:
+      role: static-text
+      accessible_name: 设置
+      purpose: Confirm the Settings home title and search field
+    locator_candidates:
+      - strategy: role_name
+        role: static-text
+        name: 设置
+        exact: true
+    action:
+      kind: assert
+      extract:
+        home_title:
+          strategy: role_name
+          role: static-text
+          name: 设置
+          exact: true
+        search_bar:
+          strategy: role_name
+          role: static-text
+          name: 搜索设置
+          exact: true
+        search_id_hint:
+          strategy: test_id
+          value: com.android.settings:id/search
+    assertions:
+      - kind: step_visible
+  - step_key: settings.open_display
+    scope:
+      app: settings
+      page: home
+    semantic:
+      role: static-text
+      accessible_name: 显示和亮度
+      purpose: Open the display settings page through a unique semantic match
+    locator_candidates:
+      - strategy: role_name
+        role: static-text
+        name: 显示和亮度
+        exact: true
+    action:
+      kind: click
+    assertions:
+      - kind: step_visible
+  - step_key: settings.display_ready
+    scope:
+      app: settings
+      page: display
+    semantic:
+      role: static-text
+      accessible_name: 显示和亮度
+      purpose: Confirm the display page title and extract the eye-care label
+    locator_candidates:
+      - strategy: role_name
+        role: static-text
+        name: 显示和亮度
+        exact: true
+    action:
+      kind: assert
+      extract:
+        display_title:
+          strategy: role_name
+          role: static-text
+          name: 显示和亮度
+          exact: true
+        eye_care_label:
+          strategy: role_name
+          role: static-text
+          name: 护眼模式
+          exact: true
+    assertions:
+      - kind: step_visible
+  - step_key: settings.back_home
+    scope:
+      app: settings
+      page: display
+    semantic:
+      role: button
+      accessible_name: 转到上一层级
+      purpose: Navigate back using the toolbar ImageButton (kind=button)
+    locator_candidates:
+      - strategy: role_name
+        role: button
+        name: 转到上一层级
+        exact: true
+    action:
+      kind: click
+      extract:
+        home_title_after_back:
+          strategy: role_name
+          role: static-text
+          name: 设置
+          exact: true
+    assertions:
+      - kind: step_visible
+  - step_key: settings.open_search
+    scope:
+      app: settings
+      page: home
+    semantic:
+      role: static-text
+      accessible_name: 搜索设置
+      purpose: Open the Settings search page
+    locator_candidates:
+      - strategy: role_name
+        role: static-text
+        name: 搜索设置
+        exact: true
+    action:
+      kind: click
+    assertions:
+      - kind: step_visible
+  - step_key: settings.search_ready
+    scope:
+      app: settings
+      page: search
+    semantic:
+      role: text-field
+      accessible_name: 搜索
+      purpose: Match the Meizu SearchEditText through kind=text-field
+    locator_candidates:
+      - strategy: role_name
+        role: text-field
+        name: 搜索
+        exact: true
+    action:
+      kind: assert
+      extract:
+        search_field:
+          strategy: role_name
+          role: text-field
+          name: 搜索
+          exact: true
+    assertions:
+      - kind: step_visible
+  - step_key: settings.fill_search
+    scope:
+      app: settings
+      page: search
+    semantic:
+      role: text-field
+      accessible_name: 搜索
+      purpose: Fill the Settings search field through the runner fill action
+    locator_candidates:
+      - strategy: role_name
+        role: text-field
+        name: 搜索
+        exact: true
+    action:
+      kind: fill
+      value: 护眼
+      extract:
+        search_query:
+          strategy: role_name
+          role: text-field
+          name: 护眼
+          exact: true
+    assertions:
+      - kind: business_state
+        contract: settings.display_ready
+  - step_key: settings.back_home_final
+    scope:
+      app: settings
+      page: search
+    semantic:
+      role: button
+      accessible_name: 转到上一层级
+      purpose: Leave the probe on the Settings home screen
+    locator_candidates:
+      - strategy: role_name
+        role: button
+        name: 转到上一层级
+        exact: true
+    action:
+      kind: click
+      extract:
+        home_title_final:
+          strategy: role_name
+          role: static-text
+          name: 设置
+          exact: true
+    assertions:
+      - kind: step_visible
+provenance:
+  source: android-real-device-probe-2026-12-22

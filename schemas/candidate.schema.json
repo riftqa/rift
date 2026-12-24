@@ -1,0 +1,700 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rift.dev/schemas/candidate.schema.json",
+  "title": "RIFT Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "scenario",
+    "recipe"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]+$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "new",
+        "repair"
+      ]
+    },
+    "scenario": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]+$"
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]+$"
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "draft": {
+                "type": "boolean"
+              },
+              "executable": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verifier",
+        "verified_at",
+        "run_id",
+        "evidence_index",
+        "gates"
+      ],
+      "properties": {
+        "verifier": {
+          "type": "string"
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "evidence_index": {
+          "type": "string"
+        },
+        "gates": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "explorationTokens": {
+      "type": "number",
+      "minimum": 0
+    },
+    "tokens": {
+      "type": "number",
+      "minimum": 0
+    },
+    "verification_attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "verified_at",
+          "passed",
+          "gates"
+        ],
+        "properties": {
+          "verified_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "evidence_index": {
+            "type": "string"
+          },
+          "gates": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "promoted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "promoted_at",
+        "recipe_id",
+        "recipe_file"
+      ],
+      "properties": {
+        "promoted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recipe_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]+$"
+        },
+        "recipe_file": {
+          "type": "string"
+        }
+      }
+    },
+    "repair_of": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recipe_id",
+        "recipe_version",
+        "run_id",
+        "category",
+        "failure_signature"
+      ],
+      "properties": {
+        "recipe_id": {
+          "type": "string"
+        },
+        "recipe_version": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "PRODUCT_BUG",
+            "SCRIPT_BUG",
+            "REQUIREMENT_DRIFT",
+            "KNOWLEDGE_STALE",
+            "ENVIRONMENT",
+            "DATA_ISSUE",
+            "FLAKY",
+            "UNKNOWN"
+          ]
+        },
+        "failure_signature": {
+          "type": "string"
+        },
+        "step_key": {
+          "type": "string"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "status"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "diagnosis_rationale": {
+          "type": "string"
+        },
+        "reviewed_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confirmed_content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "human_edits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "edit_log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "at",
+              "by",
+              "field"
+            ],
+            "properties": {
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "by": {
+                "type": "string"
+              },
+              "field": {
+                "type": "string"
+              },
+              "before": {},
+              "after": {}
+            }
+          }
+        },
+        "rejection_reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "exploration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exploration_id",
+        "explored_at",
+        "provider",
+        "model",
+        "environment",
+        "side_effect_level"
+      ],
+      "properties": {
+        "exploration_id": {
+          "type": "string",
+          "pattern": "^exp-[a-z0-9][a-z0-9._-]+$"
+        },
+        "explored_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "side_effect_level": {
+          "type": "string",
+          "enum": [
+            "L-READ",
+            "L-WRITE"
+          ]
+        },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tokens": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "wall_clock_ms": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "used": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall_clock_ms": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "reused_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reuse_decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "capability",
+              "decision",
+              "reason"
+            ],
+            "properties": {
+              "capability": {
+                "type": "string"
+              },
+              "recipe_version": {
+                "type": "string"
+              },
+              "lifecycle": {
+                "type": "string",
+                "enum": [
+                  "UNVERIFIED",
+                  "TESTED",
+                  "STABLE",
+                  "RETIRED"
+                ]
+              },
+              "health": {
+                "type": "string",
+                "enum": [
+                  "HEALTHY",
+                  "AGING",
+                  "SUSPECT",
+                  "BROKEN"
+                ]
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "reused",
+                  "rejected"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "checks": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "verified",
+                    "unchecked",
+                    "incompatible"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "explored_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "completed_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unresolved_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "pending_assertion_contracts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "file",
+              "sha256"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+              },
+              "file": {
+                "type": "string",
+                "pattern": "^\\.rift/pending-assertions/[a-z0-9][a-z0-9._-]*/[a-z0-9]+(?:[._-][a-z0-9]+)*\\.yaml$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        "trace": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "storage",
+            "manifest",
+            "manifest_sha256"
+          ],
+          "properties": {
+            "storage": {
+              "type": "string",
+              "enum": [
+                "local",
+                "ci-artifact",
+                "remote"
+              ]
+            },
+            "manifest": {
+              "type": "string",
+              "minLength": 1,
+              "not": {
+                "pattern": "^(?:/|[A-Za-z]:|\\\\\\\\|https?:)"
+              }
+            },
+            "manifest_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "screenshot",
+                  "trace",
+                  "video",
+                  "log",
+                  "http",
+                  "dom_snapshot",
+                  "api_response",
+                  "metric",
+                  "assertion_result",
+                  "report"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "not": {
+                  "pattern": "^(?:/|[A-Za-z]:|\\\\\\\\|https?:)"
+                }
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "exploration"
+        ]
+      },
+      "then": {
+        "required": [
+          "review"
+        ],
+        "properties": {
+          "review": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            },
+            "required": [
+              "required",
+              "status"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "exploration",
+          "review"
+        ],
+        "properties": {
+          "review": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "required": [
+              "required",
+              "status",
+              "reviewed_by",
+              "reviewed_at",
+              "confirmed_content_sha256"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["exploration", "review"],
+        "properties": {
+          "review": {
+            "required": ["status"],
+            "properties": {
+              "status": { "const": "pending" }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "not": {
+              "anyOf": [
+                { "required": ["confirmed_content_sha256"] },
+                { "required": ["reviewed_by"] },
+                { "required": ["reviewed_at"] },
+                { "required": ["human_edits"] },
+                { "required": ["edit_log"] },
+                { "required": ["rejection_reason"] }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["exploration", "review"],
+        "properties": {
+          "review": {
+            "required": ["status"],
+            "properties": {
+              "status": { "const": "approved" }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "not": {
+              "required": ["rejection_reason"]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["exploration", "review"],
+        "properties": {
+          "review": {
+            "required": ["status"],
+            "properties": {
+              "status": { "const": "rejected" }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "not": {
+              "anyOf": [
+                { "required": ["confirmed_content_sha256"] },
+                { "required": ["human_edits"] },
+                { "required": ["edit_log"] }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "exploration",
+          "review"
+        ],
+        "properties": {
+          "review": {
+            "properties": {
+              "status": {
+                "const": "rejected"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "required": [
+              "required",
+              "status",
+              "rejection_reason"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+id: checkout.load_test
+name: Checkout load test
+purpose: Exercise order creation under load and prove latency/error thresholds
+tags:
+  - checkout
+  - performance
+preconditions:
+  - api_available
+postconditions:
+  - performance_thresholds_met
+assertionContracts:
+  - checkout.performance
+implementations:
+  - recipeId: checkout.load_test.performance
+    platform: performance
+    adapter: performance.k6

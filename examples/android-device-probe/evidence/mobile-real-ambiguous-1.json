@@ -1,0 +1,99 @@
+{
+  "runId": "mobile-real-ambiguous-1",
+  "scenarioId": "settings.ambiguous_negative",
+  "status": "FAILED",
+  "createdAt": "2026-12-22T14:03:41.752Z",
+  "llmCalls": 0,
+  "environment": "android-real",
+  "adapter": "mobile.agent-device",
+  "recipeVersions": [
+    {
+      "id": "settings.ambiguous_probe.android",
+      "version": "0.1.0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "mobile-real-ambiguous-1:screenshot:final.png",
+      "runId": "mobile-real-ambiguous-1",
+      "kind": "screenshot",
+      "uri": ".rift/runs/mobile-real-ambiguous-1/final.png",
+      "sha256": "3e23723acd3b1ca33008c6ae57ca68d313567fd6851375018b77f5b14f24b9f3",
+      "createdAt": "2026-12-22T14:03:38.649Z",
+      "scenarioId": "settings.ambiguous_negative"
+    },
+    {
+      "id": "mobile-real-ambiguous-1:dom_snapshot:final.snapshot.txt",
+      "runId": "mobile-real-ambiguous-1",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/mobile-real-ambiguous-1/final.snapshot.txt",
+      "sha256": "b7902d2ab3d35f3f83a983bcfc8b746fad3fe16e50d7159f29d343e3327a304c",
+      "createdAt": "2026-12-22T14:03:40.021Z",
+      "scenarioId": "settings.ambiguous_negative"
+    },
+    {
+      "id": "mobile-real-ambiguous-1:dom_snapshot:final.snapshot.json",
+      "runId": "mobile-real-ambiguous-1",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/mobile-real-ambiguous-1/final.snapshot.json",
+      "sha256": "fe98c52e69ad78fe3225960d0f54f32c3ddb9e25e2970879c35a8dc00d130c4f",
+      "createdAt": "2026-12-22T14:03:40.022Z",
+      "scenarioId": "settings.ambiguous_negative"
+    }
+  ],
+  "fields": {},
+  "assertions": [
+    {
+      "id": "settings.display_ready",
+      "kind": "business_state",
+      "status": "FAILED",
+      "message": "missing required evidence: home_title, search_bar, display_title, eye_care_label, home_title_after_back, search_field, home_title_final",
+      "missingEvidence": [
+        "home_title",
+        "search_bar",
+        "display_title",
+        "eye_care_label",
+        "home_title_after_back",
+        "search_field",
+        "home_title_final"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "settings.open",
+      "status": "PASSED",
+      "durationMs": 5631,
+      "capabilityId": "settings.ambiguous_probe",
+      "recipeId": "settings.ambiguous_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/home"
+    },
+    {
+      "step_key": "settings.open_display",
+      "status": "PASSED",
+      "durationMs": 6102,
+      "capabilityId": "settings.ambiguous_probe",
+      "recipeId": "settings.ambiguous_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/home",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "settings.click_ambiguous",
+      "status": "FAILED",
+      "durationMs": 6148,
+      "capabilityId": "settings.ambiguous_probe",
+      "recipeId": "settings.ambiguous_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/display",
+      "error": {
+        "code": "AMBIGUOUS_LOCATOR",
+        "message": "ambiguous locator for step \"settings.click_ambiguous\": role=static-text name=\"关闭\" matched 2 elements (no scope container); refusing to press the first (RFC §4.4/G1) — add scope.container, a unique test_id candidate, or a narrower scope_semantic anchor/name"
+      }
+    }
+  ]
+}

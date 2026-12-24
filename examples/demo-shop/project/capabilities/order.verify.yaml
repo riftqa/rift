@@ -1,0 +1,16 @@
+id: order.verify
+name: Verify order server-side
+purpose: Confirm an order exists on the server with the expected status (API evidence)
+tags:
+  - order
+  - api
+preconditions:
+  - order_created
+postconditions:
+  - order_verified_server_side
+assertionContracts:
+  - order.api_verified
+implementations:
+  - recipeId: order.verify.api
+    platform: api
+    adapter: api.http

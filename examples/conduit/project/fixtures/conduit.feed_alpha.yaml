@@ -1,0 +1,31 @@
+id: conduit.feed_alpha
+version: 1.0.0
+description: >-
+  Neighbor article so the favorite feed has multiple list items;
+  teardown deletes it over HTTP.
+kind: data_factory
+create:
+  method: POST
+  path: /api/articles
+  headers:
+    authorization: "Token {{fields.conduit_token}}"
+  body:
+    article:
+      title: Alpha neighbor article
+      description: seed
+      body: seed body
+      tagList: []
+  expect_status: 201
+  extract_json:
+    alpha_slug: $.article.slug
+cleanup:
+  - method: DELETE
+    path: /api/articles/{{fields.alpha_slug}}
+    headers:
+      authorization: "Token {{fields.conduit_token}}"
+    expect_status: 204
+required_fields:
+  - alpha_slug
+isolation: per-run neighbor article, deleted in teardown
+scenarios:
+  - article.favorite_flow

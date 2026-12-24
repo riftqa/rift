@@ -1,0 +1,35 @@
+id: identity.login.api
+capabilityId: identity.login
+platform: api
+adapter: api.http
+version: 1.0.0
+lifecycle: STABLE
+health: HEALTHY
+steps:
+  - step_key: identity.login_api
+    scope:
+      app: demo-shop-api
+    semantic:
+      role: endpoint
+      accessible_name: POST /api/login
+      purpose: Authenticate via API and extract the session token as evidence
+    locator_candidates:
+      - strategy: adapter_native
+        value: POST /api/login
+    action:
+      kind: http
+      http:
+        method: POST
+        path: /api/login
+        body:
+          username: "{{secret:demo-username}}"
+          password: "{{secret:demo-password}}"
+        expect_status: 200
+        extract_json:
+          auth_token: $.token
+          session_user_id: $.username
+    assertions:
+      - kind: business_state
+        contract: identity.authenticated
+provenance:
+  source: phase4-example

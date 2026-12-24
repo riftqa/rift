@@ -1,0 +1,36 @@
+id: cart.add_item.api
+capabilityId: cart.add_item
+platform: api
+adapter: api.http
+version: 1.0.0
+lifecycle: STABLE
+health: HEALTHY
+steps:
+  - step_key: cart.add_item_api
+    scope:
+      app: demo-shop-api
+    semantic:
+      role: endpoint
+      accessible_name: POST /api/cart/items
+      purpose: Add one product to the cart via API
+    locator_candidates:
+      - strategy: adapter_native
+        value: POST /api/cart/items
+    action:
+      kind: http
+      http:
+        method: POST
+        path: /api/cart/items
+        headers:
+          authorization: "Bearer {{fields.auth_token}}"
+        body:
+          item: apple
+        expect_status: 201
+        extract_json:
+          cart_id: $.cart_id
+          summary_count: $.count
+    assertions:
+      - kind: business_state
+        contract: cart.checkout_ready
+provenance:
+  source: phase4-example

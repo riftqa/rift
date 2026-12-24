@@ -1,0 +1,25 @@
+id: cart.add_item
+name: Add item to cart
+purpose: Add one product to the cart and proceed to checkout
+tags:
+  - cart
+  - checkout
+preconditions:
+  - session_established
+postconditions:
+  - cart_has_items
+assertionContracts:
+  - cart.checkout_ready
+implementations:
+  - recipeId: cart.add_item.web
+    platform: web
+    adapter: web.agent-browser
+  - recipeId: cart.add_item.api
+    platform: api
+    adapter: api.http
+  - recipeId: cart.add_item.ios
+    platform: ios
+    adapter: mobile.agent-device
+  - recipeId: cart.add_item.android
+    platform: android
+    adapter: mobile.agent-device

@@ -1,0 +1,66 @@
+# Candidate knowledge: must pass G1/G2/G4/G6 via `rift verify` before use.
+# Promotion is UNVERIFIED -> TESTED only, never automatic STABLE (RFC §9.5).
+id: checkout-submit-order-v2
+kind: new
+scenario: checkout.happy_path
+assertions:
+  - order.created
+recipe:
+  id: checkout.submit_order.web
+  capabilityId: checkout.submit_order
+  platform: web
+  adapter: web.agent-browser
+  version: 1.1.0
+  lifecycle: UNVERIFIED
+  health: HEALTHY
+  steps:
+    - step_key: checkout.submit_order
+      scope:
+        app: demo-shop
+        page: checkout
+        container: order-summary
+      preconditions:
+        - cart_has_items
+      semantic:
+        role: button
+        accessible_name: 提交订单
+        purpose: 提交当前订单并进入支付流程
+      locator_candidates:
+        - strategy: role_name
+          role: button
+          name: 提交订单
+          exact: true
+      disambiguation:
+        description: 订单汇总区域中的提交按钮，不是页脚的同名按钮
+      action:
+        kind: click
+      assertions:
+        - kind: business_state
+          contract: order.created
+    - step_key: checkout.confirm_order
+      scope:
+        app: demo-shop
+        page: confirmation
+      semantic:
+        role: heading
+        accessible_name: 订单已创建
+        purpose: Confirm the order and extract its id and status as evidence
+      locator_candidates:
+        - strategy: role_name
+          role: heading
+          name: 订单已创建
+          exact: true
+      action:
+        kind: assert
+        extract:
+          order_id:
+            strategy: test_id
+            value: order-id
+          order_status:
+            strategy: test_id
+            value: order-status
+      assertions:
+        - kind: business_state
+          contract: order.created
+  provenance:
+    source: phase1-example

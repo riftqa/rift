@@ -1,0 +1,60 @@
+id: article.author_flow
+name: Author a new article (real Conduit unguided write-path exploration)
+tags: [conduit, pilot, unguided, write]
+preconditions: [test_user_exists]
+capabilities: [identity.login, article.author]
+assertions: [identity.authenticated]
+setup: [conduit.session, conduit.ui_article]
+# Human pre-authorization for the write capability (policy only in
+# unguided mode; never serialized to the proposer). Targets are the
+# observed accessible names/roles of the editor inputs and publish button.
+planned_writes:
+  - step_key: author.fill_title
+    action_kind: fill
+    target:
+      accessible_name: Article Title
+      role: textbox
+      scope: { app: conduit }
+  - step_key: author.fill_description
+    action_kind: fill
+    target:
+      accessible_name: What's this article about?
+      role: textbox
+      scope: { app: conduit }
+  - step_key: author.fill_body
+    action_kind: fill
+    target:
+      accessible_name: Write your article (in markdown)
+      role: textbox
+      scope: { app: conduit }
+  - step_key: author.publish
+    action_kind: click
+    target:
+      accessible_name: Publish Article
+      role: button
+      scope: { app: conduit }
+# Interface context only: the proposer sees these refs and descriptions,
+# never the values (env RIFT_SECRET_CONDUIT_ARTICLE_TITLE/DESCRIPTION/BODY).
+input_refs:
+  conduit-article-title:
+    description: Title for the test article to author
+  conduit-article-description:
+    description: Short summary for the test article to author
+  conduit-article-body:
+    description: Body text for the test article to author
+assertion_specs:
+  article.authored:
+    kind: business_state
+    description: The authored article detail page shows its title
+    expected:
+      entity: article
+      fields:
+        article_title: RIFT unguided authored article
+    evidence_required:
+      - article_title
+    extract:
+      article_title:
+        strategy: role_name
+        role: heading
+        name: RIFT unguided authored article
+        exact: true

@@ -1,0 +1,82 @@
+id: conduit-favorite-v1
+kind: new
+scenario: article.favorite_flow
+assertions:
+  - identity.authenticated
+  - article.favorited
+recipe:
+  id: article.favorite.web
+  capabilityId: article.favorite
+  platform: web
+  adapter: web.agent-browser
+  version: 1.0.0
+  lifecycle: TESTED
+  health: HEALTHY
+  steps:
+    - step_key: article.open_global_feed
+      scope:
+        app: conduit
+        page: home
+      semantic:
+        role: button
+        accessible_name: Global Feed
+        purpose: Open global feed
+      locator_candidates:
+        - strategy: role_name
+          role: button
+          name: Global Feed
+          exact: true
+      action:
+        kind: click
+      assertions:
+        - kind: step_visible
+    - step_key: article.favorite_seeded
+      scope:
+        app: conduit
+        page: home
+      semantic:
+        role: button
+        accessible_name: ( 0 )
+        purpose: Favorite the seeded article
+      locator_candidates:
+        - strategy: role_name
+          role: button
+          name: ( 0 )
+          exact: true
+      action:
+        kind: click
+        extract:
+          favorites_count:
+            strategy: role_name
+            role: button
+            name: ( 1 )
+            exact: true
+      assertions:
+        - kind: business_state
+          contract: article.favorited
+  provenance:
+    source: conduit-validation-handwritten
+verification_attempts:
+  - verified_at: 2026-12-21T05:59:53.516Z
+    run_id: run-2026-12-21T05-59-48-338Z-verify-conduit-favorite-v1
+    passed: true
+    evidence_index: evidence/run-2026-12-21T05-59-48-338Z-verify-conduit-favorite-v1.json
+    gates:
+      G1: true
+      G2: true
+      G4: true
+      G6: true
+verification:
+  verifier: rift verify (independent rerun, zero LLM)
+  verified_at: 2026-12-21T05:59:53.516Z
+  run_id: run-2026-12-21T05-59-48-338Z-verify-conduit-favorite-v1
+  evidence_index: evidence/run-2026-12-21T05-59-48-338Z-verify-conduit-favorite-v1.json
+  gates:
+    G1: true
+    G2: true
+    G4: true
+    G6: true
+promoted:
+  promoted_at: 2026-12-21T05:59:57.526Z
+  recipe_id: article.favorite.web
+  recipe_file: recipes/article.favorite.web.yaml

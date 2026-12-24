@@ -1,0 +1,101 @@
+name: e2e-real
+
+# Real-browser E2E (Hardening P1-1): real agent-browser + real Chrome
+# against examples/demo-shop. Deliberately NOT on push/pull_request —
+# default CI (ci.yml) stays fake/deterministic, offline and fast. This
+# workflow runs on demand and weekly to catch upstream agent-browser /
+# Chrome drift. Local equivalent: scripts/e2e-real.sh
+# (docs/guides/e2e-real.md).
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly, Mondays 03:17 UTC (off the top of the hour).
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-real
+  cancel-in-progress: false
+
+jobs:
+  real-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Fixture credentials for examples/demo-shop only (documented in
+      # examples/demo-shop/README.md) — not real secrets.
+      RIFT_SECRET_DEMO_USERNAME: demo-user
+      RIFT_SECRET_DEMO_PASSWORD: demo-pass
+      # Version verified in Phase 1; bump deliberately, not implicitly.
+      AGENT_BROWSER_VERSION: "0.45.1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.34.10
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: Install agent-browser and Chrome
+        run: |
+          npm install -g "agent-browser@${AGENT_BROWSER_VERSION}"
+          agent-browser --version
+          # Downloads Chrome for Testing and the Linux system libraries
+          # it needs (sudo is available on GitHub-hosted runners).
+          agent-browser install --with-deps
+
+      - name: Serve demo-shop and run real regression + verify
+        run: |
+          # Work on a copy: regression writes evidence and verify mutates
+          # the candidate file; the checkout must stay clean.
+          cp -r examples/demo-shop/project /tmp/rift-e2e-project
+          node examples/demo-shop/serve.mjs 4173 > /tmp/demo-shop.log 2>&1 &
+          echo $! > /tmp/demo-shop.pid
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4173/ > /dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ > /dev/null
+          CLI="node apps/cli/dist/main.js"
+          $CLI validate /tmp/rift-e2e-project
+          $CLI compile checkout.happy_path --project /tmp/rift-e2e-project
+          $CLI compile account.view_orders --project /tmp/rift-e2e-project
+          # Real Chrome via agent-browser (no RIFT_AGENT_BROWSER_BIN fake).
+          # Zero-LLM stability check: 10 distinct real-browser runs.
+          for i in $(seq -w 1 10); do
+            $CLI regression checkout.happy_path \
+              --project /tmp/rift-e2e-project --run-id "closure-real-$i"
+          done
+          # Independent scenario reuses the already-verified identity login recipe.
+          $CLI regression account.view_orders \
+            --project /tmp/rift-e2e-project --run-id closure-real-reuse
+          # Candidate verification gates against the real browser.
+          $CLI verify checkout-submit-order-v2 \
+            --project /tmp/rift-e2e-project --run-id e2e-real-verify
+          # Materialize hashes for independently checking uploaded evidence.
+          find /tmp/rift-e2e-project/evidence \
+            /tmp/rift-e2e-project/.rift/runs -type f -print0 \
+            | sort -z | xargs -0 sha256sum > /tmp/rift-e2e-sha256.txt
+
+      - name: Stop demo-shop
+        if: always()
+        run: kill "$(cat /tmp/demo-shop.pid)" 2>/dev/null || true
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-real-evidence-${{ github.run_id }}
+          path: |
+            /tmp/rift-e2e-project/evidence
+            /tmp/rift-e2e-project/.rift/runs
+            /tmp/demo-shop.log
+            /tmp/rift-e2e-sha256.txt
+          if-no-files-found: ignore
+          retention-days: 14

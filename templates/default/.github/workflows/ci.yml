@@ -1,0 +1,32 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  rift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Phase 6 (RFC §16): the composite action validates the project,
+      # drift-checks compiled plans, impact-selects scenarios for PRs,
+      # runs deterministic zero-LLM regression, and uploads
+      # JUnit/Markdown/metrics/dashboard report artifacts.
+      # Point this at wherever you vendor/publish RIFT, e.g.
+      #   uses: riftqa/rift/.github/actions/rift@main
+      # or a local checkout path. Until then this step is a documented
+      # placeholder and the job only checks the template shape.
+      - name: RIFT validate + impact regression + reports
+        if: false
+        uses: riftqa/rift/.github/actions/rift@main
+        with:
+          project: .
+          base-ref: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+      - name: Post PR summary (enable with the step above)
+        if: false && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "${{ github.event.pull_request.number }}" --body-file rift-reports/summary.md
+      - run: echo "Enable the RIFT action step above once RIFT is vendored/published for this project."

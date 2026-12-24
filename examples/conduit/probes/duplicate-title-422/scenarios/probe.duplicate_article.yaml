@@ -1,0 +1,8 @@
+id: probe.duplicate_article
+name: Duplicate title 422 probe (real Conduit backend)
+tags: [conduit, probe]
+platform: api
+preconditions: [test_user_exists]
+capabilities: [probe.duplicate_article]
+assertions: [article.published]
+setup: [conduit.session, conduit.published_article]

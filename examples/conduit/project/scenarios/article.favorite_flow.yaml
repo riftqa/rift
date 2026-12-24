@@ -1,0 +1,7 @@
+id: article.favorite_flow
+name: Login and favorite the seeded article (reuses identity.login)
+tags: [conduit, real-app]
+preconditions: [test_user_exists, seeded_article_exists]
+capabilities: [identity.login, article.favorite]
+assertions: [identity.authenticated, article.favorited]
+setup: [conduit.session, conduit.seeded_article, conduit.feed_alpha, conduit.feed_beta]

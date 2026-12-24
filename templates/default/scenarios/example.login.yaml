@@ -1,0 +1,11 @@
+# EXAMPLE scenario — not bound to a single platform; recipes are chosen per platform.
+id: example.login
+name: Example login scenario
+tags:
+  - example
+preconditions:
+  - test_user_exists
+capabilities:
+  - identity.login
+assertions:
+  - identity.authenticated

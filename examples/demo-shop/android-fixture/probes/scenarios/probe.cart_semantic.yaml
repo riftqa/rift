@@ -1,0 +1,18 @@
+id: probe.cart_semantic
+name: Real Android scope_semantic probe (demo-shop fixture)
+description: >-
+  Real-device scope_semantic probe: login across two products with
+  identical 加入购物车 buttons, anchored by their exact titles.
+tags:
+  - android
+  - probe
+  - scope_semantic
+platform: android
+preconditions:
+  - test_user_exists
+capabilities:
+  - identity.login
+  - probe.cart_semantic
+assertions:
+  - identity.authenticated
+  - probe.cart_sequence

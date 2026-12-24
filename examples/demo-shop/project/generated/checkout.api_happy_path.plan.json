@@ -1,0 +1,189 @@
+{
+  "scenarioId": "checkout.api_happy_path",
+  "platform": "api",
+  "environment": "local",
+  "baseUrl": "http://127.0.0.1:4173",
+  "capabilities": [
+    "identity.login",
+    "cart.add_item",
+    "checkout.submit_order"
+  ],
+  "assertions": [
+    "identity.authenticated",
+    "order.created"
+  ],
+  "steps": [
+    {
+      "index": 0,
+      "step_key": "identity.login_api",
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.api",
+      "recipeVersion": "1.0.0",
+      "platform": "api",
+      "adapter": "api.http",
+      "scope": {
+        "app": "demo-shop-api"
+      },
+      "semantic": {
+        "role": "endpoint",
+        "accessible_name": "POST /api/login",
+        "purpose": "Authenticate via API and extract the session token as evidence"
+      },
+      "locator_candidates": [
+        {
+          "strategy": "adapter_native",
+          "value": "POST /api/login"
+        }
+      ],
+      "action": {
+        "kind": "http",
+        "http": {
+          "method": "POST",
+          "path": "/api/login",
+          "body": {
+            "username": "{{secret:demo-username}}",
+            "password": "{{secret:demo-password}}"
+          },
+          "expect_status": 200,
+          "extract_json": {
+            "auth_token": "$.token",
+            "session_user_id": "$.username"
+          }
+        }
+      },
+      "assertions": [
+        {
+          "kind": "business_state",
+          "contract": "identity.authenticated"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "index": 1,
+      "step_key": "cart.add_item_api",
+      "capabilityId": "cart.add_item",
+      "recipeId": "cart.add_item.api",
+      "recipeVersion": "1.0.0",
+      "platform": "api",
+      "adapter": "api.http",
+      "scope": {
+        "app": "demo-shop-api"
+      },
+      "semantic": {
+        "role": "endpoint",
+        "accessible_name": "POST /api/cart/items",
+        "purpose": "Add one product to the cart via API"
+      },
+      "locator_candidates": [
+        {
+          "strategy": "adapter_native",
+          "value": "POST /api/cart/items"
+        }
+      ],
+      "action": {
+        "kind": "http",
+        "http": {
+          "method": "POST",
+          "path": "/api/cart/items",
+          "headers": {
+            "authorization": "Bearer {{fields.auth_token}}"
+          },
+          "body": {
+            "item": "apple"
+          },
+          "expect_status": 201,
+          "extract_json": {
+            "cart_id": "$.cart_id",
+            "summary_count": "$.count"
+          }
+        }
+      },
+      "assertions": [
+        {
+          "kind": "business_state",
+          "contract": "cart.checkout_ready"
+        }
+      ],
+      "dependsOn": [
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "step_key": "checkout.submit_order_api",
+      "capabilityId": "checkout.submit_order",
+      "recipeId": "checkout.submit_order.api",
+      "recipeVersion": "1.0.0",
+      "platform": "api",
+      "adapter": "api.http",
+      "scope": {
+        "app": "demo-shop-api"
+      },
+      "semantic": {
+        "role": "endpoint",
+        "accessible_name": "POST /api/orders",
+        "purpose": "Create the order via API and extract its id and status as evidence"
+      },
+      "locator_candidates": [
+        {
+          "strategy": "adapter_native",
+          "value": "POST /api/orders"
+        }
+      ],
+      "action": {
+        "kind": "http",
+        "http": {
+          "method": "POST",
+          "path": "/api/orders",
+          "headers": {
+            "authorization": "Bearer {{fields.auth_token}}"
+          },
+          "body": {
+            "items": [
+              "apple"
+            ]
+          },
+          "expect_status": 201,
+          "extract_json": {
+            "order_id": "$.order_id",
+            "order_status": "$.order_status"
+          }
+        }
+      },
+      "assertions": [
+        {
+          "kind": "business_state",
+          "contract": "order.created"
+        }
+      ],
+      "dependsOn": [
+        1
+      ]
+    }
+  ],
+  "requiredCapabilities": [
+    "http"
+  ],
+  "provenance": {
+    "scenario_hash": "sha256:7c64e8bcc9ceb730e8722094e126be921f0b4f6c80dc53c0313a75aeb93f7a77",
+    "recipe_versions": [
+      {
+        "id": "identity.login.api",
+        "version": "1.0.0"
+      },
+      {
+        "id": "cart.add_item.api",
+        "version": "1.0.0"
+      },
+      {
+        "id": "checkout.submit_order.api",
+        "version": "1.0.0"
+      }
+    ],
+    "compiler_version": "0.1.0",
+    "adapter_version": "0.1.0",
+    "environment_profile_hash": "sha256:ac41b912df62b512cb985bdde72740f099e38bac4f6c2ed99f8f3ec66b70cb66",
+    "generated_at": "2026-12-18T18:59:56.546Z"
+  }
+}

@@ -1,0 +1,19 @@
+id: checkout.cart_ready
+name: Add item to cart and reach checkout (Phase 2 reuse, no new capability)
+description: >-
+  Third scenario reusing existing knowledge in a new combination:
+  identity.login and cart.add_item already serve checkout.happy_path, so
+  resolving this scenario must hit the knowledge registry with zero gaps
+  and zero exploration (RFC §16 Phase 2).
+tags:
+  - example
+  - phase2
+  - reuse
+preconditions:
+  - test_user_exists
+capabilities:
+  - identity.login
+  - cart.add_item
+assertions:
+  - identity.authenticated
+  - cart.checkout_ready

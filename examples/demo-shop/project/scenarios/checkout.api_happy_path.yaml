@@ -1,0 +1,16 @@
+id: checkout.api_happy_path
+name: Successful checkout via API (same capabilities, API recipes)
+tags:
+  - example
+  - phase4
+  - api
+platform: api
+preconditions:
+  - test_user_exists
+capabilities:
+  - identity.login
+  - cart.add_item
+  - checkout.submit_order
+assertions:
+  - identity.authenticated
+  - order.created

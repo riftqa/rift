@@ -1,0 +1,16 @@
+id: account.view_orders
+name: View my orders
+purpose: Open the account order list
+tags:
+  - account
+  - order
+preconditions:
+  - session_established
+postconditions:
+  - orders_listed
+assertionContracts:
+  - orders.listed
+implementations:
+  - recipeId: account.view_orders.web
+    platform: web
+    adapter: web.agent-browser

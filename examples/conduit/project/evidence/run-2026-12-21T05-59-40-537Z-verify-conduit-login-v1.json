@@ -1,0 +1,100 @@
+{
+  "runId": "run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1",
+  "scenarioId": "identity.login_flow",
+  "status": "PASSED",
+  "createdAt": "2026-12-21T05:59:45.523Z",
+  "llmCalls": 0,
+  "environment": "local",
+  "adapter": "web.agent-browser",
+  "url": "http://127.0.0.1:4100/#/",
+  "recipeVersions": [
+    {
+      "id": "identity.login.web",
+      "version": "1.0.0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1:screenshot:final.png",
+      "runId": "run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1",
+      "kind": "screenshot",
+      "uri": ".rift/runs/run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1/final.png",
+      "sha256": "276a1e2363e388066560afa72a79e1eb8b7072bdae00dd9e12b1af4ec6e0054b",
+      "createdAt": "2026-12-21T05:59:45.283Z",
+      "scenarioId": "identity.login_flow"
+    },
+    {
+      "id": "run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1:dom_snapshot:final.snapshot.txt",
+      "runId": "run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1/final.snapshot.txt",
+      "sha256": "208139d9e220c09944551ebbc9c8609fb27b12cbaf7cec2e35b2e10c3e9290f8",
+      "createdAt": "2026-12-21T05:59:45.305Z",
+      "scenarioId": "identity.login_flow"
+    }
+  ],
+  "fields": {
+    "auth_marker": "New Article"
+  },
+  "assertions": [
+    {
+      "id": "identity.authenticated",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (auth_marker=\"New Article\")"
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "identity.open_login",
+      "status": "PASSED",
+      "durationMs": 3774,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login"
+    },
+    {
+      "step_key": "identity.fill_email",
+      "status": "PASSED",
+      "durationMs": 148,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "identity.fill_password",
+      "status": "PASSED",
+      "durationMs": 99,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "identity.submit_login",
+      "status": "PASSED",
+      "durationMs": 575,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "auth_marker": "New Article"
+      }
+    }
+  ]
+}

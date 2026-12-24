@@ -1,0 +1,8 @@
+id: article.author
+name: Author article
+purpose: >-
+  Compose and publish a new article from the editor using the declared
+  test input references for title, summary and body.
+tags: [article, editor]
+preconditions: [session_established]
+postconditions: [article_authored]

@@ -1,0 +1,7 @@
+id: article.publish_flow
+name: Login and publish an article (reuses identity.login)
+tags: [conduit, real-app]
+preconditions: [test_user_exists]
+capabilities: [identity.login, article.publish]
+assertions: [identity.authenticated, article.published]
+setup: [conduit.session, conduit.published_article]

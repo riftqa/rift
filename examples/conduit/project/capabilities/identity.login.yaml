@@ -1,0 +1,14 @@
+id: identity.login
+name: User login
+purpose: Authenticate a seeded Conduit user and establish a session
+tags: [authentication, session]
+preconditions: [test_user_exists]
+postconditions: [session_established]
+inputs:
+  email_ref: credentials.email
+  password_ref: credentials.password
+assertionContracts: [identity.authenticated]
+implementations:
+  - recipeId: identity.login.web
+    platform: web
+    adapter: web.agent-browser

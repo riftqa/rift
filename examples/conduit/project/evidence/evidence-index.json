@@ -1,0 +1,470 @@
+{
+  "generated": "2026-12-21",
+  "note": "Evidence indexes from Conduit live run; sha256 over file bytes. Screenshot/snapshot artifacts referenced inside remain in run workdir; their sha256 are recorded inside each index.",
+  "files": [
+    {
+      "file": "conduit-fav-ambiguity-probe.json",
+      "sha256": "fee05a7131791726b536a0d016f32ac844522e8a0590fca1d3b82ba58982c3a9",
+      "runId": "conduit-fav-ambiguity-probe",
+      "scenarioId": "article.favorite_flow",
+      "status": "FAILED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav-regression-1.json",
+      "sha256": "2d99749981600834b2603447f6bd72e620fde5f6f91520d83099e7b3753e6209",
+      "runId": "conduit-fav-regression-1",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav-regression-10.json",
+      "sha256": "a4673c07f1eec3d64b5eaec03c72b1ef31dacb278e1dbd3e6a5a3457b5056bee",
+      "runId": "conduit-fav-regression-10",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav-regression-2.json",
+      "sha256": "81046a1595177666374b804d63427bb20cb9f51626aa81c4c7546af1ab5b2e1a",
+      "runId": "conduit-fav-regression-2",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav-regression-3.json",
+      "sha256": "4a603bf2ffeb162efccaee1a45b9b2d3b59014bd629ec01811f9aecbc2c6f690",
+      "runId": "conduit-fav-regression-3",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav-regression-4.json",
+      "sha256": "58d5df3bac3178a7516a3f7a5583a1147a3348c382e4bae9c3f107f275946228",
+      "runId": "conduit-fav-regression-4",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav-regression-5.json",
+      "sha256": "83b32cbb576bfa11f3d55e1e3a65069339199ef0fe3be90a989b5bcf3f5472d3",
+      "runId": "conduit-fav-regression-5",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav-regression-6.json",
+      "sha256": "be99faa1183e8d0f854b92a2e9f0ad01c4b3ef7465d35df4b6f1814e6f9f4b1c",
+      "runId": "conduit-fav-regression-6",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav-regression-7.json",
+      "sha256": "d3170fc92bcc9aa2f010f4d697f3ed2f112489ea7309eb17439f3a7508d361c4",
+      "runId": "conduit-fav-regression-7",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav-regression-8.json",
+      "sha256": "a45a0e745fa13a4eefa7171be3e03f75d61036da01b106a7b9490030ea4f801a",
+      "runId": "conduit-fav-regression-8",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav-regression-9.json",
+      "sha256": "ced9a17a365ba2a95dbb0b60fbf5e29f3fac2dafdc6eae030223cef9452239d8",
+      "runId": "conduit-fav-regression-9",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav2-regression-1.json",
+      "sha256": "f319b5ffd9f97f83ff4ea8101a0a014dc065518fe60febd36eba443a1fe8dc2e",
+      "runId": "conduit-fav2-regression-1",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav2-regression-2.json",
+      "sha256": "d27d7e96d3f1109ed3f58d7febd3dce7430c5b12a224ca08fb5d72fdcf366a14",
+      "runId": "conduit-fav2-regression-2",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav2-regression-3.json",
+      "sha256": "fad489a0704f8d6a7dd7a1ab0b11639a2ea85d78904770a12307c98be8906213",
+      "runId": "conduit-fav2-regression-3",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav3-regression-1.json",
+      "sha256": "930b73f1952bedbbcecb82a267946872a3e79db6a4a35f313a68d1ee9201ee8e",
+      "runId": "conduit-fav3-regression-1",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav3-regression-10.json",
+      "sha256": "66246915a931e0c07a3df5693782ab8c84c2dfd6d5d2dc32d4cd43046cfc0f32",
+      "runId": "conduit-fav3-regression-10",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav3-regression-2.json",
+      "sha256": "84d5cc9bd40a9e8abd579c4e8db6f4ef66aa859b7a887d33a9b37c4cb30320b0",
+      "runId": "conduit-fav3-regression-2",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav3-regression-3.json",
+      "sha256": "26ec0fb962b4fcfd66deba29baca17fcf94cf5099e77667197e758efc8486c97",
+      "runId": "conduit-fav3-regression-3",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav3-regression-4.json",
+      "sha256": "a0972f1d24677db3db4e70fce2789deaa21f7b794589698a5c746d40a2ffd4b8",
+      "runId": "conduit-fav3-regression-4",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav3-regression-5.json",
+      "sha256": "16abd717cf17b6eb7b22b173d5914e3edce6e6a74829bddae92bd8357c755270",
+      "runId": "conduit-fav3-regression-5",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav3-regression-6.json",
+      "sha256": "2d8ab48623c563acfaa2d78a0d0ed187d6a94729bebb0bd3326d618f23f24fa1",
+      "runId": "conduit-fav3-regression-6",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav3-regression-7.json",
+      "sha256": "f49608c98a742f0163b9acc51fb77dc2fc8f48a55ba0341fd86f8ea6a33966c6",
+      "runId": "conduit-fav3-regression-7",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav3-regression-8.json",
+      "sha256": "b96905e447718f85aba1545583255438beca41292c782e3f43f2cb78d9a821b1",
+      "runId": "conduit-fav3-regression-8",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav3-regression-9.json",
+      "sha256": "ce5f2f69be7aa869027da0065199380c671e8311189a5fbd7381e412009ef705",
+      "runId": "conduit-fav3-regression-9",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-fav3-verify.json",
+      "sha256": "e360998831d34051f461d6b476c1c7837db4a55ab08beea7e2c3e35758bd3681",
+      "runId": "conduit-fav3-verify",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub-regression-1.json",
+      "sha256": "f90e76b493632fff83e41ba61f550e6bd42b5719811e346dac119987a0108dd7",
+      "runId": "conduit-pub-regression-1",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub-regression-10.json",
+      "sha256": "e80472b717a21ee432ded96898e56a028007b46d4a077445895dc758d6820006",
+      "runId": "conduit-pub-regression-10",
+      "scenarioId": "article.publish_flow",
+      "status": "FAILED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub-regression-2.json",
+      "sha256": "a7f501fe00ed499f2f1cc612fe51fef0fe657c02183491b85677cb25ff4cb3c6",
+      "runId": "conduit-pub-regression-2",
+      "scenarioId": "article.publish_flow",
+      "status": "FAILED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub-regression-3.json",
+      "sha256": "ad8c25976c7fff95b819452422d0867de7e4834121f21aea0ef46ecb0d696b91",
+      "runId": "conduit-pub-regression-3",
+      "scenarioId": "article.publish_flow",
+      "status": "FAILED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub-regression-4.json",
+      "sha256": "6f00e395b4857c633d2041017f4886bc96407198646ee0eb856f636a3253120a",
+      "runId": "conduit-pub-regression-4",
+      "scenarioId": "article.publish_flow",
+      "status": "FAILED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub-regression-5.json",
+      "sha256": "486f7970dbee50f7c68c97859d9f30d9e7a9a85472ec8e790977ae7ac515bba8",
+      "runId": "conduit-pub-regression-5",
+      "scenarioId": "article.publish_flow",
+      "status": "FAILED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub-regression-6.json",
+      "sha256": "520e42cd3e7f81f7250209e0f8ff34bb205b528db00a6d9d4417a2f9de11d97e",
+      "runId": "conduit-pub-regression-6",
+      "scenarioId": "article.publish_flow",
+      "status": "FAILED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub-regression-7.json",
+      "sha256": "2f8dacd2ae1e322a3165de035627d2696764f989bfb117bcad6a0353e11cf0a5",
+      "runId": "conduit-pub-regression-7",
+      "scenarioId": "article.publish_flow",
+      "status": "FAILED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub-regression-8.json",
+      "sha256": "93d5722f5c82fab9388fafe06fb68a9acba5e0c618da4d65a7c72617c7c32273",
+      "runId": "conduit-pub-regression-8",
+      "scenarioId": "article.publish_flow",
+      "status": "FAILED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub-regression-9.json",
+      "sha256": "1bb638cda03aac75346bae7f4b1a9aecb7e2fb2eb30492cde741bffb2f69148a",
+      "runId": "conduit-pub-regression-9",
+      "scenarioId": "article.publish_flow",
+      "status": "FAILED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub2-regression-1.json",
+      "sha256": "cb1123a0d825696c10a27cb01e4b5e28ead31508081719f1728d22e9d98be8b2",
+      "runId": "conduit-pub2-regression-1",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub2-regression-10.json",
+      "sha256": "a35b0435e980a4a3d8ca4d73ee11d44f58509913a07cc1481924c348d58174eb",
+      "runId": "conduit-pub2-regression-10",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub2-regression-2.json",
+      "sha256": "260928b1ddb256ee66b5e27503fa223fe08533a7ca64e301d027517ac5696008",
+      "runId": "conduit-pub2-regression-2",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub2-regression-3.json",
+      "sha256": "e5937758d6bb2a9c3d84909e334332da622f23f6b46c42349834618f935616fa",
+      "runId": "conduit-pub2-regression-3",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub2-regression-4.json",
+      "sha256": "7c00e95ecb8a445722c2bdd1dbeb865af3f2e20b6ecb1665f636dca687efc58d",
+      "runId": "conduit-pub2-regression-4",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub2-regression-5.json",
+      "sha256": "cff8d5f97754671a02e525ec603167c2e6aa982280d151afef4dc80fc3c808ce",
+      "runId": "conduit-pub2-regression-5",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub2-regression-6.json",
+      "sha256": "f6f510e546a7e15d8b877c58e93b8f19f3fa73701cb1cbc08a256a81e311dc23",
+      "runId": "conduit-pub2-regression-6",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub2-regression-7.json",
+      "sha256": "e2339f31ee53296571c379ad6c16f2ce5bf8d76ed6c200115df22952d0390753",
+      "runId": "conduit-pub2-regression-7",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub2-regression-8.json",
+      "sha256": "0a285b68289413427dba6d5196e400a1157c35043e99ddc66e73752f9aac1780",
+      "runId": "conduit-pub2-regression-8",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub2-regression-9.json",
+      "sha256": "cbb1b2bae558dfe84a872f00d6ba9605d6e956d586ae394dbfa7d88d1bf69224",
+      "runId": "conduit-pub2-regression-9",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub3-regression-1.json",
+      "sha256": "6bb3e9462c9126add36834c4eef69569e72c1dac76a866867e98789688a1caef",
+      "runId": "conduit-pub3-regression-1",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub3-regression-10.json",
+      "sha256": "03ec0d10a8f25b282ffdf3b55298411a1b9d60d4f742f7d59468acdfc2a98efa",
+      "runId": "conduit-pub3-regression-10",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub3-regression-2.json",
+      "sha256": "40be8684afcdf620e703c9d4ce5dcded93d0d6dd85fbf0ed3cfd0a8037f15b64",
+      "runId": "conduit-pub3-regression-2",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub3-regression-3.json",
+      "sha256": "33c4fe2505a73ad769c4fe7518f1bd0867ea87256a6aa76f7cd91f93cefc7782",
+      "runId": "conduit-pub3-regression-3",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub3-regression-4.json",
+      "sha256": "aba893e2e9d3c71e5e62ed165a608615c1cf0d450ca016ceeeb0ef2a67fb9122",
+      "runId": "conduit-pub3-regression-4",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub3-regression-5.json",
+      "sha256": "71390be76b13e88431e59ca5bbba0ee30a5f89cbf901b0175db87d6d59527ca4",
+      "runId": "conduit-pub3-regression-5",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub3-regression-6.json",
+      "sha256": "39881eb28e4acc070990ba70b2166c467d831cf99d9008bf831d228d6d2b0840",
+      "runId": "conduit-pub3-regression-6",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub3-regression-7.json",
+      "sha256": "2ad9a49e959756640089204df27eabc8ff0c0489777a952c4dc6d73c3614c155",
+      "runId": "conduit-pub3-regression-7",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub3-regression-8.json",
+      "sha256": "fbbba4afd7d05530e401a8be69ac72a6167d012ec66c643c70a396782a765305",
+      "runId": "conduit-pub3-regression-8",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "conduit-pub3-regression-9.json",
+      "sha256": "012a35fd460ebd72512430d42ac94e6c0a2a441cf91dde3293f2a6dcdf6ab74f",
+      "runId": "conduit-pub3-regression-9",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1.json",
+      "sha256": "96706bf1eeda1d2d21adb541a243da42a6ca2c1326669fcfa764de22f3bc569e",
+      "runId": "run-2026-12-21T05-59-40-537Z-verify-conduit-login-v1",
+      "scenarioId": "identity.login_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "run-2026-12-21T05-59-48-338Z-verify-conduit-favorite-v1.json",
+      "sha256": "7d10373f57b1cf84761430dabd31a7cfce00bd44a69d28ede3c091d89e9d1354",
+      "runId": "run-2026-12-21T05-59-48-338Z-verify-conduit-favorite-v1",
+      "scenarioId": "article.favorite_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    },
+    {
+      "file": "run-2026-12-21T05-59-58-218Z-verify-conduit-publish-v1.json",
+      "sha256": "e7ba9b6e80a5c35b72b42a1b0a64fe48d2658f8fcc35c314395b02b246864c05",
+      "runId": "run-2026-12-21T05-59-58-218Z-verify-conduit-publish-v1",
+      "scenarioId": "article.publish_flow",
+      "status": "PASSED",
+      "llmCalls": 0
+    }
+  ]
+}

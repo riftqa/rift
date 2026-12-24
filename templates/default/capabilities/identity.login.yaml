@@ -1,0 +1,16 @@
+# EXAMPLE — replace with your project's real capabilities.
+id: identity.login
+name: User login
+purpose: Authenticate a test user and establish a session
+preconditions:
+  - test_user_exists
+postconditions:
+  - session_established
+inputs:
+  username_ref: credentials.username
+assertionContracts:
+  - identity.authenticated
+implementations:
+  - recipeId: identity.login.web
+    platform: web
+    adapter: web.agent-browser

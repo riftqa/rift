@@ -1,0 +1,199 @@
+{
+  "runId": "mobile-real-probe-2",
+  "scenarioId": "settings.real_device_smoke",
+  "status": "PASSED",
+  "createdAt": "2026-12-22T14:06:46.462Z",
+  "llmCalls": 0,
+  "environment": "android-real",
+  "adapter": "mobile.agent-device",
+  "recipeVersions": [
+    {
+      "id": "settings.display_probe.android",
+      "version": "0.1.0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "mobile-real-probe-2:screenshot:final.png",
+      "runId": "mobile-real-probe-2",
+      "kind": "screenshot",
+      "uri": ".rift/runs/mobile-real-probe-2/final.png",
+      "sha256": "45ea57cfb25be71b99a3fb761fc1f6a10e9a4c7e4577729b6f30d4c376d2d5d5",
+      "createdAt": "2026-12-22T14:06:44.061Z",
+      "scenarioId": "settings.real_device_smoke"
+    },
+    {
+      "id": "mobile-real-probe-2:dom_snapshot:final.snapshot.txt",
+      "runId": "mobile-real-probe-2",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/mobile-real-probe-2/final.snapshot.txt",
+      "sha256": "c09676acf3a815bdd217c23848012defe4a8a9dfd705ecbdfaaa7a871c4cbe67",
+      "createdAt": "2026-12-22T14:06:44.963Z",
+      "scenarioId": "settings.real_device_smoke"
+    },
+    {
+      "id": "mobile-real-probe-2:dom_snapshot:final.snapshot.json",
+      "runId": "mobile-real-probe-2",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/mobile-real-probe-2/final.snapshot.json",
+      "sha256": "f7c4aa43de0d7e234af004586010f5e8d6c89916ff2b34d2159c24c93ef9cbce",
+      "createdAt": "2026-12-22T14:06:44.963Z",
+      "scenarioId": "settings.real_device_smoke"
+    }
+  ],
+  "fields": {
+    "home_title": "设置",
+    "search_bar": "搜索设置",
+    "search_id_hint": "搜索设置",
+    "display_title": "显示和亮度",
+    "eye_care_label": "护眼模式",
+    "home_title_after_back": "设置",
+    "search_field": "搜索",
+    "search_query": "护眼",
+    "home_title_final": "设置"
+  },
+  "assertions": [
+    {
+      "id": "settings.display_ready",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (home_title=\"设置\", display_title=\"显示和亮度\", search_query=\"护眼\")"
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "settings.open",
+      "status": "PASSED",
+      "durationMs": 5647,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/home"
+    },
+    {
+      "step_key": "settings.home_ready",
+      "status": "PASSED",
+      "durationMs": 7827,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/home",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "home_title": "设置",
+        "search_bar": "搜索设置",
+        "search_id_hint": "搜索设置"
+      }
+    },
+    {
+      "step_key": "settings.open_display",
+      "status": "PASSED",
+      "durationMs": 6101,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/home",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "settings.display_ready",
+      "status": "PASSED",
+      "durationMs": 6407,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/display",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "display_title": "显示和亮度",
+        "eye_care_label": "护眼模式"
+      }
+    },
+    {
+      "step_key": "settings.back_home",
+      "status": "PASSED",
+      "durationMs": 7953,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/display",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "home_title_after_back": "设置"
+      }
+    },
+    {
+      "step_key": "settings.open_search",
+      "status": "PASSED",
+      "durationMs": 4734,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/home",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "settings.search_ready",
+      "status": "PASSED",
+      "durationMs": 3395,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/search",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "search_field": "搜索"
+      }
+    },
+    {
+      "step_key": "settings.fill_search",
+      "status": "PASSED",
+      "durationMs": 9054,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/search",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "search_query": "护眼"
+      }
+    },
+    {
+      "step_key": "settings.back_home_final",
+      "status": "PASSED",
+      "durationMs": 6482,
+      "capabilityId": "settings.display_probe",
+      "recipeId": "settings.display_probe.android",
+      "recipeVersion": "0.1.0",
+      "scope": "settings/search",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "home_title_final": "设置"
+      }
+    }
+  ]
+}

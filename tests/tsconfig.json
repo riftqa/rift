@@ -1,0 +1,28 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": [
+    "unit/decoy-fixture.test.ts",
+    "unit/explore-contracts.test.ts",
+    "unit/explore-policy.test.ts",
+    "unit/explore-policy-hardening.test.ts",
+    "unit/explore-policy-resolved-target.test.ts",
+    "unit/explore-policy-read-boundary.test.ts",
+    "unit/explore-step3.test.ts",
+    "unit/explore-step3-hardening.test.ts",
+    "unit/explore-step3-final-review.test.ts",
+    "unit/explore-step4.test.ts",
+    "unit/explore-step4-hardening.test.ts",
+    "unit/explore-step5.test.ts",
+    "unit/explore-unguided.test.ts",
+    "unit/evidence-fixture-gaps.test.ts",
+    "unit/remote-protocol.test.ts",
+    "unit/runner-selector-escaping.test.ts",
+    "unit/semantic-scope.test.ts",
+    "unit/runner-mobile-scope-semantic.test.ts"
+  ]
+}

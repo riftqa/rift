@@ -1,0 +1,50 @@
+schemaVersion: "0.1"
+
+project:
+  name: {{PROJECT_NAME}}
+  description: "{{PROJECT_NAME}} independent RIFT test repository"
+
+framework:
+  version: "0.1.0"
+  ai:
+    # Optional BYOK provider for `rift explore`; run `rift configure`.
+    # Secret references only — key values stay in RIFT_SECRET_<REF>.
+    enabled: false
+
+runners:
+  - web
+
+lifecycle:
+  passesToTested: 1
+  passesToStable: 2
+  agingDays: 14
+
+regression:
+  llm: false
+  failOnUnknown: true
+
+evolution:
+  autoPromote: false
+  requireIndependentVerification: true
+  preserveStableVersions: true
+
+environments:
+  staging:
+    baseUrl: https://staging.example.test
+    # Exploration is default-off. To enable, declare allowed: true
+    # plus this project's policy vocabulary — business terms live in
+    # the project profile, not framework code. Undeclared
+    # interactions pause UNKNOWN (L-READ needs a positive rule):
+    # exploration:
+    #   allowed: true
+    #   policy:
+    #     deny_terms: ["<hard-deny label>"]
+    #     write_terms: ["<write label>"]
+    #     read_terms: ["<read-only button label>"]
+    #     read_paths: ["/<read-only path>"]
+
+credentials:
+  username:
+    secret: example-test-username
+  password:
+    secret: example-test-password

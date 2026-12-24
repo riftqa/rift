@@ -1,0 +1,179 @@
+{
+  "runId": "conduit-pub2-regression-6",
+  "scenarioId": "article.publish_flow",
+  "status": "PASSED",
+  "createdAt": "2026-12-21T06:03:33.362Z",
+  "llmCalls": 0,
+  "environment": "local",
+  "adapter": "web.agent-browser",
+  "url": "http://127.0.0.1:4100/#/article/RIFT-validation-article-1",
+  "recipeVersions": [
+    {
+      "id": "identity.login.web",
+      "version": "1.0.0"
+    },
+    {
+      "id": "article.publish.web",
+      "version": "1.0.0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "conduit-pub2-regression-6:screenshot:final.png",
+      "runId": "conduit-pub2-regression-6",
+      "kind": "screenshot",
+      "uri": ".rift/runs/conduit-pub2-regression-6/final.png",
+      "sha256": "246d7e70d56007bd7e1f4907c58b370497f3be761824a3fe652b312e80a9958a",
+      "createdAt": "2026-12-21T06:03:33.064Z",
+      "scenarioId": "article.publish_flow"
+    },
+    {
+      "id": "conduit-pub2-regression-6:dom_snapshot:final.snapshot.txt",
+      "runId": "conduit-pub2-regression-6",
+      "kind": "dom_snapshot",
+      "uri": ".rift/runs/conduit-pub2-regression-6/final.snapshot.txt",
+      "sha256": "450a6fdf0bf0a2fcea9b5043c1c8eaa1ffa9b137d9829a1c09060fa58e4c8284",
+      "createdAt": "2026-12-21T06:03:33.095Z",
+      "scenarioId": "article.publish_flow"
+    }
+  ],
+  "fields": {
+    "auth_marker": "New Article",
+    "article_title": "RIFT validation article"
+  },
+  "assertions": [
+    {
+      "id": "identity.authenticated",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (auth_marker=\"New Article\")"
+    },
+    {
+      "id": "article.published",
+      "kind": "business_state",
+      "status": "PASSED",
+      "message": "business state evidenced (article_title=\"RIFT validation article\")"
+    }
+  ],
+  "steps": [
+    {
+      "step_key": "identity.open_login",
+      "status": "PASSED",
+      "durationMs": 3234,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login"
+    },
+    {
+      "step_key": "identity.fill_email",
+      "status": "PASSED",
+      "durationMs": 148,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "identity.fill_password",
+      "status": "PASSED",
+      "durationMs": 94,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "identity.submit_login",
+      "status": "PASSED",
+      "durationMs": 620,
+      "capabilityId": "identity.login",
+      "recipeId": "identity.login.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/login",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "auth_marker": "New Article"
+      }
+    },
+    {
+      "step_key": "article.open_editor",
+      "status": "PASSED",
+      "durationMs": 111,
+      "capabilityId": "article.publish",
+      "recipeId": "article.publish.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/home",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "article.fill_title",
+      "status": "PASSED",
+      "durationMs": 99,
+      "capabilityId": "article.publish",
+      "recipeId": "article.publish.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/editor",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "article.fill_about",
+      "status": "PASSED",
+      "durationMs": 100,
+      "capabilityId": "article.publish",
+      "recipeId": "article.publish.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/editor",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "article.fill_body",
+      "status": "PASSED",
+      "durationMs": 84,
+      "capabilityId": "article.publish",
+      "recipeId": "article.publish.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/editor",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      }
+    },
+    {
+      "step_key": "article.submit_publish",
+      "status": "PASSED",
+      "durationMs": 443,
+      "capabilityId": "article.publish",
+      "recipeId": "article.publish.web",
+      "recipeVersion": "1.0.0",
+      "scope": "conduit/editor",
+      "locator": {
+        "strategy": "role_name",
+        "matches": 1
+      },
+      "fields": {
+        "article_title": "RIFT validation article"
+      }
+    }
+  ]
+}

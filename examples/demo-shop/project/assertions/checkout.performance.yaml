@@ -1,0 +1,17 @@
+id: checkout.performance
+kind: performance
+description: Order creation stays within latency and error budgets under load; thresholds are assertions, not observations
+tags:
+  - checkout
+  - performance
+expected:
+  p95_ms_max: 500
+  error_rate_max: 0.01
+  min_requests: 100
+evidence:
+  required:
+    - perf_p95_ms
+    - perf_error_rate
+    - perf_requests
+failure_policy:
+  on_missing_evidence: fail

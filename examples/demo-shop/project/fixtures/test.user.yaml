@@ -1,0 +1,21 @@
+id: test.user
+version: 1.0.0
+description: Create an isolated test user via the data factory API; cleanup deletes it
+kind: data_factory
+create:
+  method: POST
+  path: /api/test/users
+  body:
+    username: factory-user
+  expect_status: 201
+  extract_json:
+    factory_user_id: $.user_id
+cleanup:
+  method: DELETE
+  path: /api/test/users/{{fields.factory_user_id}}
+  expect_status: 200
+required_fields:
+  - factory_user_id
+isolation: per-run factory user, deleted in teardown
+scenarios:
+  - checkout.with_factory

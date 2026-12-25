@@ -1,0 +1,5 @@
+id: service.readiness
+name: Service is ready to accept requests
+platform: api
+capabilities: [service.check_health]
+assertions: [service.ready]

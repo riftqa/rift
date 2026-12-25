@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info:
+  title: Readiness API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      parameters:
+        - name: authorization
+          in: header
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Current service status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string }

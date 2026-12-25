@@ -1,0 +1,10 @@
+id: service.check_health
+name: Check service health
+purpose: Read the current service status
+preconditions: []
+postconditions: [service_status_observed]
+assertionContracts: [service.ready]
+implementations:
+  - recipeId: service.check_health.api
+    platform: api
+    adapter: api.http

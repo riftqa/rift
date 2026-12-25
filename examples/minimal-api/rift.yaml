@@ -1,0 +1,26 @@
+schemaVersion: "0.1"
+project:
+  name: minimal-api
+  description: Check service readiness through a single HTTP endpoint
+framework:
+  version: "0.1.0"
+  ai:
+    enabled: false
+runners: [api]
+lifecycle:
+  passesToTested: 1
+  passesToStable: 2
+  agingDays: 14
+evolution:
+  autoPromote: false
+  requireIndependentVerification: true
+  preserveStableVersions: true
+regression:
+  llm: false
+  failOnUnknown: true
+environments:
+  local:
+    baseUrl: http://127.0.0.1:4174
+credentials:
+  token:
+    secret: health-token

@@ -1,0 +1,33 @@
+id: service.check_health.api
+capabilityId: service.check_health
+platform: api
+adapter: api.http
+version: 1.0.0
+lifecycle: TESTED
+health: HEALTHY
+steps:
+  - step_key: service.get_health
+    scope:
+      app: readiness-api
+    semantic:
+      role: endpoint
+      accessible_name: GET /health
+      purpose: Read the service status
+    locator_candidates:
+      - strategy: adapter_native
+        value: GET /health
+    action:
+      kind: http
+      http:
+        method: GET
+        path: /health
+        headers:
+          authorization: "Bearer {{secret:health-token}}"
+        expect_status: 200
+        extract_json:
+          service_status: $.status
+    assertions:
+      - kind: business_state
+        contract: service.ready
+provenance:
+  source: minimal-api-example

@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a reproducible problem with RIFT.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities, follow the [private reporting instructions](https://github.com/riftqa/rift/blob/main/SECURITY.md).
+        Remove secrets and personal data from all examples and output.
+  - type: input
+    id: versions
+    attributes:
+      label: RIFT and Node.js versions
+      description: Paste the output of `rift --version` and `node --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did this happen?
+      options:
+        - Fake provider or fixture
+        - Local target
+        - Real environment
+        - Other or unknown
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include the exact command and the smallest project, fixture or commit needed to reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exit code and relevant redacted output.
+    validations:
+      required: true

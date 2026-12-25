@@ -77,6 +77,51 @@ cross-platform coverage gaps. Each run appends a summary to
 - `rift report --format junit|markdown [--out file]` renders recorded
   evidence for CI test reporting / PR summaries.
 
+### Run RIFT on pull requests
+
+Save this as `.github/workflows/rift.yml` in the repository containing
+`rift.yaml`. Set `project` to the directory containing that file if it
+lives below the repository root. Pin the [composite action](../../.github/actions/rift/action.yml)
+to a reviewed commit and update the pin when you upgrade RIFT.
+
+```yaml
+name: RIFT
+on: pull_request
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate, select and run scenarios
+        id: rift
+        uses: riftqa/rift/.github/actions/rift@9a0177cdfe799b6b6f9a5c0cfe235dec74ae1b2e
+        with:
+          project: .
+          base-ref: ${{ github.event.pull_request.base.sha }}
+```
+
+Full history makes the PR's base commit available for impact selection.
+Omit `base-ref` to select all scenarios. The action builds the CLI from
+its own pinned checkout, so the project needs no npm release of RIFT.
+The [project template](../../templates/default/.github/workflows/ci.yml)
+keeps the action disabled until you choose a published or vendored ref.
+
+The action writes a job summary and uploads the `rift-reports` artifact.
+Later steps can read `steps.rift.outputs.selected-scenarios` (space-separated
+IDs) and `steps.rift.outputs.report-markdown` (default
+`rift-reports/summary.md`). No PR write access is needed for either output.
+
+For an optional PR comment on trusted branches, grant the job
+`pull-requests: write` and pass `GH_TOKEN: ${{ github.token }}` to the
+`gh pr comment` step shown in the template. Keep the read-only workflow
+for fork PRs.
+
 ## Optional dashboard
 
 ```bash

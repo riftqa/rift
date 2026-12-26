@@ -1,10 +1,10 @@
 # Packaged CLI onboarding smoke — full offline loop (2026-12-24)
 
-> **Historical artifact note:** this record predates the package rename to
-> `@riftqa/cli`. It exercised the earlier `@rift/cli` /
-> `rift-cli-0.1.0.tgz` artifact; current install docs use `@riftqa/cli` /
-> `riftqa-cli-0.1.0.tgz`. Commands and hashes below are preserved as
-> historical evidence of that run.
+> **Historical artifact note:** this record predates the package renames to
+> `@riftqa/cli` and later `@talonlabs/rift`. It exercised the earlier
+> `@rift/cli` / `rift-cli-0.1.0.tgz` artifact; the current package name is
+> `@talonlabs/rift` and the local tarball is `talonlabs-rift-0.1.0.tgz`.
+> Commands and hashes below are preserved as historical evidence of that run.
 
 Status: **PENDING REVIEW — self-run smoke evidence; not yet accepted.**
 Recorded by the operator on a local Mac. The maintainer owns the acceptance

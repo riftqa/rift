@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build the self-contained npm package layout for @riftqa/cli under
+// Build the self-contained npm package layout for @talonlabs/rift under
 // apps/cli/dist/package: one bundled ESM entry (dist/rift.mjs) with all
 // workspace packages and runtime dependencies inlined, plus templates and
 // the built-in demo-shop assets. `npm pack apps/cli/dist/package` (or
@@ -73,7 +73,7 @@ if (existsSync(licenseSrc)) cpSync(licenseSrc, join(outDir, "LICENSE"));
 if (existsSync(packageReadme)) cpSync(packageReadme, join(outDir, "README.md"));
 
 const publishPackage = {
-  name: "@riftqa/cli",
+  name: "@talonlabs/rift",
   version,
   description:
     "Evidence-first AI E2E testing framework — exploration produces reviewable candidates, human confirmation and gates verify, regression runs with zero LLM calls.",
@@ -85,11 +85,11 @@ const publishPackage = {
   engines: { node: ">=20" },
   repository: {
     type: "git",
-    url: "git+https://github.com/riftqa/rift.git",
+    url: "git+https://github.com/talonlabs/rift.git",
     directory: "apps/cli",
   },
-  homepage: "https://github.com/riftqa/rift#readme",
-  bugs: { url: "https://github.com/riftqa/rift/issues" },
+  homepage: "https://github.com/talonlabs/rift#readme",
+  bugs: { url: "https://github.com/talonlabs/rift/issues" },
   keywords: [
     "testing", "e2e", "ai", "browser", "cli", "evidence",
     "regression", "agent", "knowledge",
@@ -98,4 +98,4 @@ const publishPackage = {
 writeFileSync(join(outDir, "package.json"), `${JSON.stringify(publishPackage, null, 2)}\n`);
 
 const sizeKb = Math.round(readFileSync(join(outDir, "dist", "rift.mjs")).length / 1024);
-console.log(`✓ packaged @riftqa/cli@${version} -> ${outDir} (dist/rift.mjs ${sizeKb} KB, no runtime dependencies)`);
+console.log(`✓ packaged @talonlabs/rift@${version} -> ${outDir} (dist/rift.mjs ${sizeKb} KB, no runtime dependencies)`);

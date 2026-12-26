@@ -1,4 +1,4 @@
-# @riftqa/cli
+# @talonlabs/rift
 
 **Explore with AI, review with humans, verify behind gates. Regression runs with zero LLM calls.**
 
@@ -10,16 +10,20 @@ knowledge is compiled into a plan, and later regression runs deterministically
 with **zero model calls**. Promotion stops at `TESTED`; nothing becomes
 `STABLE` automatically.
 
-![RIFT demo: offline fake-tested pipeline walkthrough](https://raw.githubusercontent.com/riftqa/rift/main/docs/assets/demo.gif)
+![RIFT demo: offline fake-tested pipeline walkthrough](https://raw.githubusercontent.com/talonlabs/rift/main/docs/assets/demo.gif)
 
 ## Install
 
 Requires Node.js >= 20.
 
+The publishable package is now `@talonlabs/rift`. It is **not yet published**
+to npm; until then, build the local tarball from a source checkout with
+`pnpm pack:cli` (`apps/cli/dist/talonlabs-rift-0.1.0.tgz`).
+
 ```bash
-npm install --global @riftqa/cli
+npm install --global @talonlabs/rift
 # or run without installing
-npx @riftqa/cli demo /tmp/rift-demo
+npx @talonlabs/rift demo /tmp/rift-demo
 ```
 
 The package is self-contained (zero runtime dependencies) and exposes the
@@ -29,10 +33,10 @@ and the offline fake agent-browser fixture.
 ## Quick start
 
 ```bash
-npx @riftqa/cli demo /tmp/rift-demo
-npx @riftqa/cli doctor --project /tmp/rift-demo
-npx @riftqa/cli init /tmp/my-tests --name my-project
-npx @riftqa/cli validate /tmp/my-tests
+npx @talonlabs/rift demo /tmp/rift-demo
+npx @talonlabs/rift doctor --project /tmp/rift-demo
+npx @talonlabs/rift init /tmp/my-tests --name my-project
+npx @talonlabs/rift validate /tmp/my-tests
 ```
 
 With a global install, use `rift` directly: `rift demo /tmp/rift-demo`,
@@ -59,8 +63,8 @@ and `demo-app/` for offline reruns.
   (scripted fake provider + fake agent-browser). It proves the product flow,
   not real exploration quality.
 - **real-verified:** small, disclosed real-provider/real-browser evidence exists
-  for local/self-hosted fixtures in the [benchmark](https://github.com/riftqa/rift/blob/main/docs/benchmark.md)
-  and [verification status](https://github.com/riftqa/rift/blob/main/docs/status.md).
+  for local/self-hosted fixtures in the [benchmark](https://github.com/talonlabs/rift/blob/main/docs/benchmark.md)
+  and [verification status](https://github.com/talonlabs/rift/blob/main/docs/status.md).
   Failures are recorded honestly: all 8 decoy series failed, and the only
   hosted third-party attempt failed closed and is pending review. "Explore
   once" is a design goal, not a measured result. Promotion stops at `TESTED`;
@@ -86,8 +90,8 @@ rift configure --check
 `rift configure` edits only `framework.ai` and the matching
 `credentials.<name>.secret` reference; it never accepts, prints or writes a
 plaintext key. The environment must declare `exploration.allowed: true` and its
-policy vocabulary. See the [configure guide](https://github.com/riftqa/rift/blob/main/docs/guides/configure.md)
-and [exploration guides](https://github.com/riftqa/rift/blob/main/docs/guides/README.md).
+policy vocabulary. See the [configure guide](https://github.com/talonlabs/rift/blob/main/docs/guides/configure.md)
+and [exploration guides](https://github.com/talonlabs/rift/blob/main/docs/guides/README.md).
 
 ## Commands
 
@@ -104,12 +108,12 @@ exit 2; nothing fakes behavior that is not implemented.
 
 ## Links
 
-- [Repository](https://github.com/riftqa/rift)
-- [5-minute quickstart](https://github.com/riftqa/rift/blob/main/docs/guides/quickstart.md)
-- [Benchmark and failures](https://github.com/riftqa/rift/blob/main/docs/benchmark.md)
-- [Verification status](https://github.com/riftqa/rift/blob/main/docs/status.md)
-- [Security policy](https://github.com/riftqa/rift/blob/main/SECURITY.md)
-- [Contributing](https://github.com/riftqa/rift/blob/main/CONTRIBUTING.md)
-- [Changelog](https://github.com/riftqa/rift/blob/main/CHANGELOG.md)
+- [Repository](https://github.com/talonlabs/rift)
+- [5-minute quickstart](https://github.com/talonlabs/rift/blob/main/docs/guides/quickstart.md)
+- [Benchmark and failures](https://github.com/talonlabs/rift/blob/main/docs/benchmark.md)
+- [Verification status](https://github.com/talonlabs/rift/blob/main/docs/status.md)
+- [Security policy](https://github.com/talonlabs/rift/blob/main/SECURITY.md)
+- [Contributing](https://github.com/talonlabs/rift/blob/main/CONTRIBUTING.md)
+- [Changelog](https://github.com/talonlabs/rift/blob/main/CHANGELOG.md)
 
 MIT license.

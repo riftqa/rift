@@ -34,21 +34,27 @@ agent-browser, offline; npm preamble trimmed and idle waits shortened.*
 Requires Node.js >= 20. The built-in demo is **offline and fake-tested**: it
 needs no API key, no Chrome and no network.
 
+> **Package migration:** the publishable package is now `@talonlabs/rift`.
+> It is **not yet published** to npm, so the `npx` / `npm install --global`
+> commands below will work only after that publish. Until then, use the
+> source checkout or the local tarball described under
+> [npm package](#npm-package).
+
 ```bash
-npx --yes @riftqa/cli@0.1.0 demo /tmp/rift-demo
+npx --yes @talonlabs/rift@0.1.0 demo /tmp/rift-demo
 ```
 
 Or install the CLI globally (Node.js >= 20; pnpm is not needed):
 
 ```bash
-npm install --global @riftqa/cli
+npm install --global @talonlabs/rift
 rift demo /tmp/rift-demo
 ```
 
 From a source checkout (contributors; requires pnpm 10):
 
 ```bash
-git clone https://github.com/riftqa/rift.git
+git clone https://github.com/talonlabs/rift.git
 cd rift
 pnpm install
 pnpm build
@@ -128,30 +134,32 @@ to rerun it.
 Check your environment and start your own project:
 
 ```bash
-npx --yes @riftqa/cli@0.1.0 doctor --project /tmp/rift-demo
-npx --yes @riftqa/cli@0.1.0 init /tmp/my-tests --name my-project
-npx --yes @riftqa/cli@0.1.0 validate /tmp/my-tests
+npx --yes @talonlabs/rift@0.1.0 doctor --project /tmp/rift-demo
+npx --yes @talonlabs/rift@0.1.0 init /tmp/my-tests --name my-project
+npx --yes @talonlabs/rift@0.1.0 validate /tmp/my-tests
 ```
 
-With a global install, replace `npx --yes @riftqa/cli@0.1.0` with `rift`; from
+With a global install, replace `npx --yes @talonlabs/rift@0.1.0` with `rift`; from
 a source checkout, use `node apps/cli/dist/main.js ...` from the repository
 root.
 
-### Published npm package
+### npm package
 
-`@riftqa/cli@0.1.0` is published on
-[npm](https://www.npmjs.com/package/@riftqa/cli) with zero runtime
-dependencies and the project template, demo-shop assets, Step 5 overlay and
-offline fake agent-browser fixture bundled:
+The publishable package is now `@talonlabs/rift` (bin `rift` unchanged). It is
+**not yet published** to npm; npm publication waits for maintainer approval.
+Until then, install from a source checkout (above) or from the local tarball
+`pnpm pack:cli` builds (`apps/cli/dist/talonlabs-rift-0.1.0.tgz`, zero runtime
+dependencies, with the project template, demo-shop assets, Step 5 overlay and
+offline fake agent-browser fixture bundled):
 
 ```bash
-npm install --global @riftqa/cli
+pnpm pack:cli
+npm install --global apps/cli/dist/talonlabs-rift-0.1.0.tgz
 cd /tmp && rift demo
 ```
 
-Or run without installing: `npx --yes @riftqa/cli@0.1.0 demo /tmp/rift-demo`.
-To build the same tarball locally from a source checkout (audit/offline use):
-`pnpm pack:cli` → `apps/cli/dist/riftqa-cli-0.1.0.tgz`.
+The previously published `@riftqa/cli@0.1.0` (2026-12-24) remains on
+[npm](https://www.npmjs.com/package/@riftqa/cli) under its old name.
 
 ## What just happened
 
@@ -202,17 +210,17 @@ RIFT keeps its evidence boundaries explicit. Full details and links live in
 From any directory with the published package:
 
 ```bash
-npx --yes @riftqa/cli@0.1.0 init my-tests --name my-app
-npx --yes @riftqa/cli@0.1.0 configure --project my-tests --enable \
+npx --yes @talonlabs/rift@0.1.0 init my-tests --name my-app
+npx --yes @talonlabs/rift@0.1.0 configure --project my-tests --enable \
   --provider openai-compatible \
   --model <model-id> \
   --base-url <https-url> \
   --api-key-secret provider-key
 export RIFT_SECRET_PROVIDER_KEY=<your-key>   # value stays in the environment
-npx --yes @riftqa/cli@0.1.0 configure --project my-tests --check
+npx --yes @talonlabs/rift@0.1.0 configure --project my-tests --check
 ```
 
-With a global install, replace `npx --yes @riftqa/cli@0.1.0` with `rift`; from
+With a global install, replace `npx --yes @talonlabs/rift@0.1.0` with `rift`; from
 a source checkout, use `node apps/cli/dist/main.js ...` from the repository
 root.
 
@@ -258,8 +266,8 @@ stores the API key or plaintext secrets in the project.
 
 **v0.1.0 — research-grade core, productized onboarding, published CLI.** All
 RFC-0001 phases are implemented, the CLI, template and demo are packaged, and
-`@riftqa/cli@0.1.0` is published on npm. Broader external validation remains
-open. See [CHANGELOG.md](CHANGELOG.md) and the
+the publishable package is now `@talonlabs/rift` (npm publication pending).
+Broader external validation remains open. See [CHANGELOG.md](CHANGELOG.md) and the
 [verification status](docs/status.md) for what is implemented, fake-tested and
 real-environment-verified.
 

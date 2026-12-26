@@ -7,6 +7,16 @@ new RFC (§20.3).
 
 ## Unreleased
 
+- **npm scope & public repository migration** — renamed the publishable CLI
+  package from `@riftqa/cli` to `@talonlabs/rift` (bin `rift` unchanged;
+  `publishConfig.access: "public"`; local tarball
+  `apps/cli/dist/talonlabs-rift-0.1.0.tgz`), and pointed package/docs URLs at
+  `https://github.com/talonlabs/rift`. Internal private workspace packages
+  remain under `@rift/*`. `@talonlabs/rift` is not yet published to npm;
+  `@riftqa/cli@0.1.0` remains the previously published package. Historical
+  entries below that mention `@rift/cli` or `@riftqa/cli` describe the
+  pre-migration package names and are left unchanged.
+
 - **Public launch, English docs, first-visitor fixes, npm package rename and
   publish** — `riftqa/rift` is public as a squashed single-commit export with
   noreply identity; prose documentation translated to English (fixture labels

@@ -1,4 +1,4 @@
-# Release checklist — `@riftqa/cli`
+# Release checklist — `@talonlabs/rift`
 
 Status: **PUBLISHED** — `@riftqa/cli@0.1.0` is live on the public npm registry
 (published 2026-12-24T13:39:52.850Z from `main` @
@@ -9,6 +9,14 @@ The GitHub Release `v0.1.0` remains a **draft** (not published), and the
 promotion article / Show HN remain **held**. `0.1.0` is immutable on npm; do
 not republish it. The audit and checklist below are retained as release
 evidence and as a template for future versions/patch releases.
+
+The publishable package was renamed from `@riftqa/cli` to `@talonlabs/rift`;
+repository/homepage/bugs URLs point at `https://github.com/talonlabs/rift`,
+and `pnpm pack:cli` now produces `apps/cli/dist/talonlabs-rift-<version>.tgz`.
+`@talonlabs/rift` is **not yet published** to npm. The published-release
+evidence and pre-publish audit below record the earlier `@riftqa/cli@0.1.0`
+release and are left as written. In the checklist template, package and
+tarball names are updated to `@talonlabs/rift` / `talonlabs-rift-*`.
 
 ## Published release evidence (2026-12-24)
 
@@ -66,9 +74,9 @@ evidence and as a template for future versions/patch releases.
   `engines: { "node": ">=20" }`, **no
   runtime dependencies** (all workspace packages + `yaml` are bundled into
   `dist/rift.mjs`), repository/homepage/bugs fields point at
-  `https://github.com/riftqa/rift`.
+  `https://github.com/talonlabs/rift`.
 - Repository visibility at audit time: **PUBLIC**
-  (`https://github.com/riftqa/rift`), default branch `main`.
+  (`https://github.com/talonlabs/rift`), default branch `main`.
 - LICENSE: root `LICENSE` is MIT (Copyright (c) 2026 RIFT contributors),
   SHA-256 `fc0677d6deb902fc942a4e2cde24f9646a7595714e81bb7cdedca47b1a10157a`;
   the packed tarball contains a byte-identical `package/LICENSE`.
@@ -236,17 +244,17 @@ shown and run the steps with the neutral `riftqa-maint` account.
 
 ### 1. Version and preflight (on clean `main` after PR merge)
 
-- [ ] Merge the `@riftqa/cli` package rename; `git status` clean on `main`.
+- [ ] Merge the `@talonlabs/rift` package rename; `git status` clean on `main`.
 - [ ] `pnpm install --frozen-lockfile`.
 - [ ] `pnpm lint`, `pnpm build`, `pnpm typecheck`, `pnpm test` → all exit 0.
-- [ ] Verify build log prints `✓ packaged @riftqa/cli@0.1.0`.
+- [ ] Verify build log prints `✓ packaged @talonlabs/rift@0.1.0`.
 - [ ] `pnpm demo /tmp/rift-demo-check` → exit 0 with expected fake-tested
   labels and 3/3 zero-LLM regressions.
 
 ### 2. Build and audit the release artifact
 
-- [ ] `pnpm pack:cli` → `apps/cli/dist/riftqa-cli-0.1.0.tgz`.
-- [ ] Audit tarball contents (`tar -tzf apps/cli/dist/riftqa-cli-0.1.0.tgz`),
+- [ ] `pnpm pack:cli` → `apps/cli/dist/talonlabs-rift-0.1.0.tgz`.
+- [ ] Audit tarball contents (`tar -tzf apps/cli/dist/talonlabs-rift-0.1.0.tgz`),
   generated manifest name/bin/files, LICENSE, README, executable
   `dist/rift.mjs`, absence of source/tests/secrets/runtime evidence; record
   size and SHA-256. If a rebuild on another OS/npm version yields a different
@@ -264,20 +272,20 @@ shown and run the steps with the neutral `riftqa-maint` account.
   account (browser/2FA), then `npm whoami --registry=https://registry.npmjs.org/`
   (expect the neutral account).
 - [ ] Optional non-publishing check (against audited tarball):
-  `npm publish --dry-run ./apps/cli/dist/riftqa-cli-0.1.0.tgz --access public --registry=https://registry.npmjs.org/`
+  `npm publish --dry-run ./apps/cli/dist/talonlabs-rift-0.1.0.tgz --access public --registry=https://registry.npmjs.org/`
   (verify file list/manifest; never publish from `apps/cli/`).
 - [ ] Publish the audited tarball:
-  `npm publish ./apps/cli/dist/riftqa-cli-0.1.0.tgz --access public --registry=https://registry.npmjs.org/`
+  `npm publish ./apps/cli/dist/talonlabs-rift-0.1.0.tgz --access public --registry=https://registry.npmjs.org/`
   (scoped packages require `--access public`; complete 2FA if prompted).
 - [ ] Confirm public anonymous access + registry metadata:
-  `curl -fsS https://registry.npmjs.org/@riftqa%2fcli/0.1.0 > /dev/null` and
-  `npm_config_userconfig=/dev/null npm view @riftqa/cli@0.1.0 version dist.tarball dist.integrity --registry=https://registry.npmjs.org/`.
+  `curl -fsS https://registry.npmjs.org/@talonlabs%2frift/0.1.0 > /dev/null` and
+  `npm_config_userconfig=/dev/null npm view @talonlabs/rift@0.1.0 version dist.tarball dist.integrity --registry=https://registry.npmjs.org/`.
 - [ ] Fresh-cache anonymous install smoke from an unrelated cwd/empty cache
   (using `npm_config_userconfig=/dev/null` so a logged-in `~/.npmrc` token
   cannot mask restricted access):
-  `npm_config_userconfig=/dev/null npm_config_cache="$TMP/npm-cache" npm_config_registry=https://registry.npmjs.org/ npx --yes @riftqa/cli@0.1.0 --version`
+  `npm_config_userconfig=/dev/null npm_config_cache="$TMP/npm-cache" npm_config_registry=https://registry.npmjs.org/ npx --yes @talonlabs/rift@0.1.0 --version`
   and
-  `npm_config_userconfig=/dev/null npm_config_cache="$TMP/npm-cache" npm_config_registry=https://registry.npmjs.org/ npx --yes @riftqa/cli@0.1.0 demo "$TMP/rift-npm-demo"`
+  `npm_config_userconfig=/dev/null npm_config_cache="$TMP/npm-cache" npm_config_registry=https://registry.npmjs.org/ npx --yes @talonlabs/rift@0.1.0 demo "$TMP/rift-npm-demo"`
   → exit 0, fake-tested labels, expected evidence files.
 - [ ] Post-publish docs PR: update README/quickstart/apps-cli/status wording
   (“not yet published” → published), add registry evidence, update release
@@ -288,7 +296,7 @@ shown and run the steps with the neutral `riftqa-maint` account.
 - [ ] Record release evidence in `docs/acceptance/` with registry version,
   tarball SHA-256, install/demo output and date.
 - [ ] If a release is broken: prefer
-  `npm deprecate @riftqa/cli@0.1.0 "<reason>" --registry=https://registry.npmjs.org/`
+  `npm deprecate @talonlabs/rift@0.1.0 "<reason>" --registry=https://registry.npmjs.org/`
   and publish a patch; use `npm unpublish` only within registry policy/time
   limits and only by the package owner.
 - [ ] Update `docs/status.md` onboarding row only with real published/verified

@@ -5,11 +5,12 @@ takes under five minutes. The built-in demo is **offline and fake-tested**:
 no real API key, Chrome or network — it uses a scripted fake provider and a
 bundled fake agent-browser fixture.
 
-Requirements: Node.js >= 20 for the published CLI via `npm`/`npx`; a source
-checkout additionally needs pnpm 10 (`packageManager` in `package.json`).
+Requirements: Node.js >= 20 for the CLI via `npm`/`npx` (once `@talonlabs/rift`
+is published); a source checkout additionally needs pnpm 10 (`packageManager`
+in `package.json`).
 
 Commands in steps 2–5 use the installed `rift` command. Replace `rift` with
-`npx --yes @riftqa/cli@0.1.0` if you do not install globally, or with
+`npx --yes @talonlabs/rift@0.1.0` if you do not install globally, or with
 `node apps/cli/dist/main.js` from a source-checkout repository root.
 
 ## 1. Run the built-in demo
@@ -17,20 +18,20 @@ Commands in steps 2–5 use the installed `rift` command. Replace `rift` with
 With the published package (no clone or install needed):
 
 ```bash
-npx --yes @riftqa/cli@0.1.0 demo /tmp/rift-demo
+npx --yes @talonlabs/rift@0.1.0 demo /tmp/rift-demo
 ```
 
 Or install once and use `rift`:
 
 ```bash
-npm install --global @riftqa/cli
+npm install --global @talonlabs/rift
 rift demo /tmp/rift-demo
 ```
 
 From a source checkout (contributors; requires pnpm 10):
 
 ```bash
-git clone https://github.com/riftqa/rift.git
+git clone https://github.com/talonlabs/rift.git
 cd rift
 pnpm install
 pnpm build
@@ -150,12 +151,15 @@ and [Phase 4 guide](phase4-api-data.md) for the other platforms. The
 [verification status page](../status.md) records what has actually been proven on
 real environments.
 
-## Published npm package and local tarballs
+## npm package and local tarballs
 
-`@riftqa/cli@0.1.0` is published on
-[npm](https://www.npmjs.com/package/@riftqa/cli). `npx --yes @riftqa/cli@0.1.0 demo /tmp/rift-demo`
-is the one-command entry; `npm install --global @riftqa/cli` provides `rift`
-on `PATH`.
+The publishable package is now `@talonlabs/rift` (bin `rift` unchanged). It is
+**not yet published** to npm. After publication,
+`npx --yes @talonlabs/rift@0.1.0 demo /tmp/rift-demo` is the one-command entry
+and `npm install --global @talonlabs/rift` provides `rift` on `PATH`. Until
+then, use a source checkout or the local tarball below. The previously
+published `@riftqa/cli@0.1.0` (2026-12-24) remains on
+[npm](https://www.npmjs.com/package/@riftqa/cli) under its old name.
 
 The package bundles the CLI (zero runtime dependencies), `templates/default`,
 the demo-shop assets, the Step 5 refund overlay and the fake agent-browser
@@ -163,8 +167,8 @@ fixture. To build and audit the same tarball locally from a source checkout:
 
 ```bash
 pnpm pack:cli
-ls apps/cli/dist/riftqa-cli-*.tgz
-npm install --global apps/cli/dist/riftqa-cli-0.1.0.tgz
+ls apps/cli/dist/talonlabs-rift-*.tgz
+npm install --global apps/cli/dist/talonlabs-rift-0.1.0.tgz
 cd /tmp && rift demo
 ```
 
@@ -184,9 +188,9 @@ silently break.
   free localhost port; a startup failure exits non-zero with the server error.
 - **Provider checks fail**: run
   `rift configure --check --project /tmp/my-tests` (or
-  `npx --yes @riftqa/cli@0.1.0 configure --check ...` / source-checkout
+  `npx --yes @talonlabs/rift@0.1.0 configure --check ...` / source-checkout
   `node apps/cli/dist/main.js configure --check ...`) to see the exact missing
   field or environment variable; never put the key in `rift.yaml`.
 - **`pnpm` not found**: install pnpm 10 (`corepack enable` or the official
   installer); pnpm is only needed for source-checkout/contributor commands —
-  the published `@riftqa/cli` via `npx`/`npm install -g` does not need it.
+  the published CLI via `npx`/`npm install -g` does not need it.
